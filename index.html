@@ -232,6 +232,12 @@ select{width:100%}
     <button id="fsUp" aria-label="تكبير المميزات">+</button>
    </div>
    <div class="row" style="margin-top:8px">
+    <span>حجم الشعار %</span>
+    <button id="lsDown" aria-label="تصغير الشعار">−</button>
+    <input type="number" id="ls" min="50" max="200" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم الشعار بالنسبة المئوية">
+    <button id="lsUp" aria-label="تكبير الشعار">+</button>
+   </div>
+   <div class="row" style="margin-top:8px">
     <span>حجم النصوص %</span>
     <button id="tsDown" aria-label="تصغير النصوص">−</button>
     <input type="number" id="ts" min="70" max="140" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم النصوص بالنسبة المئوية">
@@ -492,7 +498,7 @@ function priceBlock(b,k,c,lab){
 function topBlock(k,c){
  const b=block(k,c),{T}=b,d=TS.d,land=cur==='land';
  const lw=(land?340:420)*k,lh=lw*200/340;
- b.add(land?50:56);b.out.push({id:'logo',logo:true,x:W/2-lw/2,y:b.y,w:lw,h:lh,color:c.mark});b.add(lh/k+34);
+ b.add(land?50:56);const lsc=Math.min(2,Math.max(.5,(+S.logoScale||100)/100)),lw2=lw*lsc,lh2=lh*lsc;b.out.push({id:'logo',logo:true,x:W/2-lw2/2,y:b.y,w:lw2,h:lh2,color:c.mark});b.add(lh2/k+34);
  const ttl=cur==='land'?('أرض '+(d.kind||'')).trim()+' للبيع':cur==='rent'?((d.ptype||'')+' للإيجار').trim():((d.ptype||'')+' '+d.deal).trim();
  T('title',kash(ttl,+S.kash||0),W/2,b.y,land?78:82,{disp:true,weight:500});b.add(land?112:122);
  if(String(d.title||'').trim()){T('addr',num(d.title),W/2,b.y,38,{color:c.sub});b.add(56)}
@@ -930,6 +936,8 @@ $('clear').onclick=()=>{const keep={};for(const k of KEEPK)keep[k]=TS.d[k];ST.t[
  photo=null;photos[cur]=null;pz={x:0,y:0,s:1};$('photo').value='';$('out').textContent='';buildForm();select(null);persist()};
 const setTS=v=>{TS.d.textScale=Math.min(140,Math.max(70,Math.round(+v)||100));$('ts').value=TS.d.textScale;draw();persist()};
 $('ts').onchange=()=>setTS($('ts').value);
+const setLS=v=>{S.logoScale=Math.min(200,Math.max(50,Math.round(+v)||100));$('ls').value=S.logoScale;draw();persist()};
+$('ls').onchange=()=>setLS($('ls').value);$('lsDown').onclick=()=>setLS((+S.logoScale||100)-5);$('lsUp').onclick=()=>setLS((+S.logoScale||100)+5);
 $('tsDown').onclick=()=>setTS((+TS.d.textScale||100)-5);$('tsUp').onclick=()=>setTS((+TS.d.textScale||100)+5);
 const setCS=v=>{TS.d.cardScale=Math.min(140,Math.max(50,Math.round(+v)||100));$('cs').value=TS.d.cardScale;draw();persist()};
 $('cs').onchange=()=>setCS($('cs').value);
@@ -1015,7 +1023,7 @@ function presets(){const box=$('presets');box.textContent='';
   b.onclick=()=>{S.priceStyle=v.priceStyle;S.pal=v.pal||'gold';Object.assign(TS.d,{cardStyle:v.cardStyle,cardAlpha:v.cardAlpha,ovTop:v.ovTop,ovBot:v.ovBot});
    for(const t of Object.values(ST.t))for(const kk of Object.keys(t.ov))if(/^(part\d+|pricebg|price|pricelab|cur)$/.test(kk))delete t.ov[kk];
    syncCtl();draw();persist()};box.append(b)}}
-function syncCtl(){const d=TS.d;$('cardFit').checked=d.cardFit!=='0';chips('palChips',[['gold','ذهبي'],['beige','بيج']],()=>S.pal||'gold',v=>{S.pal=v});$('cs').value=d.cardScale||100;$('ts').value=d.textScale||100;$('fs').value=d.featScale||100;
+function syncCtl(){const d=TS.d;$('ls').value=S.logoScale||100;$('cardFit').checked=d.cardFit!=='0';chips('palChips',[['gold','ذهبي'],['beige','بيج']],()=>S.pal||'gold',v=>{S.pal=v});$('cs').value=d.cardScale||100;$('ts').value=d.textScale||100;$('fs').value=d.featScale||100;
  for(const [id,k,df] of [['ovTop','ovTop',70],['ovBot','ovBot',88],['cardAlpha','cardAlpha',40]]){$(id).value=d[k]??df;$(id+'V').textContent=$(id).value+'%'}
  chips('cstyles',[['outline','حدود'],['glass','زجاجي'],['clear','شفاف'],['row','مربع بجانب النص'],['square','مربع بدون إطار']],()=>d.cardStyle||'outline',v=>{d.cardStyle=v;for(const k of Object.keys(TS.ov))if(/^part\d+$/.test(k))delete TS.ov[k]});
  chips('pstyles',[['chip','شفاف'],['band','شريط'],['line','خطوط'],['ln2','خطان'],['ln3','ماسة'],['ln4','زوايا'],['ln5','مزدوج'],['badge','دائرة'],['ticket','تذكرة'],['box','صندوق ذهبي']],()=>S.priceStyle||'chip',v=>S.priceStyle=v);

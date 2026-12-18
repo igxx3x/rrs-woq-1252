@@ -64,6 +64,7 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;background:#0E1B2
    <label>حجم الخط: <span id="scv"></span></label><input type="range" id="scale" min="70" max="130" value="100">
    <div class="row" style="margin-top:10px">
     <label style="margin:0"><input type="checkbox" id="showLogo" checked> الشعار</label>
+    <span style="display:inline-flex;align-items:center;gap:6px"><button id="lsDown" aria-label="تصغير الشعار">−</button><input type="number" id="ls" min="50" max="200" step="5" value="100" inputmode="numeric" style="width:70px;text-align:center" aria-label="حجم الشعار %"><button id="lsUp" aria-label="تكبير الشعار">+</button><small>حجم الشعار %</small></span>
     <label style="margin:0"><input type="checkbox" id="showPhone" checked> الجوال</label>
     <label style="margin:0"><input type="checkbox" id="showFal" checked> رخصة فال</label>
     <label style="margin:0"><input type="checkbox" id="ar" checked> أرقام عربية</label>
@@ -230,7 +231,7 @@ function moon(){ctx.save();const cx=W-170,cy=200,r=60;ctx.beginPath();ctx.arc(cx
  let s=11;const rn=()=>(s=(s*9301+49297)%233280)/233280;ctx.fillStyle='rgba(255,240,200,.85)';
  for(let i=0;i<46;i++){const x=rn()*W,y=rn()*980,z=1+rn()*2.6;ctx.beginPath();ctx.arc(x,y,z,0,7);ctx.fill()}}
 function frame(b){ctx.save();ctx.strokeStyle=b.acc;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.strokeRect(30,30,W-60,H-60);ctx.globalAlpha=.32;ctx.lineWidth=1.5;ctx.strokeRect(46,46,W-92,H-92);ctx.restore()}
-function logo(b){const w=290,u=w/340,x=W/2-w/2,y=64;ctx.save();ctx.translate(x,y);ctx.scale(u,u);
+function logo(b){const w=290*Math.min(2,Math.max(.5,(+ST.logoScale||100)/100)),u=w/340,x=W/2-w/2,y=64;ctx.save();ctx.translate(x,y);ctx.scale(u,u);
  ctx.save();ctx.translate(108,0);ctx.scale(1.38,1.38);ctx.translate(-5,-20);ctx.fillStyle=b.mark;ctx.fill(MARK);ctx.restore();
  ctx.fillStyle=b.mark;ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font='500 34px Alexandria,Tajawal,sans-serif';ctx.fillText('واجهة الأفق العقارية',170,154,340);
  ctx.direction='ltr';ctx.font='300 15px Alexandria,sans-serif';if('letterSpacing'in ctx)ctx.letterSpacing='5px';ctx.fillText('WAJIHAT AL UFUQ',170,188);if('letterSpacing'in ctx)ctx.letterSpacing='0px';ctx.restore()}
@@ -267,7 +268,7 @@ function prep(bl,b){const sc=ST.scale/100;
   else if(x.k==='rows'){const s=x.size*sc;ctx.font=fnt({w:600},s);x.fs=s;x.rows=x.items.map(t=>({lines:wrap(num(t),W-420)}));x.rows.forEach(r=>r.h=Math.max(r.lines.length*s*1.35,s*1.5)+30);x.h=x.rows.reduce((q,r)=>q+r.h,0)}
   else if(x.k==='table'){const s=x.size*sc;x.fs=s;x.rh=s*2.05;x.h=x.rows.length*x.rh}}}
 
-function drawBlocks(bl,b){const top=310,bot=1590,tot=bl.reduce((q,x)=>q+x.h,0);let y=Math.max(top,top+(bot-top-tot)/2);
+function drawBlocks(bl,b){const top=310+(ST.showLogo?Math.max(0,(Math.min(2,Math.max(.5,(+ST.logoScale||100)/100))-1)*290*200/340):0),bot=1590,tot=bl.reduce((q,x)=>q+x.h,0);let y=Math.max(top,top+(bot-top-tot)/2);
  ctx.textBaseline='top';ctx.direction='rtl';
  for(const x of bl){
   if(x.k==='t'){ctx.font=fnt(x,x.fs);ctx.fillStyle=x.color;ctx.textAlign='center';x.lines.forEach((l,i)=>ctx.fillText(l,W/2,y+i*x.fs*x.lh+(x.fs*x.lh-x.fs)/2,W-120))}
@@ -328,6 +329,8 @@ $('ov').oninput=e=>{ST.ov=+e.target.value;$('ovv').textContent=AR(ST.ov)+'٪';dr
 $('scale').oninput=e=>{ST.scale=+e.target.value;$('scv').textContent=AR(ST.scale)+'٪';draw()};
 $('fontD').append(...FONTS.map(f=>{const o=document.createElement('option');o.value=o.textContent=f;return o}));
 $('fontD').onchange=async e=>{ST.fontD=e.target.value;try{await document.fonts.load(`700 40px '${ST.fontD}'`)}catch(_){}draw()};
+const setLS=v=>{ST.logoScale=Math.min(200,Math.max(50,Math.round(+v)||100));$('ls').value=ST.logoScale;draw()};
+$('ls').onchange=()=>setLS($('ls').value);$('lsDown').onclick=()=>setLS((+ST.logoScale||100)-5);$('lsUp').onclick=()=>setLS((+ST.logoScale||100)+5);
 for(const k of ['showLogo','showPhone','showFal','ar'])$(k).onchange=e=>{ST[k]=e.target.checked;draw()};
 $('phone').oninput=e=>{ST.phone=e.target.value;draw()};$('fal').oninput=e=>{ST.fal=e.target.value;draw()};
 $('phone').value=ST.phone;$('fal').value=ST.fal;$('ovv').textContent=AR(ST.ov)+'٪';$('scv').textContent=AR(ST.scale)+'٪';
