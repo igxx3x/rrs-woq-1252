@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اكتب براحتك — تصاميم السوشل ميديا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;700;800&family=Reem+Kufi:wght@400;700&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--navy:#0E1B2E;--gold:#B8893E;--bg:#F4F6FA;--card:#fff;--ink:#0F1B2D;--muted:#536177;--line:#DDE3EC}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1A2E;--card:#13223A;--ink:#EEF2F8;--muted:#A7B3C6;--line:#26364F}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,system-ui,sans-serif;padding-bottom:84px}
+header{background:var(--navy);color:#fff;padding:12px 14px;font:500 17px Alexandria,Tajawal,sans-serif;border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:10px}
+header small{font:400 12px Tajawal;color:#D8C6A3;margin-inline-start:auto}
+main{max-width:1000px;margin:auto;padding:12px;display:grid;gap:12px}
+@media(min-width:860px){main{grid-template-columns:400px 1fr;align-items:start}#left{position:sticky;top:12px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px}
+label{display:block;font-size:13px;color:var(--muted);margin-top:9px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{resize:vertical;min-height:64px}
+input[type=range]{padding:0}
+input[type=checkbox]{width:auto}
+button{font:700 14px Tajawal,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.warn{font-size:13px;color:#B3261E;background:rgba(179,38,30,.08);border-radius:10px;padding:6px 10px;margin-top:8px}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:#0E1B2E;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;z-index:50}
+#bar button{flex:1;padding:12px}
+#toast{position:fixed;top:64px;inset-inline:12px;margin:auto;max-width:420px;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;z-index:60;text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="index.html" style="color:inherit;text-decoration:none;margin-inline-end:10px" aria-label="الرئيسية">→</a>اكتب براحتك <small>نسخة أولية · ستوري ١٠٨٠×١٩٢٠</small></header>
+<div id="toast" hidden></div>
+<main>
+ <div id="left"><canvas id="cv" width="1080" height="1920"></canvas><div id="out"></div></div>
+ <div id="right">
+  <section>
+   <h2>١ · اختر الموضوع</h2>
+   <div class="tabs" id="tabs"></div>
+   <div class="chips" id="topics" style="margin-top:10px"></div>
+  </section>
+  <section>
+   <h2>٢ · النص</h2>
+   <div id="fields"></div>
+   <div id="varBox" hidden><label>اختر النص (<span id="vcount"></span> خيارات)</label><div class="chips" id="vars"></div><div class="row" style="margin-top:8px"><button id="vary">نص آخر ↻</button></div></div>
+   <p class="hint" id="thint" hidden></p><div id="warn" class="warn" hidden></div>
+  </section>
+  <section>
+   <h2>٣ · الشكل</h2>
+   <label>الخلفية</label><div class="chips" id="bgs"></div>
+   <div id="photoBox" hidden>
+    <label>صورة الخلفية</label><input type="file" id="photo" accept="image/*">
+    <label>تعتيم الصورة: <span id="ovv"></span></label><input type="range" id="ov" min="0" max="90" value="55">
+   </div>
+   <label>خط العناوين</label><select id="fontD"></select>
+   <label>حجم الخط: <span id="scv"></span></label><input type="range" id="scale" min="70" max="130" value="100">
+   <div class="row" style="margin-top:10px">
+    <label style="margin:0"><input type="checkbox" id="showLogo" checked> الشعار</label>
+    <label style="margin:0"><input type="checkbox" id="showPhone" checked> الجوال</label>
+    <label style="margin:0"><input type="checkbox" id="showFal" checked> رخصة فال</label>
+    <label style="margin:0"><input type="checkbox" id="ar" checked> أرقام عربية</label>
+   </div>
+   <label>رقم الجوال</label><input id="phone" inputmode="tel" dir="ltr">
+   <label>رخصة فال</label><input id="fal" inputmode="numeric" dir="ltr">
+  </section>
+  <section>
+   <h2>٤ · خلفية من الذكاء الاصطناعي (اختياري)</h2>
+   <p class="hint" style="margin:0 0 6px">انسخ الوصف، ولّد الصورة من أي أداة، ثم ارفعها من «الخلفية ← صورة». الوصف يمنع النصوص داخل الصورة لأن الأدوات تغلط في العربي.</p>
+   <textarea id="prompt" readonly style="min-height:110px"></textarea>
+   <div class="row" style="margin-top:8px"><button id="copyP">نسخ الوصف</button></div>
+  </section>
+ </div>
+</main>
+<div id="bar"><button class="main" id="save">حفظ الصورة</button><button id="rand">🎲 عشوائي</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),W=1080,H=1920;
+const MARK=new Path2D('M12 74 86 61v8L12 82z M24 56 86 45v8L24 64z M36 38 86 29v8L36 46z M10 88h80v3H10z');
+const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const annYear=(m,d,base)=>{const t=today0();let y=t.getFullYear();if(new Date(y,m-1,d)<t)y++;return y-base};
+const nextSalary=()=>{const t=today0();let d=new Date(t.getFullYear(),t.getMonth(),27);if(d<t)d=new Date(t.getFullYear(),t.getMonth()+1,27);return iso(d)};
+const hijriDay=d=>{try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'}).format(d)}catch(e){return 0}};
+
+/* ===== المواضيع ===== */
+const F={title:['العنوان'],body:['النص','ta'],note:['سطر إضافي','ta'],src:['المصدر'],sub:['سطر ثانٍ'],num:['الرقم الكبير'],numLabel:['وصف الرقم'],items:['النقاط (كل سطر نقطة)','ta6'],label:['العنوان'],date:['التاريخ'],unit:['الوحدة'],rows:['البنك | النسبة (كل سطر بنك)','ta6']};
+const TOPICS={
+ adhkar:{cat:'deen',n:'أذكار',layout:'quote',fields:['title','body','note','src'],mood:'نمط إسلامي هادئ، زخارف هندسية دقيقة وإضاءة ناعمة، هلال ونجوم خفيفة',bg:'night',
+  v:[{title:'ذكر اليوم',body:'سبحان الله وبحمده',note:'مئة مرة صباحًا ومساءً',src:'صحيح مسلم'},
+     {title:'ذكر اليوم',body:'لا حول ولا قوة إلا بالله',note:'كنز من كنوز الجنة',src:'متفق عليه'},
+     {title:'ذكر اليوم',body:'سبحان الله وبحمده، سبحان الله العظيم',note:'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن',src:'متفق عليه'}]},
+ white:{cat:'deen',n:'صيام الأيام البيض',layout:'quote',fields:['title','body','note','src'],mood:'قمر مكتمل في سماء ليلية صافية فوق كثبان رملية هادئة',bg:'night',
+  v:[{title:'صيام الأيام البيض',body:'١٣ · ١٤ · ١٥ من كل شهر هجري',note:'إذا صمتَ من الشهر ثلاثة أيام فصُم ثلاث عشرة وأربع عشرة وخمس عشرة',src:'رواه الترمذي والنسائي'},
+     {title:'صيام الأيام البيض',body:'صيام ثلاثة أيام من كل شهر',note:'صيام الدهر كله',src:'متفق عليه'}]},
+ rawatib:{cat:'deen',n:'السنن الرواتب',layout:'list',fields:['title','items','note'],mood:'مسجد هادئ بإضاءة ذهبية دافئة ونوافذ مزخرفة',bg:'navy',
+  v:[{title:'السنن الرواتب',items:'ركعتان قبل الفجر\nأربع ركعات قبل الظهر\nركعتان بعد الظهر\nركعتان بعد المغرب\nركعتان بعد العشاء',note:'من صلّى اثنتي عشرة ركعة تطوعًا في اليوم والليلة، بنى الله له بيتًا في الجنة · رواه مسلم'}]},
+ sunna:{cat:'deen',n:'سنة مهجورة',layout:'quote',fields:['title','body','note','src'],mood:'نقوش إسلامية هندسية ناعمة بإضاءة دافئة',bg:'sand',
+  v:[{title:'سنة مهجورة',body:'السواك عند كل صلاة',note:'لولا أن أشقّ على أمتي لأمرتهم بالسواك عند كل صلاة',src:'متفق عليه'},
+     {title:'سنة مهجورة',body:'صلاة الضحى',note:'ويجزئ من ذلك ركعتان يركعهما من الضحى',src:'رواه مسلم'},
+     {title:'سنة مهجورة',body:'تعجيل الفطر',note:'لا يزال الناس بخير ما عجّلوا الفطر',src:'متفق عليه'}]},
+ friday:{cat:'deen',n:'يوم الجمعة',layout:'list',fields:['title','items','note'],mood:'مسجد من بعيد عند الفجر بسماء هادئة وضوء ذهبي ناعم',bg:'dusk',
+  v:[{title:'من سنن يوم الجمعة',items:'الاغتسال والتطيّب ولبس أحسن الثياب\nالتبكير إلى المسجد\nقراءة سورة الكهف\nالإكثار من الصلاة على النبي صلى الله عليه وسلم\nالدعاء وتحرّي ساعة الإجابة',note:'خير يومٍ طلعت عليه الشمس يوم الجمعة · رواه مسلم'}]},
+ jumuah:{cat:'deen',n:'جمعة مباركة',layout:'greet',fields:['title','body','sub'],mood:'فجر هادئ فوق مسجد وسماء بتدرجات ذهبية',bg:'dusk',
+  v:[{title:'جمعة مباركة',body:'اللهم اجعلها جمعة خير وبركة علينا وعلى المسلمين',sub:'مكتب واجهة الأفق العقارية يهنئكم'},
+     {title:'جمعة طيبة',body:'اللهم صلِّ وسلم على نبينا محمد',sub:'وأكثروا من الصلاة عليه في يوم الجمعة'}]},
+ eid:{cat:'deen',n:'العيد',layout:'greet',fields:['title','body','sub'],mood:'زينة عيد أنيقة، فوانيس وهلال وأضواء ذهبية على سماء ليلية',bg:'night',
+  v:[{title:'عيد مبارك',body:'تقبّل الله منا ومنكم صالح الأعمال',sub:'وكل عام وأنتم بخير'},
+     {title:'عيد فطر مبارك',body:'تقبّل الله منا ومنكم صالح الأعمال',sub:'وكل عام وأنتم بخير'},
+     {title:'عيد أضحى مبارك',body:'تقبّل الله منا ومنكم صالح الأعمال',sub:'وكل عام وأنتم بخير'}]},
+ national:{cat:'gen',n:'اليوم الوطني',layout:'greet',fields:['title','num','numLabel','body'],mood:'أخضر سعودي، نخيل وكثبان وتلال بإضاءة ذهبية عند الغروب',bg:'green',
+  v:[()=>({title:'اليوم الوطني السعودي',num:String(annYear(9,23,1930)),numLabel:'٢٣ سبتمبر',body:'كل عام والوطن بخير',sub:''})]},
+ founding:{cat:'gen',n:'يوم التأسيس',layout:'greet',fields:['title','num','numLabel','body'],mood:'تراث نجدي، قلعة وبيوت طينية بإضاءة ذهبية دافئة',bg:'sand',
+  v:[()=>({title:'يوم التأسيس',num:String(annYear(2,22,1727)),numLabel:'عامًا على التأسيس',body:'ذكرى تأسيس الدولة السعودية الأولى عام ١٧٢٧م',sub:''})]},
+ banks:{cat:'gen',n:'نسب البنوك',layout:'table',fields:['title','date','rows','note'],mood:'مدينة حديثة وأبراج ومنازل بإضاءة غروب ذهبية، مظهر رسمي أنيق',bg:'navy',
+  v:[()=>({title:'نسب التمويل العقاري',date:AR(`${pad(new Date().getDate())}/${pad(new Date().getMonth()+1)}/${new Date().getFullYear()}`),rows:'مصرف الراجحي | —\nالبنك الأهلي السعودي | —\nبنك الرياض | —\nبنك الإنماء | —\nبنك البلاد | —\nبنك الجزيرة | —\nساب | —',note:'للاستئناس فقط، والنسب تتغير حسب جهة التمويل'})]},
+ need:{cat:'gen',n:'كيف تختار احتياجك',layout:'list',fields:['title','items','note'],mood:'منازل وفلل حديثة بإضاءة غروب هادئة، مظهر أنيق',bg:'navy',
+  v:[{title:'كيف تختار احتياجك من العقار؟',items:'حدّد ميزانيتك وطريقة الدفع\nحدّد الحي والوجهة المناسبة\nحدّد المساحة وعدد الغرف\nتأكد من سلامة الصك وخلوه من الموانع\nتواصل مع مكتب عقاري مرخّص',note:'مكتب واجهة الأفق العقارية · بريدة'}]},
+ count:{cat:'gen',n:'العدّ التنازلي',layout:'count',fields:['label','date','unit','body'],mood:'خلفية هادئة بألوان كحلية وذهبية مع نقوش ناعمة',bg:'navy',
+  v:[]}
+};
+
+/* ===== نصوص إضافية ===== */
+const nextDate=(m,d)=>{const t=today0();let y=t.getFullYear(),x=new Date(y,m-1,d);if(x<t)x=new Date(y+1,m-1,d);return iso(x)};
+const dayPlus=n=>{const t=today0();t.setDate(t.getDate()+n);return iso(t)};
+const nz=(s,o)=>({title:'ذكر اليوم',...o,body:s});
+TOPICS.adhkar.v.push(
+ {title:'ذكر اليوم',body:'أستغفر الله وأتوب إليه',note:'كان النبي صلى الله عليه وسلم يستغفر الله ويتوب إليه في اليوم أكثر من سبعين مرة',src:'رواه البخاري'},
+ {title:'ذكر اليوم',body:'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر',note:'أحب الكلام إلى الله أربع',src:'رواه مسلم'},
+ {title:'ذكر اليوم',body:'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',note:'مئة مرة في اليوم، كانت له عدل عشر رقاب',src:'متفق عليه'},
+ {title:'ذكر اليوم',body:'اللهم صلِّ وسلم على نبينا محمد',note:'من صلى عليّ صلاة صلى الله عليه بها عشرًا',src:'رواه مسلم'});
+TOPICS.white.v.push(
+ {title:'وصية النبي لأبي هريرة',body:'ثلاثة أيام من كل شهر',note:'أوصاني خليلي بثلاث: صيام ثلاثة أيام من كل شهر، وركعتي الضحى، وأن أوتر قبل أن أنام',src:'متفق عليه'},
+ {title:'تذكير',body:'غدًا أول أيام البيض',note:'١٣ و١٤ و١٥ من الشهر الهجري، فلا تنسَ نية الصيام',src:''},
+ {title:'تذكير',body:'اليوم من أيام البيض',note:'صيام ثلاثة أيام من كل شهر: ١٣ و١٤ و١٥',src:''});
+TOPICS.rawatib.v.push(
+ {title:'فضل سنة الفجر',items:'ركعتان خفيفتان قبل صلاة الفجر\nالأولى: الفاتحة و«قل يا أيها الكافرون»\nالثانية: الفاتحة و«قل هو الله أحد»',note:'ركعتا الفجر خير من الدنيا وما فيها · رواه مسلم'},
+ {title:'عدد ركعات السنن الرواتب',items:'الفجر: ٢ قبلها\nالظهر: ٤ قبلها و٢ بعدها\nالمغرب: ٢ بعدها\nالعشاء: ٢ بعدها\nالمجموع: ١٢ ركعة',note:'من صلّى اثنتي عشرة ركعة تطوعًا في اليوم والليلة، بنى الله له بيتًا في الجنة · رواه مسلم'});
+TOPICS.sunna.v.push(
+ {title:'سنة مهجورة',body:'إفشاء السلام',note:'أفشوا السلام بينكم',src:'رواه مسلم'},
+ {title:'سنة مهجورة',body:'الدعاء بين الأذان والإقامة',note:'الدعاء لا يُرد بين الأذان والإقامة',src:'رواه أبو داود والترمذي'},
+ {title:'سنة مهجورة',body:'الأذكار بعد الصلاة',note:'سبحان الله ٣٣، الحمد لله ٣٣، الله أكبر ٣٣',src:'رواه مسلم'},
+ {title:'سنة مهجورة',body:'التبسم في وجه أخيك',note:'تبسمك في وجه أخيك صدقة',src:'رواه الترمذي'});
+TOPICS.friday.v.push(
+ {title:'فضل يوم الجمعة',items:'فيه خُلق آدم عليه السلام\nوفيه أُدخل الجنة\nوفيه ساعة يُستجاب فيها الدعاء',note:'من أحاديث فضل يوم الجمعة الثابتة في الصحيحين'},
+ {title:'آداب صلاة الجمعة',items:'الاغتسال والتطيّب\nلبس أحسن الثياب\nالتبكير إلى المسجد\nالإنصات للخطبة\nعدم تخطي الرقاب',note:'من اغتسل ثم أتى الجمعة وأنصت للخطبة غُفر له ما بين الجمعتين · رواه مسلم'});
+TOPICS.jumuah.v.push(
+ {title:'جمعة مباركة',body:'أسأل الله أن يجعلها جمعة خير ويسر وسعادة عليكم وعلى أهليكم',sub:'مكتب واجهة الأفق العقارية يهنئكم'},
+ {title:'كل جمعة وأنتم بخير',body:'اللهم اغفر لنا ولوالدينا وللمسلمين أجمعين',sub:''},
+ {title:'جمعة مباركة',body:'اللهم ارزقنا في هذا اليوم المبارك رزقًا حلالًا واسعًا وبيتًا طيبًا',sub:'مكتب واجهة الأفق العقارية'},
+ {title:'يوم الجمعة',body:'اجعل لك فيه نصيبًا من الصلاة على النبي وقراءة سورة الكهف',sub:'جمعة مباركة'});
+TOPICS.eid.v.push(
+ {title:'عيدكم مبارك',body:'كل عام وأنتم بخير وتقبّل الله طاعاتكم',sub:'مكتب واجهة الأفق العقارية يهنئكم'},
+ {title:'عيد سعيد',body:'أعاده الله علينا وعليكم بالخير واليمن والبركات',sub:''},
+ {title:'عيد أضحى مبارك',body:'كل عام وأنتم بخير، وتقبّل الله منا ومنكم الأضحية',sub:''},
+ {title:'عيد فطر سعيد',body:'نهنئكم بحلول العيد، أعاده الله عليكم باليمن والبركات',sub:'مكتب واجهة الأفق العقارية'});
+TOPICS.national.v.push(
+ ()=>({title:'اليوم الوطني السعودي',num:String(annYear(9,23,1930)),numLabel:'٢٣ سبتمبر',body:'نفخر بوطننا ونسأل الله أن يديم عليه الأمن والرخاء',sub:''}),
+ ()=>({title:'اليوم الوطني السعودي',num:String(annYear(9,23,1930)),numLabel:'٢٣ سبتمبر',body:'مكتب واجهة الأفق العقارية يهنئكم بيومنا الوطني',sub:''}),
+ {title:'اليوم الوطني',body:'دام عزّك يا وطن',sub:'٢٣ سبتمبر'},
+ {title:'اليوم الوطني',body:'وطن نحبه ونفخر به',sub:'كل عام والوطن بخير'});
+TOPICS.founding.v.push(
+ ()=>({title:'يوم التأسيس',num:String(annYear(2,22,1727)),numLabel:'عامًا على التأسيس',body:'فخرًا بتاريخنا واعتزازًا بجذورنا',sub:''}),
+ ()=>({title:'يوم التأسيس',num:String(annYear(2,22,1727)),numLabel:'عامًا على التأسيس',body:'مكتب واجهة الأفق العقارية يهنئكم بيوم التأسيس',sub:''}),
+ {title:'يوم التأسيس',body:'عراقة وتاريخ ومجد',sub:'٢٢ فبراير'});
+{const mk=(title,note)=>()=>{const b=TOPICS.banks.v[0]();return {...b,title,note:note||b.note}};
+ TOPICS.banks.v.push(mk('نسب المرابحة العقارية'),mk('مقارنة نسب البنوك'),mk('تحديث نسب التمويل','للاستئناس فقط، يُرجى مراجعة البنك للحصول على النسبة النهائية'));
+ TOPICS.banks.keep=['rows','date']}
+TOPICS.need.v.push(
+ {title:'نصائح قبل شراء العقار',items:'عاين العقار بنفسك أكثر من مرة\nتأكد من الصك وعدم وجود رهن أو موانع\nقارن الأسعار في نفس الحي\nاسأل عن الخدمات والمرافق القريبة\nلا تدفع قبل توثيق العقد',note:'مكتب واجهة الأفق العقارية · بريدة'},
+ {title:'قبل استئجار عقار',items:'راجع العقد جيدًا قبل التوقيع\nتأكد من حالة السباكة والكهرباء والتكييف\nوثّق العقد في منصة إيجار\nاحتفظ بإيصالات الدفع\nصوّر حالة العقار عند الاستلام',note:'مكتب واجهة الأفق العقارية · بريدة'},
+ {title:'قبل بيع عقارك',items:'حدّد سعرًا مناسبًا بعد مقارنة السوق\nجهّز الصك والمستندات\nصوّر العقار بجودة عالية\nاختر مكتبًا مرخّصًا\nاحذر المتلاعبين وغير الموثوقين',note:'مكتب واجهة الأفق العقارية · بريدة'},
+ {title:'للمستثمر العقاري',items:'حدّد هدفك: عائد أو نمو\nادرس الحي والطلب عليه\nاحسب العائد بعد التكاليف\nنوّع استثماراتك\nاستعن بمختص قبل القرار',note:'مكتب واجهة الأفق العقارية · بريدة'});
+
+/* ===== العدّ التنازلي ===== */
+const wk=(d,rule)=>{const w=d.getDay();if(rule==='thu'){if(w===5)d.setDate(d.getDate()-1);else if(w===6)d.setDate(d.getDate()-2)}else if(rule==='gov'){if(w===5)d.setDate(d.getDate()-1);else if(w===6)d.setDate(d.getDate()+1)}else if(rule==='sun'){if(w===5)d.setDate(d.getDate()+2);else if(w===6)d.setDate(d.getDate()+1)}return d};
+const nextPay=(day,rule)=>{const t=today0();for(let k=0;k<4;k++){const d=wk(new Date(t.getFullYear(),t.getMonth()+k,day),rule);if(d>=t)return iso(d)}return iso(t)};
+const HOL=[['2027-01-08','إجازة منتصف العام'],['2027-02-19','إجازة يوم التأسيس'],['2027-02-26','إجازة عيد الفطر'],['2027-05-07','إجازة عيد الأضحى'],['2027-06-24','الإجازة الصيفية']];
+const nextHol=()=>{const t=iso(today0());return HOL.find(h=>h[0]>=t)||HOL[HOL.length-1]};
+TOPICS.count.names=['الراتب','حساب المواطن','الراتب التقاعدي','الدعم السكني','أقرب إجازة دراسية'];
+TOPICS.count.hint='المواعيد حسب الموعد المعتاد لكل جهة، وقد تتقدم أو تتأخر عند الإجازات الرسمية. راجع الإعلان الرسمي قبل النشر، وتقدر تعدّل التاريخ بنفسك.';
+TOPICS.count.v=[
+ ()=>({label:'متبقي على الراتب',date:nextPay(27,'thu'),unit:'يوم',body:'موعد الراتب المعتاد: ٢٧ من الشهر الميلادي'}),
+ ()=>({label:'متبقي على حساب المواطن',date:nextPay(10,'gov'),unit:'يوم',body:'يُودع الدعم يوم ١٠ من كل شهر ميلادي'}),
+ ()=>({label:'متبقي على الراتب التقاعدي',date:nextPay(1,'thu'),unit:'يوم',body:'تُصرف المعاشات التقاعدية في أول كل شهر ميلادي'}),
+ ()=>({label:'متبقي على الدعم السكني',date:nextPay(24,'sun'),unit:'يوم',body:'يُودع الدعم السكني يوم ٢٤ من كل شهر ميلادي'}),
+ ()=>{const h=nextHol();return {label:'متبقي على '+h[1],date:h[0],unit:'يوم',body:'حسب تقويم وزارة التعليم، وقد تختلف الإجازات الإضافية بين المناطق'}}];
+/* ===== أذكار إضافية ===== */
+TOPICS.adhkar.v.push(
+ {title:'ذكر اليوم',body:'آية الكرسي',note:'من قرأها دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا الموت',src:'رواه النسائي'},
+ {title:'دعاء اليوم',body:'اللهم أعنّي على ذكرك وشكرك وحسن عبادتك',note:'أوصى به النبي صلى الله عليه وسلم معاذًا دبر كل صلاة',src:'رواه أبو داود والنسائي'},
+ {title:'ذكر الصباح والمساء',body:'رضيتُ بالله ربًّا وبالإسلام دينًا وبمحمد نبيًّا',note:'من قالها صباحًا ومساءً كان حقًّا على الله أن يُرضيه',src:'رواه أبو داود والترمذي'},
+ {title:'دعاء اليوم',body:'يا حي يا قيوم برحمتك أستغيث',note:'كان النبي صلى الله عليه وسلم إذا كربه أمر قالها',src:'رواه الترمذي'},
+ {title:'دعاء اليوم',body:'لا إله إلا أنت سبحانك إني كنت من الظالمين',note:'دعوة ذي النون، لم يدعُ بها مسلم في شيء إلا استجاب الله له',src:'رواه الترمذي'},
+ {title:'دعاء اليوم',body:'اللهم إني أسألك العفو والعافية في الدنيا والآخرة',note:'من دعاء النبي صلى الله عليه وسلم كل صباح ومساء',src:'رواه أبو داود وابن ماجه'},
+ {title:'ذكر الصباح والمساء',body:'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',note:'ثلاث مرات صباحًا ومساءً، لم يضرّه شيء',src:'رواه أبو داود والترمذي'},
+ {title:'ذكر الصباح',body:'اللهم بك أصبحنا وبك أمسينا، وبك نحيا وبك نموت وإليك النشور',note:'',src:'رواه أبو داود والترمذي'},
+ {title:'ذكر اليوم',body:'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه',note:'غُفر له وإن كان فرّ من الزحف',src:'رواه أبو داود والترمذي'},
+ {title:'ذكر اليوم',body:'سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته',note:'ثلاث مرات',src:'رواه مسلم'});
+const CATS={deen:'اديني',gen:'مناسبات عامة'};
+const BGS={
+ navy:{n:'كحلي وذهبي',ink:'#FFFFFF',acc:'#E4C07A',sub:'#C9D3E3',mark:'#F3EDE2',g:['#0A1424','#14294A','#0A1424'],pat:'rgba(228,192,122,.07)'},
+ green:{n:'أخضر وطني',ink:'#FFFFFF',acc:'#EAD197',sub:'#CFE3D6',mark:'#F3EDE2',g:['#05301F','#0D5738','#05301F'],pat:'rgba(234,209,151,.08)'},
+ night:{n:'ليل وهلال',ink:'#FFFFFF',acc:'#EBCB86',sub:'#C5CCE0',mark:'#F3EDE2',g:['#060E1E','#101C3C','#1D2C58'],pat:'rgba(235,203,134,.05)',moon:1},
+ sand:{n:'رملي',ink:'#0E1B2E',acc:'#8E6A22',sub:'#4A5568',mark:'#0E1B2E',g:['#F7F1E5','#EBDDC3','#F2E8D3'],pat:'rgba(14,27,46,.06)'},
+ dusk:{n:'غروب',ink:'#FFFFFF',acc:'#F3D79F',sub:'#EBDCD3',mark:'#F3EDE2',g:['#0E1B2E','#4A3552','#B8765A'],pat:'rgba(255,255,255,.05)'},
+ photo:{n:'صورة',ink:'#FFFFFF',acc:'#E4C07A',sub:'#E5E9F0',mark:'#F3EDE2',g:['#0A1424','#14294A','#0A1424'],pat:''}
+};
+const FONTS=['Alexandria','Amiri','Cairo','Noto Kufi Arabic','Reem Kufi','Tajawal'];
+
+const ST={topic:'jumuah',vi:0,f:{},bg:'navy',fontD:'Alexandria',fontB:'Tajawal',scale:100,ov:55,photo:null,showLogo:true,showPhone:true,showFal:true,ar:true,phone:'056 081 2888',fal:'1200011720'};
+
+/* ===== رسم ===== */
+function grad(cols){const g=ctx.createLinearGradient(0,0,0,H);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function pattern(col){if(!col)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.5;const s=216;
+ for(let cy=0;cy<=H+s;cy+=s)for(let cx=0;cx<=W+s;cx+=s){const r=66;for(const rot of [0,Math.PI/4]){ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.strokeRect(-r,-r,2*r,2*r);ctx.restore()}
+  ctx.beginPath();ctx.arc(cx,cy,r*.38,0,7);ctx.stroke();
+  ctx.save();ctx.translate(cx+s/2,cy+s/2);ctx.rotate(Math.PI/4);ctx.strokeRect(-26,-26,52,52);ctx.restore()}
+ ctx.restore()}
+function moon(){ctx.save();const cx=W-170,cy=200,r=60;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.arc(cx+24,cy-10,r*.86,0,7);ctx.fillStyle='#F2DFAE';ctx.fill('evenodd');ctx.restore();
+ let s=11;const rn=()=>(s=(s*9301+49297)%233280)/233280;ctx.fillStyle='rgba(255,240,200,.85)';
+ for(let i=0;i<46;i++){const x=rn()*W,y=rn()*980,z=1+rn()*2.6;ctx.beginPath();ctx.arc(x,y,z,0,7);ctx.fill()}}
+function frame(b){ctx.save();ctx.strokeStyle=b.acc;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.strokeRect(30,30,W-60,H-60);ctx.globalAlpha=.32;ctx.lineWidth=1.5;ctx.strokeRect(46,46,W-92,H-92);ctx.restore()}
+function logo(b){const w=290,u=w/340,x=W/2-w/2,y=64;ctx.save();ctx.translate(x,y);ctx.scale(u,u);
+ ctx.save();ctx.translate(108,0);ctx.scale(1.38,1.38);ctx.translate(-5,-20);ctx.fillStyle=b.mark;ctx.fill(MARK);ctx.restore();
+ ctx.fillStyle=b.mark;ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font='500 34px Alexandria,Tajawal,sans-serif';ctx.fillText('واجهة الأفق العقارية',170,154,340);
+ ctx.direction='ltr';ctx.font='300 15px Alexandria,sans-serif';if('letterSpacing'in ctx)ctx.letterSpacing='5px';ctx.fillText('WAJIHAT AL UFUQ',170,188);if('letterSpacing'in ctx)ctx.letterSpacing='0px';ctx.restore()}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+const num=s=>ST.ar?AR(s):String(s);
+const fnt=(b,size)=>`${b.w} ${size}px '${b.disp?ST.fontD:ST.fontB}',Tajawal,sans-serif`;
+function wrap(text,maxW){const out=[];for(const para of String(text).split('\n')){const ws=para.split(/\s+/).filter(Boolean);if(!ws.length){out.push('');continue}let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}out.push(cur)}return out}
+const T=(text,o)=>text&&String(text).trim()?{k:'t',text:num(text),size:o.size,min:o.min||o.size*.55,w:o.w||600,disp:!!o.disp,color:o.color,lh:o.lh||1.35,maxL:o.maxL||99,maxW:o.maxW||W-200,gap:0}:null;
+const G=h=>({k:'g',h});
+const RULE=()=>({k:'r'});
+
+function blocks(b){
+ const t=TOPICS[ST.topic],f=ST.f,I=b.ink,A=b.acc,S=b.sub,L=t.layout;let a=[];
+ if(L==='quote'){
+  a=[f.title&&{k:'pill',text:num(f.title)},G(70),T(f.body,{size:112,min:56,w:700,disp:1,color:I,maxL:5,lh:1.5}),G(46),RULE(),G(44),T(f.note,{size:50,min:34,color:S,maxL:6,lh:1.6}),G(46),T(f.src,{size:38,color:A,w:500})]}
+ else if(L==='greet'){
+  if(f.num)a=[T(f.title,{size:84,min:50,w:700,disp:1,color:A,maxL:2}),G(10),T(f.num,{size:430,min:200,w:800,disp:1,color:A,maxL:1,lh:1.05}),T(f.numLabel,{size:70,disp:1,color:I,maxL:1}),G(50),RULE(),G(46),T(f.body,{size:56,min:38,color:S,maxL:3,lh:1.6})];
+  else a=[T(f.title,{size:176,min:90,w:800,disp:1,color:A,maxL:2,lh:1.3}),G(46),RULE(),G(50),T(f.body,{size:66,min:40,color:I,maxL:4,lh:1.65}),G(30),T(f.sub,{size:48,color:S,maxL:2,lh:1.5})]}
+ else if(L==='list'){
+  a=[T(f.title,{size:104,min:60,w:800,disp:1,color:A,maxL:3,lh:1.3}),G(30),RULE(),G(44),{k:'rows',items:String(f.items||'').split('\n').map(s=>s.trim()).filter(Boolean),size:54},G(40),T(f.note,{size:38,min:28,color:S,maxL:4,lh:1.6})]}
+ else if(L==='count'){
+  const d=Math.ceil((new Date((f.date||iso(new Date()))+'T00:00:00')-today0())/864e5);
+  a=[T(f.label,{size:88,min:50,w:700,disp:1,color:I,maxL:2,lh:1.3}),G(14),T(d>0?String(d):'اليوم',{size:d>0?470:300,min:160,w:800,disp:1,color:A,maxL:1,lh:1.05}),d>0?T(f.unit,{size:96,disp:1,color:I,maxL:1}):null,G(50),RULE(),G(40),T(f.body,{size:46,color:S,maxL:3,lh:1.6})]}
+ else if(L==='table'){
+  a=[T(f.title,{size:94,min:56,w:800,disp:1,color:A,maxL:2,lh:1.3}),G(10),f.date&&T('بتاريخ '+f.date,{size:42,color:S,maxL:1}),G(40),{k:'table',rows:String(f.rows||'').split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(r=>r[0]),size:48},G(36),T(f.note,{size:34,min:26,color:S,maxL:3,lh:1.6})]}
+ return a.filter(Boolean)}
+
+function prep(bl,b){const sc=ST.scale/100;
+ for(const x of bl){
+  if(x.k==='t'){let size=x.size*sc;for(let i=0;i<40;i++){ctx.font=fnt(x,size);x.lines=wrap(x.text,x.maxW);if(x.lines.length>x.maxL&&size>x.min*sc)size-=4;else break}x.fs=size;x.h=x.lines.length*size*x.lh}
+  else if(x.k==='g')x.h=x.h*sc;
+  else if(x.k==='r')x.h=14;
+  else if(x.k==='pill'){const s=48*sc;ctx.font=fnt({w:700,disp:1},s);x.fs=s;x.pw=Math.min(ctx.measureText(x.text).width+110,W-160);x.h=s*1.9}
+  else if(x.k==='rows'){const s=x.size*sc;ctx.font=fnt({w:600},s);x.fs=s;x.rows=x.items.map(t=>({lines:wrap(num(t),W-420)}));x.rows.forEach(r=>r.h=Math.max(r.lines.length*s*1.35,s*1.5)+30);x.h=x.rows.reduce((q,r)=>q+r.h,0)}
+  else if(x.k==='table'){const s=x.size*sc;x.fs=s;x.rh=s*2.05;x.h=x.rows.length*x.rh}}}
+
+function drawBlocks(bl,b){const top=310,bot=1590,tot=bl.reduce((q,x)=>q+x.h,0);let y=Math.max(top,top+(bot-top-tot)/2);
+ ctx.textBaseline='top';ctx.direction='rtl';
+ for(const x of bl){
+  if(x.k==='t'){ctx.font=fnt(x,x.fs);ctx.fillStyle=x.color;ctx.textAlign='center';x.lines.forEach((l,i)=>ctx.fillText(l,W/2,y+i*x.fs*x.lh+(x.fs*x.lh-x.fs)/2,W-120))}
+  else if(x.k==='r'){ctx.strokeStyle=b.acc;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-150,y+7);ctx.lineTo(W/2-18,y+7);ctx.moveTo(W/2+18,y+7);ctx.lineTo(W/2+150,y+7);ctx.stroke();ctx.fillStyle=b.acc;ctx.save();ctx.translate(W/2,y+7);ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.restore()}
+  else if(x.k==='pill'){const h=x.fs*1.6;rr(W/2-x.pw/2,y+(x.h-h)/2,x.pw,h,h/2);ctx.strokeStyle=b.acc;ctx.lineWidth=3;ctx.stroke();ctx.fillStyle=b.acc;ctx.font=fnt({w:700,disp:1},x.fs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(x.text,W/2,y+x.h/2+2,x.pw-60);ctx.textBaseline='top'}
+  else if(x.k==='rows'){let yy=y;x.rows.forEach((r,i)=>{const cx=W-150,cyy=yy+r.h/2,rad=x.fs*.62;
+    ctx.fillStyle=b.acc;ctx.beginPath();ctx.arc(cx,cyy,rad,0,7);ctx.fill();ctx.fillStyle=b.g[0];ctx.font=fnt({w:800,disp:1},x.fs*.72);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(num(i+1),cx,cyy+2);
+    ctx.fillStyle=b.ink;ctx.font=fnt({w:600},x.fs);ctx.textAlign='right';r.lines.forEach((l,j)=>ctx.fillText(l,cx-rad-28,cyy+(j-(r.lines.length-1)/2)*x.fs*1.35+2));ctx.textBaseline='top';yy+=r.h})}
+  else if(x.k==='table'){x.rows.forEach((r,i)=>{const yy=y+i*x.rh,h=x.rh-14;rr(110,yy,W-220,h,18);ctx.fillStyle=b===BGS.sand?'rgba(14,27,46,.07)':'rgba(255,255,255,.09)';ctx.fill();ctx.strokeStyle=b.acc;ctx.globalAlpha=.4;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;
+    ctx.textBaseline='middle';ctx.fillStyle=b.ink;ctx.font=fnt({w:600},x.fs);ctx.textAlign='right';ctx.fillText(num(r[0]),W-160,yy+h/2+2,560);
+    ctx.fillStyle=b.acc;ctx.font=fnt({w:800,disp:1},x.fs*1.05);ctx.textAlign='left';ctx.direction='ltr';ctx.fillText(num(r[1]||'—'),160,yy+h/2+2,260);ctx.direction='rtl';ctx.textBaseline='top'})}
+  y+=x.h}}
+
+function footer(b){let y=1650;ctx.direction='ltr';ctx.textBaseline='top';ctx.textAlign='center';
+ if(ST.showPhone||ST.showFal){ctx.strokeStyle=b.acc;ctx.globalAlpha=.7;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,y-16);ctx.lineTo(W-150,y-16);ctx.stroke();ctx.globalAlpha=1}
+ if(ST.showPhone&&ST.phone.trim()){ctx.fillStyle=b.ink;ctx.font=`800 70px '${ST.fontB}',Tajawal,sans-serif`;{const gs=num(ST.phone).trim().split(/\s+/),sp=22,ws=gs.map(g=>ctx.measureText(g).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(gs.length-1);let x=W/2-tot/2;ctx.textAlign='left';gs.forEach((g,i)=>{ctx.fillText(g,x,y+8);x+=ws[i]+sp});ctx.textAlign='center'}y+=100}
+ if(ST.showFal&&ST.fal.trim()){ctx.direction='rtl';ctx.fillStyle=b.sub;ctx.font=`500 30px '${ST.fontB}',Tajawal,sans-serif`;ctx.fillText('رخصة فال '+num(ST.fal),W/2,y+14,W-200)}}
+
+function draw(){const b=BGS[ST.bg];ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.shadowColor='transparent';
+ if(ST.bg==='photo'&&ST.photo){const im=ST.photo,s=Math.max(W/im.width,H/im.height);ctx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);ctx.fillStyle=`rgba(8,16,30,${ST.ov/100})`;ctx.fillRect(0,0,W,H)}
+ else{grad(b.g);pattern(b.pat);if(b.moon)moon();
+  if(ST.bg==='photo'){ctx.fillStyle='rgba(255,255,255,.5)';ctx.font="500 44px Tajawal";ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText('ارفع صورة الخلفية',W/2,H/2)}}
+ frame(b);if(ST.showLogo)logo(b);
+ if(ST.bg==='photo'){ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=14}
+ const bl=blocks(b);prep(bl,b);drawBlocks(bl,b);footer(b);ctx.shadowColor='transparent';ctx.shadowBlur=0;
+ renderPrompt();checkWarn()}
+
+/* ===== الواجهة ===== */
+function applyVariant(){const t=TOPICS[ST.topic],prev=ST.f||{};let v=t.v[ST.vi%t.v.length];if(typeof v==='function')v=v();const n={...v};for(const k of (t.keep||[]))if(prev[k]!==undefined)n[k]=prev[k];ST.f=n}
+function setTopic(id,keep){ST.topic=id;ST.vi=0;ST.f={};applyVariant();if(!keep){ST.bg=TOPICS[id].bg}uiAll();draw()}
+function uiAll(){uiTabs();uiTopics();uiFields();uiBgs();uiVars();$('photoBox').hidden=ST.bg!=='photo'}
+let curCat='deen';
+function uiTabs(){const el=$('tabs');el.textContent='';for(const [k,n] of Object.entries(CATS)){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',curCat===k);b.onclick=()=>{curCat=k;uiTabs();uiTopics()};el.append(b)}
+ const r=document.createElement('button');r.textContent='🎲 عشوائي';r.onclick=()=>suggest(true);el.append(r)}
+function uiTopics(){const el=$('topics');el.textContent='';for(const [id,t] of Object.entries(TOPICS)){if(t.cat!==curCat)continue;const b=document.createElement('button');b.textContent=t.n;b.setAttribute('aria-pressed',ST.topic===id);b.onclick=()=>setTopic(id);el.append(b)}}
+function uiFields(){const t=TOPICS[ST.topic],el=$('fields');el.textContent='';$('thint').hidden=!t.hint;$('thint').textContent=t.hint||'';
+ for(const k of t.fields){const [lab,kind]=F[k];const l=document.createElement('label');l.textContent=lab;l.htmlFor='f_'+k;el.append(l);
+  let i;if(kind==='ta'||kind==='ta6'){i=document.createElement('textarea');if(kind==='ta6')i.style.minHeight='130px'}else{i=document.createElement('input');if(k==='date'&&t.layout==='count')i.type='date'}
+  i.id='f_'+k;i.value=ST.f[k]||'';i.oninput=()=>{ST.f[k]=i.value;draw()};el.append(i)}}
+function uiBgs(){const el=$('bgs');el.textContent='';for(const [k,b] of Object.entries(BGS)){const x=document.createElement('button');x.textContent=b.n;x.setAttribute('aria-pressed',ST.bg===k);x.onclick=()=>{ST.bg=k;uiBgs();$('photoBox').hidden=k!=='photo';draw()};el.append(x)}}
+function uiVars(){const n=TOPICS[ST.topic].v.length;$('varBox').hidden=n<2;$('vcount').textContent=AR(n);const el=$('vars');el.textContent='';
+ for(let i=0;i<n;i++){const b=document.createElement('button');const nm=TOPICS[ST.topic].names;b.textContent=nm&&nm[i]?nm[i]:AR(i+1);b.style.minWidth='44px';b.setAttribute('aria-pressed',(ST.vi%n)===i);b.onclick=()=>{ST.vi=i;applyVariant();uiFields();uiVars();draw()};el.append(b)}}
+$('vary').onclick=()=>{ST.vi=(ST.vi+1)%TOPICS[ST.topic].v.length;applyVariant();uiFields();uiVars();draw()};
+function suggest(shuffle){const d=new Date(),h=hijriDay(d),pool=Object.keys(TOPICS);let id;
+ if(!shuffle){if(d.getDay()===5)id=Math.random()<.5?'jumuah':'friday';else if(h>=13&&h<=15)id='white';else id=pool[Math.floor(Math.random()*pool.length)]}
+ else{let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===ST.topic&&pool.length>1);id=c;
+  if(d.getDay()===5&&Math.random()<.4)id='jumuah';if(h>=13&&h<=15&&Math.random()<.4)id='white'}
+ curCat=TOPICS[id].cat;setTopic(id);if(TOPICS[id].v.length>1){ST.vi=Math.floor(Math.random()*TOPICS[id].v.length);applyVariant();uiFields();uiVars();draw()}
+ toast('اقتراح: '+TOPICS[id].n)}
+$('rand').onclick=()=>suggest(true);
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
+function checkWarn(){const w=$('warn');if(ST.topic==='banks'&&/\|\s*—?\s*$/m.test(String(ST.f.rows||''))){w.hidden=false;w.textContent='النسب فاضية (—). اكتب النسبة بعد الخط | قبل الحفظ.'}else w.hidden=true}
+function renderPrompt(){const t=TOPICS[ST.topic],pal={navy:'كحلي غامق وذهبي',green:'أخضر سعودي غامق وذهبي',night:'كحلي ليلي مع لمسات ذهبية',sand:'بيج رملي فاتح مع لمسات ذهبية',dusk:'بنفسجي داكن يتدرج إلى برتقالي غروب',photo:'كحلي وذهبي'}[ST.bg];
+ $('prompt').value=`خلفية عمودية بنسبة 9:16 لتصميم ستوري. ${t.mood}. الألوان: ${pal}. اترك مساحة هادئة وفارغة في المنتصف للنص. ممنوع أي نصوص أو حروف أو أرقام أو شعارات أو وجوه أشخاص. جودة عالية وإضاءة سينمائية ناعمة.`}
+$('copyP').onclick=async()=>{const p=$('prompt');try{await navigator.clipboard.writeText(p.value)}catch(e){p.removeAttribute('readonly');p.select();try{document.execCommand('copy')}catch(_){}p.setAttribute('readonly','')}toast('تم نسخ الوصف')};
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{ST.photo=im;draw()};im.src=URL.createObjectURL(f)};
+$('ov').oninput=e=>{ST.ov=+e.target.value;$('ovv').textContent=AR(ST.ov)+'٪';draw()};
+$('scale').oninput=e=>{ST.scale=+e.target.value;$('scv').textContent=AR(ST.scale)+'٪';draw()};
+$('fontD').append(...FONTS.map(f=>{const o=document.createElement('option');o.value=o.textContent=f;return o}));
+$('fontD').onchange=async e=>{ST.fontD=e.target.value;try{await document.fonts.load(`700 40px '${ST.fontD}'`)}catch(_){}draw()};
+for(const k of ['showLogo','showPhone','showFal','ar'])$(k).onchange=e=>{ST[k]=e.target.checked;draw()};
+$('phone').oninput=e=>{ST.phone=e.target.value;draw()};$('fal').oninput=e=>{ST.fal=e.target.value;draw()};
+$('phone').value=ST.phone;$('fal').value=ST.fal;$('ovv').textContent=AR(ST.ov)+'٪';$('scv').textContent=AR(ST.scale)+'٪';
+
+/* ===== الحفظ ===== */
+let dl=null;
+(async()=>{if(window.claude&&claude.use){try{claude.use('downloads').then(d=>dl=d)}catch(_){}}})();
+$('save').onclick=async()=>{draw();
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png')),name=`ufuq-${ST.topic}-${Date.now().toString(36)}.png`;
+ if(dl){try{await dl.save({filename:name,data:blob});return}catch(_){}}
+ try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const url=URL.createObjectURL(blob),ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(5,10,20,.96);display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;overflow:auto;direction:rtl';
+ const t=document.createElement('p');t.style.cssText='color:#fff;font:700 17px Tajawal,sans-serif;margin:4px 0;text-align:center;line-height:1.7';t.textContent='اضغط مطولًا على الصورة واختر «حفظ في الصور»';
+ const img=document.createElement('img');img.src=url;img.alt='التصميم';img.style.cssText='max-width:100%;max-height:70vh;object-fit:contain;border-radius:10px;-webkit-touch-callout:default';
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
+ const a1=document.createElement('a');a1.href=url;a1.download=name;a1.textContent='تنزيل الملف';a1.style.cssText='background:#C9A35A;color:#0E1B2E;font:700 16px Tajawal,sans-serif;padding:12px 20px;border-radius:12px;text-decoration:none';
+ const x=document.createElement('button');x.textContent='إغلاق';x.style.cssText='font:700 16px Tajawal,sans-serif;padding:12px 24px;border-radius:12px;border:1px solid #C9A35A;background:transparent;color:#fff';x.onclick=()=>{ov.remove();URL.revokeObjectURL(url)};
+ row.append(a1,x);ov.append(t,img,row);document.body.append(ov)};
+
+/* ===== تشغيل ===== */
+(async()=>{try{await Promise.all(FONTS.map(f=>document.fonts.load(`700 40px '${f}'`)))}catch(_){}
+ document.fonts&&(document.fonts.onloadingdone=()=>draw());
+ const d=new Date();let id='jumuah';if(d.getDay()===5)id='jumuah';else if(hijriDay(d)>=13&&hijriDay(d)<=15)id='white';else id='adhkar';
+ curCat=TOPICS[id].cat;setTopic(id)})();
+setTopic('jumuah');
+</script>
+</body>
+</html>
