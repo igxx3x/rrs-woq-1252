@@ -78,6 +78,8 @@ select{width:100%}
 .tbc{position:relative;color:#C9A35A;font-size:22px;cursor:pointer}.tbc input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 #tbK,#tbR{display:none;gap:4px}#tbK.on,#tbR.on{display:inline-flex}#tbK button{font-size:13px}
 #tbText{width:100%;padding:8px;font-size:16px}
+#tbMore{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--line);padding-top:6px}#tbMore .tbr{direction:rtl}#tbMore select{width:100%;font-size:15px;padding:7px}.tbl{font-size:12px;color:var(--muted);min-width:44px}#tbSh,#tbBg{display:inline-flex}#tbSh[hidden],#tbBg[hidden],#tbAl[hidden],#tbFn[hidden],#tbAp[hidden]{display:none}
+#undo,#redo{flex:0 0 46px!important;padding:12px 0!important;font-size:18px}#editAll>h2{margin-bottom:0}
 .ly>input{grid-row:2;grid-column:1/-1}.ly .lyi{display:none}
 </style>
 </head>
@@ -92,6 +94,7 @@ select{width:100%}
   <button class="big" data-go="land" style="--c:#3F9B6E"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l9-4 7 6-3 10-12-2z"/><path d="M4 8v0M13 4v0"/></svg></span><b>أراضي للبيع</b><small>رسم للقطعة بالأطوال والشوارع</small></button>
   <button class="big" data-go="sale" style="--c:#2F7FC1"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg></span><b>عقار للبيع أو للاستثمار</b><small>بطاقات المكونات والمميزات</small></button>
   <button class="big" data-go="rent" style="--c:#D9743F"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14a4 4 0 1 0 .01 0zM11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span><b>إيجار</b><small>الصورة والمكونات والدفعات</small></button>
+  <a class="big" href="social.html" style="--c:#8E6BBF;text-decoration:none"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg></span><b>اكتب براحتك</b><small>أذكار، مناسبات، نسب البنوك، عدّ تنازلي</small></a>
  </div>
 </div>
 <div id="app" hidden>
@@ -102,39 +105,19 @@ select{width:100%}
   <div id="stage"><canvas id="cv" aria-label="معاينة الإعلان"></canvas>
   <div id="ftb" hidden>
    <div class="tbr"><button data-a="L" aria-label="يسار">◀</button><button data-a="U" aria-label="فوق">▲</button><button data-a="D" aria-label="تحت">▼</button><button data-a="R" aria-label="يمين">▶</button><i></i><button data-a="s-" aria-label="تصغير">S−</button><button data-a="s+" aria-label="تكبير">S+</button></div>
-   <div class="tbr"><button data-a="edit" aria-label="تعديل النص">✎</button><button data-a="b" aria-label="عريض"><b>B</b></button><label class="tbc" aria-label="اللون">●<input type="color" id="colorPick"></label><button data-a="lock" aria-label="قفل">🔓</button><button data-a="del" aria-label="حذف">🗑</button><button data-a="ctr" aria-label="توسيط" style="font-size:13px">توسيط</button><span id="tbR"><button data-a="r-" aria-label="تدوير لليسار">↺</button><button data-a="r+" aria-label="تدوير لليمين">↻</button></span><span id="tbK"><button data-a="k+" aria-label="مدّ الحروف">مدّ</button><button data-a="k-" aria-label="قصّر الحروف">قصّر</button></span></div>
+   <div class="tbr"><button data-a="edit" aria-label="تعديل النص">✎</button><button data-a="b" aria-label="عريض"><b>B</b></button><label class="tbc" aria-label="اللون">●<input type="color" id="colorPick"></label><button data-a="lock" aria-label="قفل">🔓</button><button data-a="del" aria-label="حذف">🗑</button><button data-a="more" aria-label="المزيد" style="font-size:13px">المزيد ⚙</button></div>
+   <div id="tbMore" hidden>
+    <div class="tbr" id="tbAl"><span class="tbl">محاذاة</span><button data-a="alR">يمين</button><button data-a="alC">وسط</button><button data-a="alL">يسار</button></div>
+    <div class="tbr"><span id="tbSh"><button data-a="sh">ظل</button></span><span id="tbBg"><button data-a="tbg">خلفية</button></span><button data-a="ctr">توسيط</button><button data-a="rst">تلقائي ↺</button></div>
+    <div class="tbr" id="tbFn"><select id="tbFont" aria-label="الخط"></select></div>
+    <div class="tbr" id="tbAp"><span class="tbl">شفافية</span><input type="range" id="tbAlpha" min="10" max="100" style="flex:1;padding:0;min-width:110px"><b id="tbAlphaV" style="font-size:12px;min-width:36px"></b></div>
+    <div class="tbr"><span id="tbR"><button data-a="r-" aria-label="تدوير لليسار">↺</button><button data-a="r+" aria-label="تدوير لليمين">↻</button></span><span id="tbK"><button data-a="k+" aria-label="مدّ الحروف">مدّ</button><button data-a="k-" aria-label="قصّر الحروف">قصّر</button></span></div>
+   </div>
    <input type="text" id="tbText" hidden aria-label="النص">
   </div></div>
   <p class="hint" id="cvHint">اضغط على أي نص أو على الصورة، ثم اسحب لتحريكه.</p>
-  <details id="layersD"><summary>كل العناصر — تحكم كامل بكل نص</summary><p class="hint">عدّل النص، أخفِه، أو اضغط اسمه لتحريكه وتغيير خطه وحجمه ولونه وشفافيته. «تلقائي» يرجّع النص من الحقول.</p><div class="row" style="margin:6px 0"><button id="lockAll">🔒 قفل الكل</button><button id="unlockAll">🔓 فك القفل</button></div><div id="layers"></div></details>
-  <details id="ctl"><summary>ضبط المظهر (الكروت، الكحلي، الأحجام)</summary>
-   <p class="hint">تصميم جاهز</p><div class="row" id="presets"></div>
-   <p class="hint">درجة اللون</p><div class="row" id="palChips"></div>
-   <div id="cardCtl">
-    <p class="hint">شكل البطاقات</p><div class="row" id="cstyles"></div>
-    <div class="row" style="margin-top:8px" id="csRow">
-     <span>حجم البطاقات %</span>
-     <button id="csDown" aria-label="تصغير البطاقات">−</button>
-     <input type="number" id="cs" min="50" max="140" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم البطاقات بالنسبة المئوية">
-     <button id="csUp" aria-label="تكبير البطاقات">+</button>
-    </div>
-    <label class="rng">خلفية البطاقات <input type="range" id="cardAlpha" min="0" max="100"><b id="cardAlphaV"></b></label>
-   </div>
-   <div class="row" style="margin-top:8px" id="fsRow">
-    <span>حجم المميزات %</span>
-    <button id="fsDown" aria-label="تصغير المميزات">−</button>
-    <input type="number" id="fs" min="50" max="160" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم المميزات بالنسبة المئوية">
-    <button id="fsUp" aria-label="تكبير المميزات">+</button>
-   </div>
-   <div class="row" style="margin-top:8px">
-    <span>حجم النصوص %</span>
-    <button id="tsDown" aria-label="تصغير النصوص">−</button>
-    <input type="number" id="ts" min="70" max="140" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم النصوص بالنسبة المئوية">
-    <button id="tsUp" aria-label="تكبير النصوص">+</button>
-   </div>
-   <label class="rng">الكحلي من الأعلى <input type="range" id="ovTop" min="0" max="100"><b id="ovTopV"></b></label>
-   <label class="rng">الكحلي من الأسفل <input type="range" id="ovBot" min="0" max="100"><b id="ovBotV"></b></label>
-  </details>
+  
+  
   <div id="tools" hidden>
    <textarea id="edText" rows="2" aria-label="تعديل النص"></textarea>
    <div class="row" style="margin-top:6px" id="elCtl">
@@ -149,7 +132,7 @@ select{width:100%}
    </div>
   </div>
   <div class="row" id="actbar" style="margin-top:8px">
-   <button class="main" id="save">حفظ الصورة</button>
+   <button id="undo" aria-label="تراجع (Ctrl+Z)" disabled>↶</button><button id="redo" aria-label="إعادة" disabled>↷</button><button class="main" id="save">حفظ الصورة</button>
    <button id="add">+ نص</button>
    <button id="addSq">+ مربع</button>
    <button id="resetAll">إرجاع التصميم</button>
@@ -181,6 +164,7 @@ select{width:100%}
   <p class="hint">للأرض اللي ما لها صورة: اختر خلفية جاهزة جذابة.</p><div class="row" id="bgChips"></div>
   <p class="hint" id="bgHint"></p>
   <label class="row"><input type="checkbox" id="plotOn"> إظهار الكروكي (رسم القطعة بالأطوال والشوارع)</label>
+  <label class="row" id="plotBgRow"><input type="checkbox" id="plotBg"> خلفية خلف الكروكي (الافتراضي: بدون خلفية، خط فوقه وخط تحته)</label>
   <label class="row"><input type="checkbox" id="mapOn"> إظهار الخريطة بطابع كحلي</label>
   <label class="rng">ارتفاع اللوحة <input type="range" id="panelH" min="360" max="760" step="10"><b id="panelHV"></b></label>
   <div id="mapBox" hidden>
@@ -209,6 +193,7 @@ select{width:100%}
  <section>
   <h2>السعر والخطوط</h2>
   <p class="hint">شكل السعر</p><div class="row" id="pstyles"></div>
+  <label for="fP">خط السعر</label><select id="fP"></select>
   <label class="row"><input type="checkbox" id="frameOn" checked> إطار ذهبي رفيع حول الإعلان</label>
   <label class="row"><input type="checkbox" id="arNum" checked> أرقام عربية (الجوالات تبقى إنجليزية)</label>
   <label>تمديد حروف العنوان (كشيدة)</label>
@@ -222,6 +207,39 @@ select{width:100%}
   <div style="margin-top:12px"><p class="hint" id="symMsg" role="status"></p>
    <input type="file" id="symFile" accept="image/svg+xml,image/png,image/webp" aria-label="رفع رمز الريال">
    <p class="hint"><a href="https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx" target="_blank" rel="noopener">تحميل الرمز الرسمي من البنك المركزي</a></p></div>
+ </section>
+
+ <section id="editAll"><h2 id="editAllH">التعديل الشامل</h2>
+  <details id="layersD"><summary>كل العناصر — تحكم كامل بكل نص</summary><p class="hint">عدّل النص، أخفِه، أو اضغط اسمه لتحريكه وتغيير خطه وحجمه ولونه وشفافيته. «تلقائي» يرجّع النص من الحقول.</p><div class="row" style="margin:6px 0"><button id="lockAll">🔒 قفل الكل</button><button id="unlockAll">🔓 فك القفل</button></div><div id="layers"></div></details>
+  <details id="ctl"><summary>ضبط المظهر (الكروت، الكحلي، الأحجام)</summary>
+   <p class="hint">تصميم جاهز</p><div class="row" id="presets"></div>
+   <p class="hint">درجة اللون</p><div class="row" id="palChips"></div>
+   <div id="cardCtl">
+    <p class="hint">شكل البطاقات</p><div class="row" id="cstyles"></div>
+    <div class="row" style="margin-top:8px" id="csRow">
+     <span>حجم البطاقات %</span>
+     <button id="csDown" aria-label="تصغير البطاقات">−</button>
+     <input type="number" id="cs" min="50" max="140" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم البطاقات بالنسبة المئوية">
+     <button id="csUp" aria-label="تكبير البطاقات">+</button>
+    </div>
+    <label class="rng">خلفية البطاقات <input type="range" id="cardAlpha" min="0" max="100"><b id="cardAlphaV"></b></label>
+    <label class="row"><input type="checkbox" id="cardFit" checked> قياس البطاقة على النص (هوامش أقل)</label>
+   </div>
+   <div class="row" style="margin-top:8px" id="fsRow">
+    <span>حجم المميزات %</span>
+    <button id="fsDown" aria-label="تصغير المميزات">−</button>
+    <input type="number" id="fs" min="50" max="160" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم المميزات بالنسبة المئوية">
+    <button id="fsUp" aria-label="تكبير المميزات">+</button>
+   </div>
+   <div class="row" style="margin-top:8px">
+    <span>حجم النصوص %</span>
+    <button id="tsDown" aria-label="تصغير النصوص">−</button>
+    <input type="number" id="ts" min="70" max="140" step="5" inputmode="numeric" style="width:80px;text-align:center" aria-label="حجم النصوص بالنسبة المئوية">
+    <button id="tsUp" aria-label="تكبير النصوص">+</button>
+   </div>
+   <label class="rng">الكحلي من الأعلى <input type="range" id="ovTop" min="0" max="100"><b id="ovTopV"></b></label>
+   <label class="rng">الكحلي من الأسفل <input type="range" id="ovBot" min="0" max="100"><b id="ovBotV"></b></label>
+  </details>
  </section>
 </div>
 </main>
@@ -245,7 +263,7 @@ const AREAF=['parts','feats','pay'];
 const PZW=760,PZH=364; // مقاس منطقة الرسم التقريبي داخل لوحة الأرض
 function rectPts(wl,dl,zw=PZW,zh=PZH){let hn=.88,wn=hn*zh*(wl/dl)/zw;if(wn>.92){wn=.92;hn=wn*zw*(dl/wl)/zh}
  const x0=(1-wn)/2,y0=(1-hn)/2;return [[x0,y0],[x0+wn,y0],[x0+wn,y0+hn],[x0,y0+hn]]}
-const KEEPK=['bg','textScale','cardScale','cardStyle','cardAlpha','ovTop','ovBot','featScale','panelH','mapStyle'];
+const KEEPK=['plotBg','cardFit','bg','textScale','cardScale','cardStyle','cardAlpha','ovTop','ovBot','featScale','panelH','mapStyle'];
 function freshTpl(tp,blank){
  const d={...SAMPLE[tp],cardStyle:'outline',cardAlpha:40,ovTop:70,ovBot:88,featScale:100,panelH:380,plotOn:'',mapOn:'',mapStyle:'navy'};
  if(blank)for(const k of Object.keys(SAMPLE[tp]))d[k]='';
@@ -260,7 +278,20 @@ try{let s=JSON.parse(localStorage.getItem(KEY)),mig=false;if(!s){s=JSON.parse(lo
    ST.t[k]={d:{...ST.t[k].d,...o.d},ov:o.ov||{},extra:o.extra||[]};
    const d=ST.t[k].d;if(k==='land'&&(!Array.isArray(d.pts)||d.pts.length<3||!Array.isArray(d.sides)||d.sides.length!==d.pts.length)){const f=freshTpl('land').d;d.pts=f.pts;d.sides=f.sides}}}}catch(e){}
 const S=ST.shared;
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,ST}))}catch(e){}};
+const BGC=[null,'rgba(8,20,40,.78)','#E4C07A','rgba(255,255,255,.92)'];
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,ST}))}catch(e){}};
+const persist=()=>{store();pushHist()};
+const HS={};let HLOCK=false;
+const hsnap=()=>JSON.stringify({s:ST.shared,d:TS&&TS.d,ov:TS&&TS.ov,ex:TS&&TS.extra,sq:TS&&TS.sqs});
+function pushHist(){if(!TS||!cur||HLOCK)return;const H=HS[cur];if(!H)return;const sn=hsnap();if(H.a[H.i]===sn)return;const now=Date.now();
+ if(H.i===H.a.length-1&&H.i>0&&now-H.t<700){H.a[H.i]=sn}else{H.a=H.a.slice(0,H.i+1);H.a.push(sn);if(H.a.length>100)H.a.shift();H.i=H.a.length-1}
+ H.t=now;histBtns()}
+function histBtns(){const H=HS[cur],u=$('undo'),r=$('redo');if(!u||!r)return;u.disabled=!H||H.i<=0;r.disabled=!H||H.i>=H.a.length-1}
+function histGo(dir){const H=HS[cur];if(!H)return;const j=H.i+dir;if(j<0||j>=H.a.length)return;H.i=j;H.t=0;const o=JSON.parse(H.a[j]);HLOCK=true;
+ for(const k of Object.keys(S))delete S[k];Object.assign(S,o.s);TS.d=o.d;TS.ov=o.ov||{};TS.extra=o.ex||[];TS.sqs=o.sq||[];store();
+ for(const k of ['fal','license','adNo','contract'])$('s_'+k).value=S[k]||'';
+ $('phBig').value=S.phoneBig||80;$('phSmall').value=S.phoneSmall||44;$('kash').value=S.kash||0;$('frameOn').checked=S.frame!==false;$('arNum').checked=!!S.arNum;
+ buildPhones();refreshFonts();syncCtl();buildForm();lySig='';select(null);HLOCK=false;histBtns()}
 const TB=document.getElementById('ftb');let tbT=null;
 let cur=null,TS=null,photo=null,pz={x:0,y:0,s:1},sel=null,els=[],mapMode=false,PG=null,mapImg=null,mz={x:0,y:0,s:1};
 const photos={},pzs={},maps={},mzs={};
@@ -438,10 +469,12 @@ function priceBlock(b,k,c,lab){
  const curW=!!has&&!/[^\d٠-٩,،.٬ ]/.test(d.price),symTxt=symOK()?'⃁':(symImg?'':'ريال');
  const onReq=(cur==='rent'||(cur==='sale'&&d.deal==='للاستثمار'))?'السعر عند التواصل':'البيع على السوم';
  const price=has?num(fmt)+(curW&&symTxt?' '+symTxt:''):onReq;
- const ps=S.priceStyle||'band',num0=has?num(fmt):'',pc=ps==='line'?{p:c.accent,l:c.sub}:{p:c.bandInk,l:c.labInk};
+ const ps=S.priceStyle||'band',num0=has?num(fmt):'',isLn=/^ln\d$/.test(ps),pc=(ps==='line'||isLn)?{p:c.accent,l:c.sub}:{p:c.bandInk,l:c.labInk};
  const P=(x,y,w,h)=>b.out.push({id:'pricebg',rect:true,style:ps,x,y,w,h,color:c.pA});
  if(ps==='band'){P(0,b.y,W,130*k);T('pricelab',lab,W/2,b.y+14*k,26,{weight:500,color:pc.l});
   T('price',price,W/2,b.y+46*k,60,{weight:800,color:pc.p,max:W-120});b.add(164)}
+ else if(isLn){P(70*k,b.y,W-140*k,176*k);T('pricelab',lab,W/2,b.y+26*k,28,{weight:500,color:pc.l});
+  T('price',price,W/2,b.y+66*k,84,{weight:800,color:pc.p,max:W-180});b.add(208)}
  else if(ps==='line'){P(70*k,b.y,W-140*k,150*k);T('pricelab',lab,W/2,b.y+4*k,28,{weight:500,color:pc.l});
   T('price',price,W/2,b.y+44*k,86,{weight:800,color:pc.p,max:W-160});b.add(176)}
  else if(ps==='badge'){const dd=270*k,cx=W-70*k-dd/2;P(cx-dd/2,b.y-24*k,dd,dd);
@@ -480,7 +513,14 @@ function bottomBlock(k,c){
   b.add(150)}
  if(cur!=='land'){
   const items=lines(d.parts),f=(+d.cardScale||100)/100,cs=d.cardStyle||'outline',row=cs==='row'||cs==='square',bgA=(d.cardAlpha??40)/100;
-  if(items.length){
+  if(items.length&&d.cardFit!=='0'){
+   const size=(row?30:29)*k*f,gap=(row?14:16)*k,ch=row?size*2.55:size*4.05;ctx.font=`500 ${size}px ${FB()},Tajawal,sans-serif`;
+   const ws=items.map(t=>{const tw=Math.min(ctx.measureText(num(t)).width,W-260);return row?tw+ch*.83+34:Math.max(size*3.6,tw+size*1.7)});
+   const rows=[];let cr=[],cw=0;ws.forEach((w,i)=>{const nd=cr.length?cw+gap+w:w;if(cr.length&&nd>W-100){rows.push(cr);cr=[i];cw=w}else{cr.push(i);cw=nd}});if(cr.length)rows.push(cr);
+   rows.forEach((rw,r)=>{const tot=rw.reduce((a,i)=>a+ws[i],0)+gap*(rw.length-1);let xr=(W+tot)/2;
+    rw.forEach(i=>{const w=ws[i];xr-=w;b.out.push({id:'part'+i,card:true,style:cs,bgA,icon:iconOf(items[i],'parts'),text:num(items[i]),x:xr,y:b.y+r*(ch+gap),w,h:ch,size,color:c.cardInk,accent:c.accent});xr-=gap})});
+   b.add((rows.length*(ch+gap))/k+8)}
+  else if(items.length){
    if(row){const gap=14*k,cw=(W-100-gap)/2*f,ch=92*k*f,per=Math.max(1,Math.floor((W-100+gap)/(cw+gap)+.001));
     items.forEach((t,i)=>{const r=Math.floor(i/per),n=Math.min(per,items.length-r*per),col=i%per,rowW=n*cw+(n-1)*gap,x=(W+rowW)/2-cw-col*(cw+gap);
      b.out.push({id:'part'+i,card:true,style:cs,bgA,icon:iconOf(t,'parts'),text:num(t),x,y:b.y+r*(ch+gap),w:cw,h:ch,size:30*k*f,color:c.cardInk,accent:c.accent})});
@@ -586,11 +626,13 @@ function renderLayers(){const box=$('layers');if(!box)return;
 function apply(e){
  const o=TS.ov[e.id];const r={...e};
  if(r.text!==undefined&&!r.card&&!r.keep){r.size*=(+TS.d.textScale||100)/100}
+ if(e.id==='price'&&S.fontP)r.font=S.fontP;
  if(!o)return r;
+ if(o.al&&r.text!==undefined&&!r.card&&!r.feat&&!r.symOnly){r.align={R:'right',L:'left',C:'center'}[o.al]||r.align;r.x={R:W-70,L:70,C:W/2}[o.al]}
  r.x+=o.dx||0;r.y+=o.dy||0;const s=o.s||1;
  if(r.text!==undefined){r.size*=s;if(r.card||r.feat){r.w*=s;r.h*=s}else r.max*=s;if(o.text!==undefined&&(o.base===e.text||FIXED.test(e.id)))r.text=o.text}
  else{r.w*=s;r.h*=s}
- if(o.b!==undefined&&r.text!==undefined)r.weight=o.b?800:400;r.lock=o.lock;if(o.rot)r.rot=o.rot;if(o.color)r.color=o.color;if(o.font)r.font=o.font;if(o.a!==undefined)r.alpha=o.a/100;r.hidden=o.hidden;return r;
+ if(o.b!==undefined&&r.text!==undefined)r.weight=o.b?800:400;r.lock=o.lock;if(o.rot)r.rot=o.rot;if(o.bg>=2)r.color='#0E1B2E';if(o.color)r.color=o.color;r.sh=o.sh;r.tbg=BGC[o.bg||0];if(o.font)r.font=o.font;if(o.a!==undefined)r.alpha=o.a/100;r.hidden=o.hidden;return r;
 }
 // ===== خلفيات الأراضي =====
 function rrnd(n){let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
@@ -691,16 +733,18 @@ function drawPin(x,y){ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlu
  ctx.fillStyle='#0E1B2E';ctx.beginPath();ctx.arc(x,y-46,10,0,7);ctx.fill()}
 function drawPlot(e){
  const d=TS.d,g=plotGeo(e);PG=g;
+ const ms=d.mapOn&&mapImg?mapStyled():null,bare=!!d.plotOn&&!(d.mapOn&&mapImg)&&!d.plotBg;
+ if(bare){ctx.save();ctx.strokeStyle='rgba(228,192,122,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e.x+10,e.y+2);ctx.lineTo(e.x+e.w-10,e.y+2);ctx.moveTo(e.x+10,e.y+e.h-2);ctx.lineTo(e.x+e.w-10,e.y+e.h-2);ctx.stroke();ctx.restore()}
+ else{
  rr(e.x,e.y,e.w,e.h,26);ctx.fillStyle=(d.mapOn&&mapImg)?'#08121F':'rgba(8,18,31,.3)';ctx.fill();
  ctx.save();rr(e.x,e.y,e.w,e.h,26);ctx.clip();
- const ms=d.mapOn&&mapImg?mapStyled():null;
  if(ms){const cov=Math.max(e.w/ms.width,e.h/ms.height)*mz.s,pw=ms.width*cov,ph=ms.height*cov;ctx.drawImage(ms,e.x+(e.w-pw)/2+mz.x,e.y+(e.h-ph)/2+mz.y,pw,ph);ctx.fillStyle='rgba(8,18,31,.15)';ctx.fillRect(e.x,e.y,e.w,e.h)}
  else{ctx.strokeStyle='rgba(201,163,90,.08)';ctx.lineWidth=2;
   for(let x=e.x+30;x<e.x+e.w;x+=60){ctx.beginPath();ctx.moveTo(x,e.y);ctx.lineTo(x,e.y+e.h);ctx.stroke()}
   for(let y=e.y+30;y<e.y+e.h;y+=60){ctx.beginPath();ctx.moveTo(e.x,y);ctx.lineTo(e.x+e.w,y);ctx.stroke()}
   if(d.mapOn&&!EXP){ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='500 30px Tajawal,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText('ارفع لقطة الخريطة',e.x+e.w/2,e.y+e.h/2)}}
  ctx.restore();
- rr(e.x,e.y,e.w,e.h,26);ctx.strokeStyle='rgba(201,163,90,.4)';ctx.lineWidth=2;ctx.stroke();
+ rr(e.x,e.y,e.w,e.h,26);ctx.strokeStyle='rgba(201,163,90,.4)';ctx.lineWidth=2;ctx.stroke();}
  if(!d.plotOn){if(ms)drawPin(e.x+e.w/2,e.y+e.h/2);return}
  const P=d.pts.map(p=>[g.x0+p[0]*g.zw,g.y0+p[1]*g.zh]),n=P.length,c=cenOf(P);
  const GAP=8,EXT=30;
@@ -756,6 +800,12 @@ function draw(forExport){
   else if(e.id==='pricebg'){const {x,y,w,h}=e,st=e.style||'ticket';
    if(st==='box'){rr(x,y,w,h,12);const g2=ctx.createLinearGradient(x,y,x+w,y+h);g2.addColorStop(0,'#EBCB8B');g2.addColorStop(1,'#C9A35A');ctx.fillStyle=g2;ctx.fill();continue}
    if(st==='chip'){rr(x,y,w,h,h/2);ctx.fillStyle='rgba(8,20,40,.5)';ctx.fill();ctx.strokeStyle='rgba(228,192,122,.85)';ctx.lineWidth=2.5;ctx.stroke();continue}
+   if(/^ln\d$/.test(st)){ctx.save();ctx.fillStyle=ctx.strokeStyle=C.accent;const L=(x1,y1,x2,y2,w2)=>{ctx.lineWidth=w2||2.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+    if(st==='ln2'){L(x,y+2,x+w,y+2);L(x,y+h-2,x+w,y+h-2)}
+    else if(st==='ln3'){for(const yy of [y+2,y+h-2]){L(x,yy,x+w/2-24,yy);L(x+w/2+24,yy,x+w,yy);ctx.save();ctx.translate(x+w/2,yy);ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.restore()}}
+    else if(st==='ln4'){const q=44;for(const [cx,cy,sx,sy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(cx+sx*q,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+sy*q);ctx.stroke()}}
+    else{L(x+w*.3,y+2,x+w*.7,y+2,2);L(x+w*.1,y+h-12,x+w*.9,y+h-12,2);L(x+w*.1,y+h-2,x+w*.9,y+h-2,5)}
+    ctx.restore();continue}
    if(st==='line'){ctx.fillStyle=C.accent;ctx.fillRect(x,y+h*.1,w/2-150*(h/150),2);ctx.fillRect(x+w/2+150*(h/150),y+h*.1,w/2-150*(h/150),2);ctx.fillRect(x+w*.2,y+h-4,w*.6,2);continue}
    const t=document.createElement('canvas');t.width=Math.ceil(w);t.height=Math.ceil(h);const q=t.getContext('2d');
    const g=q.createLinearGradient(0,0,w,st==='badge'?h:0);g.addColorStop(0,e.color[1]);g.addColorStop(.5,e.color[0]);g.addColorStop(1,e.color[1]);
@@ -797,9 +847,12 @@ function draw(forExport){
    const ls=String(e.text).split('\n');let mw=0;const sh=e.symImg&&symImg,sw=sh?symW(e.size*.92):0,gap=sh?e.size*.2:0,off=(sw+gap)/2;
    for(const t of ls)mw=Math.max(mw,Math.min(ctx.measureText(t).width,e.max));
    if(e.pill){const pw=mw+64,ph=e.size*1.3+10;ctx.fillStyle=e.pill;rr(e.x-pw/2,e.y-5,pw,ph,ph/2);ctx.fill();if(e.pillLine){ctx.strokeStyle=e.pillLine;ctx.lineWidth=2.5;ctx.stroke()}ctx.fillStyle=e.color}
+   if(e.tbg){const pad=Math.max(18,e.size*.35),left=e.align==='center'?e.x-mw/2:(e.align==='left'?e.x:e.x-mw),ph=ls.length*e.size*1.3;ctx.fillStyle=e.tbg;rr(left-pad,e.y-pad*.4,mw+pad*2,ph+pad*.8,Math.min(28,ph/2+pad/2));ctx.fill();ctx.fillStyle=e.color}
+   if(e.sh){ctx.shadowColor='rgba(0,0,0,'+(e.sh>1?.9:.6)+')';ctx.shadowBlur=e.sh>1?28:12;ctx.shadowOffsetY=e.sh>1?5:3}
    ls.forEach((t,i)=>ctx.fillText(t,e.x+(sh?off:0),e.y+i*e.size*1.3+e.size*.1,e.max));
+   if(e.sh){ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0}
    if(sh){symDraw(e.x-(mw+gap+sw)/2,e.y+e.size*.1,e.size*.92,e.color);mw+=sw+gap}
-   e.w=mw;e.h=ls.length*e.size*1.3;e.bx=e.align==='center'?e.x-mw/2:e.x-mw}
+   e.w=mw;e.h=ls.length*e.size*1.3;e.bx=e.align==='center'?e.x-mw/2:(e.align==='left'?e.x:e.x-mw)}
  }
  ctx.globalAlpha=1;
  if(typeof drag!=='undefined'&&drag&&drag.moved&&!forExport&&drag.vi<0){ctx.strokeStyle='rgba(56,189,248,.8)';ctx.lineWidth=3;ctx.setLineDash([12,10]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([])}
@@ -828,7 +881,7 @@ function select(id){
  $('del').hidden=!added;
  $('mapBtn').hidden=!(plot&&TS.d.mapOn&&mapImg);$('mapBtn').textContent=mapMode?'تعديل الشكل':'تحريك الخريطة';
  $('plotHint').hidden=!(plot&&TS.d.plotOn)||mapMode;
- const asEl=!!e&&!ph&&!plot;$('elCtl').hidden=!asEl;$('fsBox').hidden=!isT;
+ const asEl=!!e&&!ph&&!plot;$('elCtl').hidden=!asEl;$('tools').hidden=!id||asEl;$('fsBox').hidden=!isT;
  if(asEl){const o=TS.ov[id]||{};$('fontSel').value=o.font||'';$('alpha').value=o.a===undefined?100:o.a;$('alphaV').textContent=$('alpha').value+'%';if(isT)$('sz').value=Math.round(e.size)}
 }
 const pt=ev=>{const r=cv.getBoundingClientRect();return {x:(ev.clientX-r.left)*cv.width/r.width,y:(ev.clientY-r.top)*cv.height/r.height}};
@@ -962,17 +1015,19 @@ function presets(){const box=$('presets');box.textContent='';
   b.onclick=()=>{S.priceStyle=v.priceStyle;S.pal=v.pal||'gold';Object.assign(TS.d,{cardStyle:v.cardStyle,cardAlpha:v.cardAlpha,ovTop:v.ovTop,ovBot:v.ovBot});
    for(const t of Object.values(ST.t))for(const kk of Object.keys(t.ov))if(/^(part\d+|pricebg|price|pricelab|cur)$/.test(kk))delete t.ov[kk];
    syncCtl();draw();persist()};box.append(b)}}
-function syncCtl(){const d=TS.d;chips('palChips',[['gold','ذهبي'],['beige','بيج']],()=>S.pal||'gold',v=>{S.pal=v});$('cs').value=d.cardScale||100;$('ts').value=d.textScale||100;$('fs').value=d.featScale||100;
+function syncCtl(){const d=TS.d;$('cardFit').checked=d.cardFit!=='0';chips('palChips',[['gold','ذهبي'],['beige','بيج']],()=>S.pal||'gold',v=>{S.pal=v});$('cs').value=d.cardScale||100;$('ts').value=d.textScale||100;$('fs').value=d.featScale||100;
  for(const [id,k,df] of [['ovTop','ovTop',70],['ovBot','ovBot',88],['cardAlpha','cardAlpha',40]]){$(id).value=d[k]??df;$(id+'V').textContent=$(id).value+'%'}
  chips('cstyles',[['outline','حدود'],['glass','زجاجي'],['clear','شفاف'],['row','مربع بجانب النص'],['square','مربع بدون إطار']],()=>d.cardStyle||'outline',v=>{d.cardStyle=v;for(const k of Object.keys(TS.ov))if(/^part\d+$/.test(k))delete TS.ov[k]});
- chips('pstyles',[['chip','شفاف'],['band','شريط'],['line','خطوط'],['badge','دائرة'],['ticket','تذكرة'],['box','صندوق ذهبي']],()=>S.priceStyle||'chip',v=>S.priceStyle=v);
+ chips('pstyles',[['chip','شفاف'],['band','شريط'],['line','خطوط'],['ln2','خطان'],['ln3','ماسة'],['ln4','زوايا'],['ln5','مزدوج'],['badge','دائرة'],['ticket','تذكرة'],['box','صندوق ذهبي']],()=>S.priceStyle||'chip',v=>S.priceStyle=v);
  $('cardCtl').hidden=cur==='land';$('fsRow').hidden=cur==='rent'}
 // ===== الكروكي والخريطة =====
 function syncBg(){const d=TS.d,m=bgOf();chips('bgChips',BGS,()=>bgOf(),v=>{d.bg=v;if(v==='iso'||v==='plan'||v==='num'){d.plotOn='';d.mapOn=''}syncLand();draw()});
  $('bgHint').textContent=m==='photo'?'ارفع صورة الأرض من «الصورة» فوق.':m==='iso'?'القطعة بالمجسّم من الأطوال والشوارع اللي تكتبها تحت. للشكل غير المستطيل فعّل «إظهار الكروكي» وعدّل النقاط.':'اكتب المساحة وتطلع كبيرة بالوسط.'}
-function syncLand(){const d=TS.d;syncBg();const iso=bgOf()==='iso';$('plotOn').checked=!!d.plotOn;$('mapOn').checked=!!d.mapOn;$('mapBox').hidden=!d.mapOn;$('plotBox').hidden=!(d.plotOn||iso);
+function syncLand(){const d=TS.d;syncBg();const iso=bgOf()==='iso';$('plotOn').checked=!!d.plotOn;$('mapOn').checked=!!d.mapOn;$('plotBg').checked=!!d.plotBg;$('plotBgRow').hidden=!d.plotOn||!!d.mapOn;$('mapBox').hidden=!d.mapOn;$('plotBox').hidden=!(d.plotOn||iso);
  $('panelH').value=d.panelH||380;$('panelHV').textContent=$('panelH').value;$('panelH').closest('label').hidden=!(d.plotOn||d.mapOn);
  chips('mstyles',[['navy','كحلي'],['orig','الأصلية']],()=>d.mapStyle||'navy',v=>{d.mapStyle=v});if(d.plotOn||iso)buildLand()}
+$('plotBg').onchange=()=>{TS.d.plotBg=$('plotBg').checked?'1':'';draw();persist()};
+$('cardFit').onchange=()=>{TS.d.cardFit=$('cardFit').checked?'1':'0';for(const k of Object.keys(TS.ov))if(/^part\d+$/.test(k))delete TS.ov[k];draw();persist()};
 $('plotOn').onchange=()=>{TS.d.plotOn=$('plotOn').checked?'1':'';syncLand();draw();persist()};
 $('mapOn').onchange=()=>{TS.d.mapOn=$('mapOn').checked?'1':'';syncLand();draw();persist()};
 $('panelH').oninput=()=>{TS.d.panelH=+$('panelH').value;$('panelHV').textContent=$('panelH').value;draw();persist()};
@@ -985,12 +1040,14 @@ $('mapFile').onchange=async e=>{const f=e.target.files[0],m=$('mapMsg');if(!f)re
 const idbOpen=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('ufuq-fonts',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
 const idbReq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function addFont(name,buf){const ff=new FontFace(name,buf,{weight:'100 900'});await ff.load();document.fonts.add(ff);if(!CUSTOM.includes(name))CUSTOM.push(name)}
-function fillFontSel(){const el=$('fontSel');el.textContent='';el.add(new Option('الخط: الافتراضي',''));for(const [f,n] of allFonts())el.add(new Option(n,f))}
+function fillFontSel(){for(const el of [$('fontSel'),$('tbFont')]){el.textContent='';el.add(new Option('الخط: الافتراضي',''));for(const [f,n] of allFonts())el.add(new Option(n,f))}}
 function renderCustom(){const box=$('customFonts');box.textContent='';
  for(const n of CUSTOM){const c=document.createElement('span');c.className='chipx';c.textContent=n;const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','حذف الخط');
   x.onclick=async()=>{CUSTOM.splice(CUSTOM.indexOf(n),1);try{const d=await idbOpen();d.transaction('f','readwrite').objectStore('f').delete(n)}catch(_){}
    if(S.fontD===n)S.fontD='Alexandria';if(S.fontB===n)S.fontB='Tajawal';refreshFonts();draw();persist()};c.append(x);box.append(c)}}
-function refreshFonts(){fontPick('fD','fontD','Alexandria');fontPick('fB','fontB','Tajawal');fillFontSel();renderCustom()}
+function fillPriceFont(){const el=$('fP');el.textContent='';el.add(new Option('الافتراضي (خط العناوين)',''));for(const [f,n] of allFonts())el.add(new Option(n+'  —  ١٢٣٬٠٠٠',f));el.value=S.fontP||'';el.style.fontFamily=S.fontP?`'${S.fontP}',sans-serif`:'inherit';
+ el.onchange=async()=>{const f=el.value;S.fontP=f||'';el.style.fontFamily=f?`'${f}',sans-serif`:'inherit';if(f){try{await Promise.all(['500','700','800'].map(w=>document.fonts.load(w+" 40px '"+f+"'",'اA1')))}catch(_){}}draw();persist()}}
+function refreshFonts(){fontPick('fD','fontD','Alexandria');fontPick('fB','fontB','Tajawal');fillFontSel();fillPriceFont();renderCustom()}
 async function loadCustomFonts(){try{const d=await idbOpen(),st=d.transaction('f').objectStore('f'),keys=await idbReq(st.getAllKeys()),vals=await idbReq(st.getAll());
  for(let i=0;i<keys.length;i++){try{await addFont(keys[i],vals[i].slice(0))}catch(_){}}}catch(_){}
  refreshFonts();if(cur)draw()}
@@ -1011,6 +1068,7 @@ function show(tp){
  $('photo').value='';$('photoMsg').textContent='';
  $('cvHint').textContent=tp==='land'?'اضغط على أي نص أو على الصورة لتحريكها. ولوحة الكروكي أو الخريطة اضغط عليها لتعديلها.':'اضغط على أي نص أو على الصورة، ثم اسحب لتحريكه.';
  syncCtl();
+ if(!HS[tp])HS[tp]={a:[hsnap()],i:0,t:0};histBtns();
  $('out').textContent='';buildForm();draw();window.scrollTo(0,0);
 }
 const go=tp=>{try{location.hash=tp||''}catch(_){}show(tp)};
@@ -1036,6 +1094,11 @@ function placeTb(exp){
   b.disabled=lock&&a!=='lock';
   if(a==='edit')b.hidden=!isT;if(a==='b')b.hidden=!isT||card;
   if(a==='lock'){b.textContent=lock?'🔒':'🔓';b.classList.toggle('on',lock)}});
+ $('tbAl').hidden=!isT||card;$('tbSh').hidden=!isT||card;$('tbBg').hidden=!isT||card;$('tbFn').hidden=!isT;$('tbAp').hidden=!!e.sq&&false;
+ TB.querySelectorAll('[data-a^=al]').forEach(b=>b.classList.toggle('on',o.al===b.dataset.a.slice(2)));
+ TB.querySelector('[data-a=sh]').classList.toggle('on',!!o.sh);TB.querySelector('[data-a=tbg]').classList.toggle('on',!!o.bg);
+ if(document.activeElement!==$('tbFont'))$('tbFont').value=o.font||'';
+ if(document.activeElement!==$('tbAlpha')){$('tbAlpha').value=o.a===undefined?100:o.a;$('tbAlphaV').textContent=$('tbAlpha').value+'%'}
  $('colorPick').disabled=lock;$('tbR').classList.toggle('on',!!e.sq);$('tbK').classList.toggle('on',sel==='title');
  if(typeof e.color==='string'&&/^#[0-9a-f]{6}$/i.test(e.color)&&document.activeElement!==$('colorPick'))$('colorPick').value=e.color;
  const sc=cv.clientWidth/W,x0=(isT?(e.bx!==undefined?e.bx:e.x):e.x)*sc,y0=e.y*sc,w=e.w*sc,h=e.h*sc;
@@ -1056,12 +1119,22 @@ TB.addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(
  else if(a==='b')change(o=>{const e=els.find(x=>x.id===sel);o.b=(e&&e.weight>=700)?0:1});
  else if(a==='lock')change(o=>{o.lock=!o.lock});
  else if(a==='ctr')$('center').click();
+ else if(a==='more'){const m=$('tbMore');m.hidden=!m.hidden;b.classList.toggle('on',!m.hidden);placeTb()}
+ else if(a==='alR'||a==='alC'||a==='alL'){const v=a.slice(2);change(o=>{if(o.al===v){delete o.al;o.dx=0}else{o.al=v;o.dx=0}})}
+ else if(a==='sh')change(o=>{o.sh=((o.sh||0)+1)%3});
+ else if(a==='tbg')change(o=>{o.bg=((o.bg||0)+1)%4});
+ else if(a==='rst')$('reset').click();
  else if(a==='r+'||a==='r-')change(o=>{o.rot=(((o.rot||0)+(a==='r+'?15:-15))%360+360)%360});
  else if(a==='del'){if(/^[xq]\d+$/.test(sel))$('del').click();else{change(o=>o.hidden=true);select(null)}}
  else if(a==='edit'){const t=$('tbText');t.hidden=!t.hidden;if(!t.hidden){const e=els.find(x=>x.id===sel);t.value=e?e.text:'';placeTb();t.focus()}else placeTb()}
  else if(a==='k+'||a==='k-'){S.kash=Math.max(0,Math.min(5,(+S.kash||0)+(a==='k+'?1:-1)));$('kash').value=S.kash;draw();persist()}});
 $('tbText').oninput=()=>{const base=L.list.find(e=>e.id===sel);if(base){change(o=>{o.text=$('tbText').value;o.base=base.text});$('edText').value=$('tbText').value}};
 $('colorPick').oninput=()=>change(o=>o.color=$('colorPick').value);
+$('tbFont').onchange=()=>{const v=$('tbFont').value;change(o=>{if(v)o.font=v;else delete o.font});if(v)document.fonts.load("500 40px '"+v+"'",'اA1').then(()=>draw()).catch(()=>{})};
+$('tbAlpha').oninput=()=>{$('tbAlphaV').textContent=$('tbAlpha').value+'%';change(o=>o.a=+$('tbAlpha').value)};
+$('undo').onclick=()=>histGo(-1);$('redo').onclick=()=>histGo(1);
+document.addEventListener('keydown',ev=>{if($('app').hidden)return;const tg=ev.target&&ev.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+ if((ev.ctrlKey||ev.metaKey)&&!ev.altKey){if(ev.code==='KeyZ'){ev.preventDefault();histGo(ev.shiftKey?1:-1)}else if(ev.code==='KeyY'){ev.preventDefault();histGo(1)}}});
 $('lockAll').onclick=()=>{allEls.forEach(e=>{const o=TS.ov[e.id]=TS.ov[e.id]||{};o.lock=true});lySig='';draw();persist()};
 $('unlockAll').onclick=()=>{Object.values(TS.ov).forEach(o=>{delete o.lock});lySig='';draw();persist()};
 addEventListener('resize',()=>{if(sel)placeTb()});
