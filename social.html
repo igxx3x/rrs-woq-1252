@@ -2,7 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1B2E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>اكتب براحتك — تصاميم السوشل ميديا</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;700;800&family=Reem+Kufi:wght@400;700&family=Amiri:wght@400;700&display=swap">
@@ -31,56 +33,73 @@ button.main,button[aria-pressed=true]{background:var(--navy);color:#fff;border-c
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
 .warn{font-size:13px;color:#B3261E;background:rgba(179,38,30,.08);border-radius:10px;padding:6px 10px;margin-top:8px}
 canvas{display:block;width:100%;height:auto;border-radius:14px;background:#0E1B2E;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-#bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;z-index:50}
+#bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:50}
 #bar button{flex:1;padding:12px}
 #toast{position:fixed;top:64px;inset-inline:12px;margin:auto;max-width:420px;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;z-index:60;text-align:center;font-weight:700}
+main>*{min-width:0}
+header .back{color:inherit;text-decoration:none;border:1px solid rgba(216,198,163,.5);border-radius:12px;padding:5px 12px;font-size:14px}
+main section details>summary{font-weight:700;cursor:pointer;padding:4px 0;font-size:16px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.strip button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
+.strip button i{font-style:normal;color:var(--gold);font-size:12px;margin-inline-start:4px}
+.sws{display:flex;gap:10px;flex-wrap:wrap}.sws button{display:grid;justify-items:center;gap:4px;padding:0;border:0;background:none;color:var(--muted);font:500 12px Tajawal,sans-serif;min-width:52px}
+.sws i{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:block}.sws button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700}.sws button[aria-pressed=true] i{outline:3px solid var(--gold);outline-offset:2px}
+.up{position:relative;display:grid;place-items:center;min-height:56px;margin-top:10px;border:2px dashed var(--gold);border-radius:14px;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.up:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.rng{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink);font-size:14px}.rng input{flex:1;min-width:0;accent-color:var(--gold)}.rng b{min-width:40px;text-align:center;font-size:13px}
+.ck{display:inline-flex;align-items:center;gap:6px;margin:0;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink);font-size:14px}
+#bar #rand{flex:0 0 56px}#fullOut,#zoomIn{display:none}
+@media(max-width:859px){
+ body:not(.full) #left{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -12px;padding:8px 12px;display:flex;align-items:center;gap:12px}
+ body.typing #left{position:static}
+ body:not(.full) #stage{width:calc(28vh*.5625);min-width:110px;flex:none}body:not(.full) #stage canvas{border-radius:8px;box-shadow:none}
+ body:not(.full) #zoomIn{display:block}
+ body.full #right,body.full #rand,body.full #save,body.full #zoomIn{display:none}body.full #fullOut{display:block}
+}
+:root{color-scheme:light dark}button,summary,label{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><a href="index.html" style="color:inherit;text-decoration:none;margin-inline-end:10px" aria-label="الرئيسية">→</a>اكتب براحتك <small>نسخة أولية · ستوري ١٠٨٠×١٩٢٠</small></header>
-<div id="toast" hidden></div>
+<header><a href="index.html" class="back" aria-label="الرئيسية">› الرئيسية</a>اكتب براحتك</header>
+<div id="toast" role="status" hidden></div>
 <main>
- <div id="left"><canvas id="cv" width="1080" height="1920"></canvas><div id="out"></div></div>
+ <div id="left"><div id="stage"><canvas id="cv" width="1080" height="1920" aria-label="معاينة التصميم"></canvas></div><button id="zoomIn">⤢ كبّر</button><div id="out"></div></div>
  <div id="right">
   <section>
-   <h2>١ · اختر الموضوع</h2>
-   <div class="tabs" id="tabs"></div>
-   <div class="chips" id="topics" style="margin-top:10px"></div>
-  </section>
-  <section>
-   <h2>٢ · النص</h2>
-   <div id="fields"></div>
-   <div id="varBox" hidden><label>اختر النص (<span id="vcount"></span> خيارات)</label><div class="chips" id="vars"></div><div class="row" style="margin-top:8px"><button id="vary">نص آخر ↻</button></div></div>
-   <p class="hint" id="thint" hidden></p><div id="warn" class="warn" hidden></div>
-  </section>
-  <section>
-   <h2>٣ · الشكل</h2>
-   <label>الخلفية</label><div class="chips" id="bgs"></div>
+   <h2>الموضوع</h2>
+   <div class="strip" id="topics"></div>
+   <div class="row" id="varBox" style="margin-top:10px" hidden><button id="vary" class="main">نص آخر ↻</button><span class="hint" id="vcount" style="margin:0"></span></div>
+   <div class="chips" id="vars" style="margin-top:8px"></div>
+   <p class="hint" id="thint" hidden></p><div id="warn" class="warn" role="alert" hidden></div>
+   <h2 style="margin-top:14px">الخلفية</h2>
+   <div class="sws" id="bgs"></div>
    <div id="photoBox" hidden>
-    <label>صورة الخلفية</label><input type="file" id="photo" accept="image/*">
-    <label>تعتيم الصورة: <span id="ovv"></span></label><input type="range" id="ov" min="0" max="90" value="55">
+    <label class="up"><span>اختر صورة</span><input type="file" id="photo" accept="image/*" aria-label="صورة الخلفية"></label>
+    <label class="rng">تعتيم الصورة <input type="range" id="ov" min="0" max="90" value="55"><b id="ovv"></b></label>
    </div>
-   <label>خط العناوين</label><select id="fontD"></select>
-   <label>حجم الخط: <span id="scv"></span></label><input type="range" id="scale" min="70" max="130" value="100">
-   <div class="row" style="margin-top:10px">
-    <label style="margin:0"><input type="checkbox" id="showLogo" checked> الشعار</label>
-    <span style="display:inline-flex;align-items:center;gap:6px"><button id="lsDown" aria-label="تصغير الشعار">−</button><input type="number" id="ls" min="50" max="200" step="5" value="100" inputmode="numeric" style="width:70px;text-align:center" aria-label="حجم الشعار %"><button id="lsUp" aria-label="تكبير الشعار">+</button><small>حجم الشعار %</small></span>
-    <label style="margin:0"><input type="checkbox" id="showPhone" checked> الجوال</label>
-    <label style="margin:0"><input type="checkbox" id="showFal" checked> رخصة فال</label>
-    <label style="margin:0"><input type="checkbox" id="ar" checked> أرقام عربية</label>
+  </section>
+  <section><details id="editD"><summary>تعديل النص</summary><div id="fields"></div></details></section>
+  <section><details><summary>الإعدادات</summary>
+   <label for="phone">رقم الجوال</label><input id="phone" inputmode="tel" dir="ltr">
+   <label for="fal">رخصة فال</label><input id="fal" inputmode="numeric" dir="ltr">
+   <div class="chips" style="margin-top:10px">
+    <label class="ck"><input type="checkbox" id="showLogo" checked> الشعار</label>
+    <label class="ck"><input type="checkbox" id="showPhone" checked> الجوال</label>
+    <label class="ck"><input type="checkbox" id="showFal" checked> رخصة فال</label>
+    <label class="ck"><input type="checkbox" id="ar" checked> أرقام عربية</label>
    </div>
-   <label>رقم الجوال</label><input id="phone" inputmode="tel" dir="ltr">
-   <label>رخصة فال</label><input id="fal" inputmode="numeric" dir="ltr">
-  </section>
-  <section>
-   <h2>٤ · خلفية من الذكاء الاصطناعي (اختياري)</h2>
-   <p class="hint" style="margin:0 0 6px">انسخ الوصف، ولّد الصورة من أي أداة، ثم ارفعها من «الخلفية ← صورة». الوصف يمنع النصوص داخل الصورة لأن الأدوات تغلط في العربي.</p>
-   <textarea id="prompt" readonly style="min-height:110px"></textarea>
-   <div class="row" style="margin-top:8px"><button id="copyP">نسخ الوصف</button></div>
-  </section>
+   <label class="rng">حجم الخط <input type="range" id="scale" min="70" max="130" value="100"><b id="scv"></b></label>
+   <label class="rng">حجم الشعار <input type="range" id="ls" min="50" max="200" value="100"><b id="lsv"></b></label>
+   <label for="fontD">خط العناوين</label><select id="fontD"></select>
+   <details style="margin-top:12px"><summary>خلفية بالذكاء الاصطناعي</summary>
+    <p class="hint">انسخ الوصف، ولّد الصورة من أي أداة، ثم ارفعها من خلفية «صورة».</p>
+    <textarea id="prompt" readonly style="min-height:110px" aria-label="وصف الخلفية"></textarea>
+    <div class="row" style="margin-top:8px"><button id="copyP">نسخ الوصف</button></div>
+   </details>
+  </details></section>
  </div>
 </main>
-<div id="bar"><button class="main" id="save">حفظ الصورة</button><button id="rand">🎲 عشوائي</button></div>
+<div id="bar"><button id="rand" aria-label="موضوع عشوائي">🎲</button><button id="fullOut">تم</button><button class="main" id="save">حفظ الصورة</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),W=1080,H=1920;
@@ -122,6 +141,8 @@ const TOPICS={
   v:[()=>({title:'اليوم الوطني السعودي',num:String(annYear(9,23,1930)),numLabel:'٢٣ سبتمبر',body:'كل عام والوطن بخير',sub:''})]},
  founding:{cat:'gen',n:'يوم التأسيس',layout:'greet',fields:['title','num','numLabel','body'],mood:'تراث نجدي، قلعة وبيوت طينية بإضاءة ذهبية دافئة',bg:'sand',
   v:[()=>({title:'يوم التأسيس',num:String(annYear(2,22,1727)),numLabel:'عامًا على التأسيس',body:'ذكرى تأسيس الدولة السعودية الأولى عام ١٧٢٧م',sub:''})]},
+ news:{cat:'gen',n:'خبر عقاري',layout:'quote',fields:['title','body','note','src'],hint:'اكتب المصدر والتاريخ دايمًا، وتأكد من الخبر قبل النشر.',mood:'أحياء سكنية سعودية حديثة بإضاءة مسائية هادئة، مظهر إخباري رسمي',bg:'navy',
+  v:[{title:'الدعم السكني',body:'إيداع 1.103 مليار ريال\nلمستفيدي الدعم السكني\nعن شهر ديسمبر',note:'إجمالي الإيداعات في 2026: 13.016 مليار ريال',src:'المصدر: صندوق التنمية العقارية، عبر عكاظ\n24 ديسمبر 2026'}]},
  banks:{cat:'gen',n:'نسب البنوك',layout:'table',fields:['title','date','rows','note'],mood:'مدينة حديثة وأبراج ومنازل بإضاءة غروب ذهبية، مظهر رسمي أنيق',bg:'navy',
   v:[()=>({title:'نسب التمويل العقاري',date:AR(`${pad(new Date().getDate())}/${pad(new Date().getMonth()+1)}/${new Date().getFullYear()}`),rows:'مصرف الراجحي | —\nالبنك الأهلي السعودي | —\nبنك الرياض | —\nبنك الإنماء | —\nبنك البلاد | —\nبنك الجزيرة | —\nساب | —',note:'للاستئناس فقط، والنسب تتغير حسب جهة التمويل'})]},
  need:{cat:'gen',n:'كيف تختار احتياجك',layout:'list',fields:['title','items','note'],mood:'منازل وفلل حديثة بإضاءة غروب هادئة، مظهر أنيق',bg:'navy',
@@ -220,6 +241,10 @@ const FONTS=['Alexandria','Amiri','Cairo','Noto Kufi Arabic','Reem Kufi','Tajawa
 
 const ST={topic:'jumuah',vi:0,f:{},bg:'navy',fontD:'Alexandria',fontB:'Tajawal',scale:100,ov:55,photo:null,showLogo:true,showPhone:true,showFal:true,ar:true,phone:'056 081 2888',fal:'1200011720'};
 
+const SKEY='ufuq-social-v1',KEEP=['phone','fal','showLogo','showPhone','showFal','ar','scale','logoScale','fontD','ov'];
+try{const sv=JSON.parse(localStorage.getItem(SKEY));if(sv)for(const k of KEEP)if(sv[k]!==undefined)ST[k]=sv[k];
+ else{const pl=JSON.parse(localStorage.getItem('ufuq-plat-v2'));const sh=pl&&pl.ST&&pl.ST.shared;if(sh){const big=(sh.phones||[]).find(p=>p.big&&p.n)||(sh.phones||[]).find(p=>p.n);if(big)ST.phone=big.n;if(sh.fal)ST.fal=sh.fal}}}catch(_){}
+const saveSet=()=>{try{const o={};for(const k of KEEP)o[k]=ST[k];localStorage.setItem(SKEY,JSON.stringify(o))}catch(_){}};
 /* ===== رسم ===== */
 function grad(cols){const g=ctx.createLinearGradient(0,0,0,H);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 function pattern(col){if(!col)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.5;const s=216;
@@ -246,7 +271,7 @@ const RULE=()=>({k:'r'});
 function blocks(b){
  const t=TOPICS[ST.topic],f=ST.f,I=b.ink,A=b.acc,S=b.sub,L=t.layout;let a=[];
  if(L==='quote'){
-  a=[f.title&&{k:'pill',text:num(f.title)},G(70),T(f.body,{size:112,min:56,w:700,disp:1,color:I,maxL:5,lh:1.5}),G(46),RULE(),G(44),T(f.note,{size:50,min:34,color:S,maxL:6,lh:1.6}),G(46),T(f.src,{size:38,color:A,w:500})]}
+  a=[f.title&&{k:'pill',text:num(f.title)},G(70),T(f.body,{size:ST.topic==='news'?84:112,min:56,w:700,disp:1,color:I,maxL:5,lh:1.5}),G(46),RULE(),G(44),T(f.note,{size:50,min:34,color:S,maxL:6,lh:1.6}),G(46),T(f.src,{size:38,color:A,w:500})]}
  else if(L==='greet'){
   if(f.num)a=[T(f.title,{size:84,min:50,w:700,disp:1,color:A,maxL:2}),G(10),T(f.num,{size:430,min:200,w:800,disp:1,color:A,maxL:1,lh:1.05}),T(f.numLabel,{size:70,disp:1,color:I,maxL:1}),G(50),RULE(),G(46),T(f.body,{size:56,min:38,color:S,maxL:3,lh:1.6})];
   else a=[T(f.title,{size:176,min:90,w:800,disp:1,color:A,maxL:2,lh:1.3}),G(46),RULE(),G(50),T(f.body,{size:66,min:40,color:I,maxL:4,lh:1.65}),G(30),T(f.sub,{size:48,color:S,maxL:2,lh:1.5})]}
@@ -294,46 +319,58 @@ function draw(){const b=BGS[ST.bg];ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0
  frame(b);if(ST.showLogo)logo(b);
  if(ST.bg==='photo'){ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=14}
  const bl=blocks(b);prep(bl,b);drawBlocks(bl,b);footer(b);ctx.shadowColor='transparent';ctx.shadowBlur=0;
- renderPrompt();checkWarn()}
+ renderPrompt();checkWarn();saveSet()}
 
 /* ===== الواجهة ===== */
 function applyVariant(){const t=TOPICS[ST.topic],prev=ST.f||{};let v=t.v[ST.vi%t.v.length];if(typeof v==='function')v=v();const n={...v};for(const k of (t.keep||[]))if(prev[k]!==undefined)n[k]=prev[k];ST.f=n}
 function setTopic(id,keep){ST.topic=id;ST.vi=0;ST.f={};applyVariant();if(!keep){ST.bg=TOPICS[id].bg}uiAll();draw()}
-function uiAll(){uiTabs();uiTopics();uiFields();uiBgs();uiVars();$('photoBox').hidden=ST.bg!=='photo'}
-let curCat='deen';
-function uiTabs(){const el=$('tabs');el.textContent='';for(const [k,n] of Object.entries(CATS)){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',curCat===k);b.onclick=()=>{curCat=k;uiTabs();uiTopics()};el.append(b)}
- const r=document.createElement('button');r.textContent='🎲 عشوائي';r.onclick=()=>suggest(true);el.append(r)}
-function uiTopics(){const el=$('topics');el.textContent='';for(const [id,t] of Object.entries(TOPICS)){if(t.cat!==curCat)continue;const b=document.createElement('button');b.textContent=t.n;b.setAttribute('aria-pressed',ST.topic===id);b.onclick=()=>setTopic(id);el.append(b)}}
+function uiAll(){uiTopics();uiFields();uiBgs();uiVars();$('photoBox').hidden=ST.bg!=='photo'}
+// موضوع اليوم: الجمعة، أو الأيام البيض، أو الأذكار
+const todayTopic=()=>{const d=new Date(),h=hijriDay(d);return d.getDay()===5?'jumuah':(h>=12&&h<=15)?'white':'adhkar'};
+const TODAY=todayTopic(),special=TODAY!=='adhkar';
+function uiTopics(){const el=$('topics');el.textContent='';const ids=Object.keys(TOPICS);if(special)ids.sort((a,b)=>(b===TODAY)-(a===TODAY));
+ for(const id of ids){const t=TOPICS[id],b=document.createElement('button');b.textContent=t.n;if(special&&id===TODAY){const i=document.createElement('i');i.textContent='اليوم';b.append(i)}
+  b.setAttribute('aria-pressed',ST.topic===id);b.onclick=()=>setTopic(id);el.append(b)}
+ const on=el.querySelector('[aria-pressed=true]');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
 function uiFields(){const t=TOPICS[ST.topic],el=$('fields');el.textContent='';$('thint').hidden=!t.hint;$('thint').textContent=t.hint||'';
  for(const k of t.fields){const [lab,kind]=F[k];const l=document.createElement('label');l.textContent=lab;l.htmlFor='f_'+k;el.append(l);
   let i;if(kind==='ta'||kind==='ta6'){i=document.createElement('textarea');if(kind==='ta6')i.style.minHeight='130px'}else{i=document.createElement('input');if(k==='date'&&t.layout==='count')i.type='date'}
   i.id='f_'+k;i.value=ST.f[k]||'';i.oninput=()=>{ST.f[k]=i.value;draw()};el.append(i)}}
-function uiBgs(){const el=$('bgs');el.textContent='';for(const [k,b] of Object.entries(BGS)){const x=document.createElement('button');x.textContent=b.n;x.setAttribute('aria-pressed',ST.bg===k);x.onclick=()=>{ST.bg=k;uiBgs();$('photoBox').hidden=k!=='photo';draw()};el.append(x)}}
-function uiVars(){const n=TOPICS[ST.topic].v.length;$('varBox').hidden=n<2;$('vcount').textContent=AR(n);const el=$('vars');el.textContent='';
+function uiBgs(){const el=$('bgs');el.textContent='';for(const [k,b] of Object.entries(BGS)){const x=document.createElement('button'),sw=document.createElement('i');sw.style.background=k==='photo'?'repeating-linear-gradient(45deg,#C9D3E3 0 6px,#8A97AD 6px 12px)':`linear-gradient(${b.g.join(',')})`;x.append(sw,b.n);x.setAttribute('aria-pressed',ST.bg===k);x.onclick=()=>{ST.bg=k;uiBgs();$('photoBox').hidden=k!=='photo';draw()};el.append(x)}}
+function uiVars(){const n=TOPICS[ST.topic].v.length,nm=TOPICS[ST.topic].names;$('varBox').hidden=n<2||!!nm;$('vcount').textContent=AR(ST.vi%n+1)+' من '+AR(n);const el=$('vars');el.textContent='';if(!nm)return;
  for(let i=0;i<n;i++){const b=document.createElement('button');const nm=TOPICS[ST.topic].names;b.textContent=nm&&nm[i]?nm[i]:AR(i+1);b.style.minWidth='44px';b.setAttribute('aria-pressed',(ST.vi%n)===i);b.onclick=()=>{ST.vi=i;applyVariant();uiFields();uiVars();draw()};el.append(b)}}
 $('vary').onclick=()=>{ST.vi=(ST.vi+1)%TOPICS[ST.topic].v.length;applyVariant();uiFields();uiVars();draw()};
-function suggest(shuffle){const d=new Date(),h=hijriDay(d),pool=Object.keys(TOPICS);let id;
+function suggest(shuffle){const d=new Date(),h=hijriDay(d),pool=Object.keys(TOPICS).filter(k=>k!=='news');let id;
  if(!shuffle){if(d.getDay()===5)id=Math.random()<.5?'jumuah':'friday';else if(h>=13&&h<=15)id='white';else id=pool[Math.floor(Math.random()*pool.length)]}
  else{let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===ST.topic&&pool.length>1);id=c;
   if(d.getDay()===5&&Math.random()<.4)id='jumuah';if(h>=13&&h<=15&&Math.random()<.4)id='white'}
- curCat=TOPICS[id].cat;setTopic(id);if(TOPICS[id].v.length>1){ST.vi=Math.floor(Math.random()*TOPICS[id].v.length);applyVariant();uiFields();uiVars();draw()}
+ setTopic(id);if(TOPICS[id].v.length>1){ST.vi=Math.floor(Math.random()*TOPICS[id].v.length);applyVariant();uiFields();uiVars();draw()}
  toast('اقتراح: '+TOPICS[id].n)}
 $('rand').onclick=()=>suggest(true);
 function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
-function checkWarn(){const w=$('warn');if(ST.topic==='banks'&&/\|\s*—?\s*$/m.test(String(ST.f.rows||''))){w.hidden=false;w.textContent='النسب فاضية (—). اكتب النسبة بعد الخط | قبل الحفظ.'}else w.hidden=true}
+function checkWarn(){const w=$('warn');const cnt=TOPICS[ST.topic].layout==='count'&&ST.f.date&&new Date(ST.f.date+'T00:00:00')<today0();
+ if(cnt){w.hidden=false;w.textContent='التاريخ فات. عدّله من «تعديل النص».';return}
+if(ST.topic==='banks'&&/\|\s*—?\s*$/m.test(String(ST.f.rows||''))){w.hidden=false;w.textContent='النسب فاضية (—). اكتب النسبة بعد الخط | قبل الحفظ.'}else w.hidden=true}
 function renderPrompt(){const t=TOPICS[ST.topic],pal={navy:'كحلي غامق وذهبي',green:'أخضر سعودي غامق وذهبي',night:'كحلي ليلي مع لمسات ذهبية',sand:'بيج رملي فاتح مع لمسات ذهبية',dusk:'بنفسجي داكن يتدرج إلى برتقالي غروب',photo:'كحلي وذهبي'}[ST.bg];
  $('prompt').value=`خلفية عمودية بنسبة 9:16 لتصميم ستوري. ${t.mood}. الألوان: ${pal}. اترك مساحة هادئة وفارغة في المنتصف للنص. ممنوع أي نصوص أو حروف أو أرقام أو شعارات أو وجوه أشخاص. جودة عالية وإضاءة سينمائية ناعمة.`}
 $('copyP').onclick=async()=>{const p=$('prompt');try{await navigator.clipboard.writeText(p.value)}catch(e){p.removeAttribute('readonly');p.select();try{document.execCommand('copy')}catch(_){}p.setAttribute('readonly','')}toast('تم نسخ الوصف')};
 $('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{ST.photo=im;draw()};im.src=URL.createObjectURL(f)};
 $('ov').oninput=e=>{ST.ov=+e.target.value;$('ovv').textContent=AR(ST.ov)+'٪';draw()};
 $('scale').oninput=e=>{ST.scale=+e.target.value;$('scv').textContent=AR(ST.scale)+'٪';draw()};
+$('ls').oninput=e=>{ST.logoScale=+e.target.value;$('lsv').textContent=AR(ST.logoScale)+'٪';draw()};
 $('fontD').append(...FONTS.map(f=>{const o=document.createElement('option');o.value=o.textContent=f;return o}));
-$('fontD').onchange=async e=>{ST.fontD=e.target.value;try{await document.fonts.load(`700 40px '${ST.fontD}'`)}catch(_){}draw()};
-const setLS=v=>{ST.logoScale=Math.min(200,Math.max(50,Math.round(+v)||100));$('ls').value=ST.logoScale;draw()};
-$('ls').onchange=()=>setLS($('ls').value);$('lsDown').onclick=()=>setLS((+ST.logoScale||100)-5);$('lsUp').onclick=()=>setLS((+ST.logoScale||100)+5);
+$('fontD').value=ST.fontD;$('fontD').onchange=async e=>{ST.fontD=e.target.value;try{await document.fonts.load(`700 40px '${ST.fontD}'`)}catch(_){}draw()};
 for(const k of ['showLogo','showPhone','showFal','ar'])$(k).onchange=e=>{ST[k]=e.target.checked;draw()};
 $('phone').oninput=e=>{ST.phone=e.target.value;draw()};$('fal').oninput=e=>{ST.fal=e.target.value;draw()};
-$('phone').value=ST.phone;$('fal').value=ST.fal;$('ovv').textContent=AR(ST.ov)+'٪';$('scv').textContent=AR(ST.scale)+'٪';
+$('phone').value=ST.phone;$('fal').value=ST.fal;$('ov').value=ST.ov;$('scale').value=ST.scale;$('ls').value=ST.logoScale||100;
+for(const k of ['showLogo','showPhone','showFal','ar'])$(k).checked=!!ST[k];
+$('ovv').textContent=AR(ST.ov)+'٪';$('scv').textContent=AR(ST.scale)+'٪';$('lsv').textContent=AR(ST.logoScale||100)+'٪';
+// المعاينة الكبيرة في الجوال
+const setFull=on=>{document.body.classList.toggle('full',on);window.scrollTo(0,0)};
+$('zoomIn').onclick=()=>setFull(true);$('fullOut').onclick=()=>setFull(false);
+$('stage').onclick=()=>{if(matchMedia('(max-width:859px)').matches)setFull(!document.body.classList.contains('full'))};
+document.addEventListener('focusin',e=>document.body.classList.toggle('typing',!!(e.target.closest&&e.target.closest('#right')&&e.target.matches('textarea,input[type=text],input:not([type])'))));
+document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 
 /* ===== الحفظ ===== */
 let dl=null;
@@ -352,11 +389,8 @@ $('save').onclick=async()=>{draw();
  row.append(a1,x);ov.append(t,img,row);document.body.append(ov)};
 
 /* ===== تشغيل ===== */
-(async()=>{try{await Promise.all(FONTS.map(f=>document.fonts.load(`700 40px '${f}'`)))}catch(_){}
- document.fonts&&(document.fonts.onloadingdone=()=>draw());
- const d=new Date();let id='jumuah';if(d.getDay()===5)id='jumuah';else if(hijriDay(d)>=13&&hijriDay(d)<=15)id='white';else id='adhkar';
- curCat=TOPICS[id].cat;setTopic(id)})();
-setTopic('jumuah');
+setTopic(TODAY);
+(async()=>{try{await Promise.all(FONTS.map(f=>document.fonts.load(`700 40px '${f}'`)))}catch(_){}draw();document.fonts&&(document.fonts.onloadingdone=()=>draw())})();
 </script>
 </body>
 </html>
