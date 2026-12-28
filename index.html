@@ -12,7 +12,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/alyamama/index.css">
 <style>
 :root{--navy:#0E1B2E;--sand:#F3EDE2;--gold:#B8893E;--bg:#F4F6FA;--card:#fff;--ink:#0F1B2D;--muted:#536177;--line:#DDE3EC}
-@media (prefers-color-scheme:dark){:root{--bg:#0D1A2E;--card:#13223A;--ink:#EEF2F8;--muted:#A7B3C6;--line:#26364F}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,system-ui,sans-serif}
@@ -45,16 +44,26 @@ canvas{display:block;width:100%;height:auto;border-radius:12px;touch-action:pan-
 .fonts.scroll{max-height:300px;overflow:auto;padding:2px}
 .chipx{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;font-size:13px}.chipx button{padding:2px 8px}
 /* الصفحة الرئيسية */
-#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 18px;color:#F3EDE2}
-.brand{text-align:center}.brand svg{width:132px;height:auto;display:block;margin:0 auto}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 18px 40px;color:#F3EDE2}
+.brand{text-align:center}.brand svg{width:92px;height:auto;display:block;margin:0 auto}
 .brand h1{font:500 26px Alexandria,Tajawal,sans-serif;margin:8px 0 2px;color:#fff}
 .brand small{display:block;letter-spacing:5px;color:#D8C6A3;font:300 12px Alexandria,sans-serif;direction:ltr}
-.lead{margin:0;color:#D8C6A3;font-size:15px}
 .menu{display:grid;gap:12px;width:100%;max-width:440px}
 .big{display:grid;grid-template-columns:58px 1fr;gap:0 14px;align-items:center;text-align:right;padding:15px 16px;border-radius:18px;border:1px solid rgba(201,163,90,.5);background:rgba(216,198,163,.07);color:#fff;font-weight:400}
 .big:active{background:rgba(216,198,163,.16)}
 .big .ico{grid-row:1/3;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff}
 .big b{font:500 20px Alexandria,Tajawal,sans-serif}.big small{color:#D8C6A3;font-size:13px}
+.menu h2{font:500 18px Alexandria,Tajawal,sans-serif;color:#fff;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{display:grid;justify-items:center;gap:8px;padding:16px 6px;border-radius:18px;border:1px solid rgba(201,163,90,.5);background:rgba(216,198,163,.07);color:#fff}
+.tiles.two{grid-template-columns:1fr 1fr}.tile{text-decoration:none;text-align:center}
+.tile:active{background:rgba(216,198,163,.16)}
+.tile .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--c)}.tile b{font:500 17px Alexandria,Tajawal,sans-serif}
+#bkBox{width:100%;max-width:440px;margin:0;padding:0;border:0;background:none;color:#D8C6A3}#bkBox h2{font:500 18px Alexandria,Tajawal,sans-serif;color:#fff;margin:0 0 4px}#bkBox p{margin:0;font-size:14px}#bkBox p:empty{display:none}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.bk button,.bkl{display:grid;place-items:center;min-height:48px;margin:0;border:1px solid rgba(201,163,90,.5);border-radius:12px;background:rgba(216,198,163,.07);color:#fff;font:700 15px Tajawal,sans-serif;position:relative;cursor:pointer}
+.bk button.go{background:#C9A35A;color:#0E1B2E}.bk button:disabled{opacity:.6}
+.bkl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.bkl:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 #layersD{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink)}
 #layersD summary{font-weight:700;cursor:pointer;padding:6px 0}
 .ly{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
@@ -84,29 +93,35 @@ select{width:100%}
 #redo{flex:0 0 46px!important;padding:12px 0!important;font-size:18px}#undo{white-space:nowrap}#editAll>h2{margin-bottom:0}
 .ly>input{grid-row:2;grid-column:1/-1}.ly .lyi{display:none}
 /* الخطوات */
-#clear{margin-inline-start:auto;font-size:13px}
+header{padding:0 8px;display:block}
+#tabs{display:grid;grid-template-columns:48px repeat(5,1fr);max-width:1000px;margin:auto}
+#tabs a{display:grid;place-items:center;min-height:50px;color:#D8C6A3;text-decoration:none;font:500 16px Alexandria,Tajawal,sans-serif;border-bottom:3px solid transparent;margin-bottom:-3px}
+#tabs a[aria-current]{color:#fff;border-color:#F3EDE2}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
+#clear{color:var(--muted);font-weight:500}
 #steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 #steps button{padding:11px 4px}
 #form,#formMore{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}.fld{grid-column:1/-1;min-width:0}.fld.half{grid-column:auto}
 .part{grid-template-columns:44px 1fr 40px}.part+details{border:1px solid var(--line);border-radius:12px;padding:4px 10px;margin:6px 0}
 .up{position:relative;display:grid;place-items:center;min-height:64px;margin:0;border:2px dashed var(--gold);border-radius:14px;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
 .up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.up:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-#zoomIn,#zoomOut,#next,#prev{display:none}
+#zoomIn,#zoomOut,#next,#prev{display:none}body.full #cv{touch-action:none!important}#phEdit{width:100%;margin-top:10px;min-height:46px}
 @media(max-width:799px){
  #app{padding-bottom:84px}
  #actbar{position:fixed;inset:auto 0 0 0;margin:0!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:50;flex-wrap:nowrap}
  #actbar button{flex:1;padding:12px 6px}#next,#prev{display:block}
  body:not(.full) #left{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -12px;padding:8px 12px}
  body.typing:not(.full) #left{position:static}
- body:not(.full) #left>section{margin:0;padding:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-content:center}
- body:not(.full) #stage{grid-row:1/5;width:calc(26vh*.5625);min-width:104px}
+ body:not(.full) #left>section{margin:0;padding:8px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto 1fr;gap:8px 12px}
+ body:not(.full) #stage{grid-row:1/4;width:calc(26vh*.5625);min-width:104px}
  body:not(.full) #stage canvas{border-radius:8px;pointer-events:none}
- body:not(.full) #zoomIn{display:block;align-self:end}body:not(.full) #libSave{align-self:start}
+ body:not(.full) #zoomIn{display:block;align-self:end}body:not(.full) #clear{align-self:start}
  body:not(.full) #cvHint,body:not(.full) #tools,body:not(.full) #ftb,body:not(.full) .ed{display:none!important}
  #warn{margin:0}
- body.full #right,body.full #next,body.full #prev,body.full #save,body.full #warn,body.full #libSave{display:none}body.full #zoomOut{display:block}
+ body.full #right,body.full #next,body.full #prev,body.full #save,body.full #warn,body.full #libSave,body.full #clear{display:none}body.full #zoomOut{display:block}
 }
-:root{color-scheme:light dark}button,summary,label{touch-action:manipulation}
+:root{color-scheme:light}button,summary,label{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #libBox{width:100%;max-width:440px;margin:0;background:transparent;border:0;padding:0;color:#F3EDE2}#libBox h2{font:500 18px Alexandria,Tajawal,sans-serif;color:#fff;margin:6px 0 10px}
 #libList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -123,17 +138,27 @@ select{width:100%}
   <svg viewBox="6 24 84 70" aria-hidden="true"><path fill="#D8C6A3" d="M12 74 86 61v8L12 82z M24 56 86 45v8L24 64z M36 38 86 29v8L36 46z M10 88h80v3H10z"/></svg>
   <h1>واجهة الأفق العقارية</h1><small>WAJIHAT AL UFUQ</small>
  </div>
- <p class="lead">اختر نوع الإعلان</p>
  <div class="menu">
-  <button class="big" data-go="land" style="--c:#3F9B6E"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l9-4 7 6-3 10-12-2z"/><path d="M4 8v0M13 4v0"/></svg></span><b>أراضي للبيع</b><small>رسم للقطعة بالأطوال والشوارع</small></button>
-  <button class="big" data-go="sale" style="--c:#2F7FC1"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg></span><b>عقار للبيع أو للاستثمار</b><small>بطاقات المكونات والمميزات</small></button>
-  <button class="big" data-go="rent" style="--c:#D9743F"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14a4 4 0 1 0 .01 0zM11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span><b>إيجار</b><small>الصورة والمكونات والدفعات</small></button>
-  <a class="big" href="social.html" style="--c:#8E6BBF;text-decoration:none"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg></span><b>اكتب براحتك</b><small>أذكار، مناسبات، نسب البنوك، عدّ تنازلي</small></a>
+  <h2>إعلان جديد</h2>
+  <div class="tiles">
+  <button class="tile" data-go="land" style="--c:#3F9B6E"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l9-4 7 6-3 10-12-2z"/><path d="M4 8v0M13 4v0"/></svg></span><b>أرض</b></button>
+  <button class="tile" data-go="sale" style="--c:#2F7FC1"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg></span><b>بيع</b></button>
+  <button class="tile" data-go="rent" style="--c:#D9743F"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14a4 4 0 1 0 .01 0zM11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span><b>إيجار</b></button>
+  </div>
+  <div class="tiles two">
+  <a class="tile" href="social.html" style="--c:#8E6BBF"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg></span><b>منشور</b></a>
+  <a class="tile" href="video.html" style="--c:#B8893E"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11v12H4zM15 10.500l5-3v9l-5-3"/></svg></span><b>فيديو</b></a>
+  </div>
  </div>
  <section id="libBox" hidden><h2>إعلاناتي</h2><div id="libList"></div></section>
+ <section id="bkBox"><h2>نسخة احتياطية</h2>
+  <p id="bkInfo"></p>
+  <div class="bk"><button id="bkSave">حفظ نسخة</button><label class="bkl"><span>استرجاع نسخة</span><input type="file" id="bkFile" accept=".json,application/json" aria-label="استرجاع نسخة احتياطية"></label></div>
+  <p id="bkMsg" role="status"></p>
+ </section>
 </div>
 <div id="app" hidden>
-<header><button id="back" aria-label="الرئيسية">› الرئيسية</button><i id="dot"></i><span id="ttl"></span><button id="clear">إعلان جديد</button></header>
+<header><nav id="tabs" aria-label="الأقسام"><a href="index.html" data-tab="" aria-label="الرئيسية" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a><a href="index.html#land" data-tab="land">أرض</a><a href="index.html#sale" data-tab="sale">بيع</a><a href="index.html#rent" data-tab="rent">إيجار</a><a href="social.html" data-tab="post">منشور</a><a href="video.html" data-tab="video">فيديو</a></nav></header>
 <main>
 <div id="left">
  <section>
@@ -153,7 +178,8 @@ select{width:100%}
   </div></div>
   <button id="zoomIn">✎ عدّل على التصميم</button>
   <button id="libSave">☆ احفظ في إعلاناتي</button>
-  <p class="hint" id="cvHint">اضغط على أي نص أو على الصورة، ثم اسحب لتحريكه.</p>
+  <button id="clear">إعلان جديد</button>
+  <p class="hint" id="cvHint">اضغط على أي نص أو على الصورة، ثم اسحب لتحريكه. والصورة تكبّرها بإصبعين.</p>
   
   
   <div id="tools" hidden>
@@ -185,6 +211,7 @@ select{width:100%}
   <h2 id="photoLab">صورة العقار</h2>
   <label class="up"><span>اختر صورة</span><input type="file" id="photo" accept="image/*,.heic,.heif,.webp" aria-label="رفع صورة"></label>
   <p class="hint" id="photoMsg" role="status"></p>
+  <button id="phEdit" hidden>حرّك الصورة وكبّرها</button>
  </section>
  <section id="landSec" hidden>
   <h2 id="landH">ما عندك صورة؟ اختر خلفية</h2>
@@ -880,14 +907,21 @@ function drawPlot(e){
 let L;
 function labelRows(text,w,size,f){ctx.font=`500 ${size}px ${f?`'${f}'`:FB()},Tajawal,sans-serif`;const rows=[''];
  for(const word of String(text).split(/\s+/)){const t=(rows[rows.length-1]+' '+word).trim();if(rows.length<2&&rows[rows.length-1]&&ctx.measureText(t).width>w-20)rows.push(word);else rows[rows.length-1]=t}return rows}
+// وقت تحريك الصورة: النصوص تنرسم مرة وحدة، وبعدها تتحرك الصورة تحتها بس
+let NOPH=false,OVL=null,rq=0;
+const photoOn=()=>!!photo&&!(cur==='land'&&bgOf()!=='photo');
+function ovlMake(){NOPH=true;try{draw()}finally{NOPH=false}OVL=OVL||document.createElement('canvas');OVL.width=W;OVL.height=H;OVL.getContext('2d').drawImage(cv,0,0);OVL.on=true}
+const drawR=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;if(OVL&&OVL.on&&sel==='photo'){ctx.globalAlpha=1;ctx.fillStyle='#0A1424';ctx.fillRect(0,0,W,H);drawPhoto(0,0,W,H);ctx.drawImage(OVL,0,0)}else draw()})};
+// الصورة ما تطلع برا الإطار
+function pzClamp(){if(!photo)return;const wide=photo.width/photo.height>(W/H)*1.35,s=(wide?W/photo.width*1.12:Math.max(W/photo.width,H/photo.height))*pz.s,mx=Math.abs(photo.width*s-W)/2,my=Math.abs(photo.height*s-H)/2;pz.x=Math.min(mx,Math.max(-mx,pz.x));pz.y=Math.min(my,Math.max(-my,pz.y))}
 function draw(forExport){
  if(!cur)return;
  L=layout();const {top,bot,c}=L,land=cur==='land';
- ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+ if(NOPH)ctx.clearRect(0,0,W,H);else{ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H)}
  EXP=!!forExport;
  const bgm=bgOf();
  if(land&&bgm!=='photo')bgDraw(bgm,top,bot);
- else if(photo)drawPhoto(0,0,W,H);
+ else if(photo){if(!NOPH)drawPhoto(0,0,W,H)}
  else{const g=ctx.createRadialGradient(W/2,H*.4,100,W/2,H*.4,H*.8);g.addColorStop(0,'#1B3A66');g.addColorStop(1,'#0A1424');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   if(!forExport){ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='500 44px Tajawal,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText(land?'ارفع صورة الأرض':'ارفع صورة العقار',W/2,(top+bot)/2)}}
  const fade=(y0,y1,a0)=>{if(a0<=0)return;const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,`rgba(7,24,48,${a0})`);g.addColorStop(.7,`rgba(7,24,48,${a0*.65})`);g.addColorStop(1,'rgba(7,24,48,0)');ctx.fillStyle=g;ctx.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))};
@@ -963,7 +997,7 @@ function draw(forExport){
    if(!mapMode&&plotOnNow()){const g=plotGeo(e);TS.d.pts.forEach((p,i)=>{const x=g.x0+p[0]*g.zw,y=g.y0+p[1]*g.zh;ctx.beginPath();ctx.arc(x,y,20,0,7);ctx.fillStyle='rgba(56,189,248,.35)';ctx.fill();ctx.strokeStyle='#38BDF8';ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fillStyle='#fff';ctx.fill()})}}
   else if(e)ctx.strokeRect((e.text!==undefined?e.bx:e.x)-10,e.y-8,e.w+20,e.h+16);
   ctx.setLineDash([])}
- $('warn').textContent=String(S.license||'').trim()?'':'تنبيه: ترخيص الإعلان فاضي.';
+ $('phEdit').hidden=!photoOn();$('warn').textContent=String(S.license||'').trim()?'':'تنبيه: ترخيص الإعلان فاضي.';
  placeTb(forExport);
 }
 function select(id){
@@ -994,18 +1028,35 @@ function hit(p){
 let drag=null,STEP=1;
 function vertexAt(p){if(sel!=='plot'||mapMode||!PG||!plotOnNow())return -1;let bi=-1,bd=60;
  TS.d.pts.forEach((q,i)=>{const dd=Math.hypot(PG.x0+q[0]*PG.zw-p.x,PG.y0+q[1]*PG.zh-p.y);if(dd<bd){bd=dd;bi=i}});return bi}
-cv.onpointerdown=ev=>{const p=pt(ev);drag={p,last:p,moved:false,was:sel,id:hit(p),vi:vertexAt(p)};
- if(sel&&(drag.id===sel||drag.vi>=0))cv.setPointerCapture(ev.pointerId)};
-cv.onpointermove=ev=>{if(!drag||!sel)return;const p=pt(ev);
- if(drag.vi>=0){drag.moved=PGL=true;const g=PG;TS.d.pts[drag.vi]=[Math.min(1,Math.max(0,(p.x-g.x0)/g.zw)),Math.min(1,Math.max(0,(p.y-g.y0)/g.zh))];draw();return}
+const PTS=new Map();let PCH=null;
+const isFull=()=>document.body.classList.contains('full');
+const gEnd=()=>{if(OVL)OVL.on=false;if(rq){cancelAnimationFrame(rq);rq=0}};
+cv.onpointerdown=ev=>{const p=pt(ev);PTS.set(ev.pointerId,p);
+ // إصبعين: تكبير الصورة، أو تكبير العنصر المختار
+ if(PTS.size===2){const [a,b]=[...PTS.values()];const el=sel&&sel!=='photo'&&sel!=='plot'&&!(TS.ov[sel]&&TS.ov[sel].lock);drag=null;gEnd();
+  if(!el){if(!photoOn()||sel==='plot')return;if(sel!=='photo')select('photo');ovlMake()}
+  for(const id of PTS.keys())try{cv.setPointerCapture(id)}catch(_){}
+  PCH={el,d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2,pz:{...pz},s:el?(TS.ov[sel]||{}).s||1:1};return}
+ if(PTS.size>2)return;
+ drag={p,last:p,moved:false,was:sel,id:hit(p),vi:vertexAt(p)};
+ if((sel&&(drag.id===sel||drag.vi>=0))||(!sel&&drag.id==='photo'&&(isFull()||ev.pointerType==='mouse')))cv.setPointerCapture(ev.pointerId)};
+cv.onpointermove=ev=>{if(PTS.has(ev.pointerId))PTS.set(ev.pointerId,pt(ev));
+ if(PCH){if(PTS.size<2)return;const [a,b]=[...PTS.values()],d=Math.hypot(a.x-b.x,a.y-b.y)/PCH.d,cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+  if(PCH.el){(TS.ov[sel]=TS.ov[sel]||{}).s=Math.min(4,Math.max(.4,PCH.s*d))}
+  else{pz.s=Math.min(4,Math.max(.8,PCH.pz.s*d));const r=pz.s/PCH.pz.s;pz.x=cx-W/2-(PCH.x-W/2-PCH.pz.x)*r;pz.y=cy-H/2-(PCH.y-H/2-PCH.pz.y)*r;pzClamp()}
+  drawR();return}
+ if(!drag)return;const p=pt(ev);
+ if(!sel){if(drag.id!=='photo'||!photoOn()||!(isFull()||ev.pointerType==='mouse')||Math.hypot(p.x-drag.p.x,p.y-drag.p.y)<10)return;select('photo')}
+ if(drag.vi>=0){drag.moved=PGL=true;const g=PG;TS.d.pts[drag.vi]=[Math.min(1,Math.max(0,(p.x-g.x0)/g.zw)),Math.min(1,Math.max(0,(p.y-g.y0)/g.zh))];drawR();return}
  if(drag.id!==sel)return;if(TS.ov[sel]&&TS.ov[sel].lock)return;const dx=p.x-drag.last.x,dy=p.y-drag.last.y;
- if(!drag.moved&&Math.hypot(p.x-drag.p.x,p.y-drag.p.y)<10)return;drag.moved=true;drag.last=p;
- if(sel==='photo'){pz.x+=dx;pz.y+=dy}else if(sel==='plot'&&mapMode){mz.x+=dx;mz.y+=dy}else if(sel==='plot'){return}else{const o=TS.ov[sel]=TS.ov[sel]||{};o.dx=(o.dx||0)+dx;o.dy=(o.dy||0)+dy}draw()};
-cv.onpointerup=()=>{PGL=false;if(drag&&drag.vi>=0&&drag.moved){drag=null;draw();buildLand();persist();return}
- if(drag&&!drag.moved)select(drag.id);drag=null;persist()};
-cv.onpointercancel=()=>{PGL=false;drag=null;draw()};
+ if(!drag.moved&&Math.hypot(p.x-drag.p.x,p.y-drag.p.y)<10)return;if(!drag.moved&&sel==='photo'&&photoOn()){drag.moved=true;ovlMake()}drag.moved=true;drag.last=p;
+ if(sel==='photo'){pz.x+=dx;pz.y+=dy;pzClamp()}else if(sel==='plot'&&mapMode){mz.x+=dx;mz.y+=dy}else if(sel==='plot'){return}else{const o=TS.ov[sel]=TS.ov[sel]||{};o.dx=(o.dx||0)+dx;o.dy=(o.dy||0)+dy}drawR()};
+cv.onpointerup=ev=>{PTS.delete(ev.pointerId);if(PCH){if(PTS.size<2){PCH=null;drag=null;gEnd();draw();persist()}return}
+ gEnd();PGL=false;if(drag&&drag.vi>=0&&drag.moved){drag=null;draw();buildLand();persist();return}
+ if(drag&&!drag.moved)select(drag.id);const mv=drag&&drag.moved;drag=null;if(mv)draw();persist()};
+cv.onpointercancel=ev=>{PTS.delete(ev.pointerId);PCH=null;gEnd();PGL=false;drag=null;draw()};
 function change(fn){if(!sel)return;fn(TS.ov[sel]=TS.ov[sel]||{});draw();persist()}
-const zoom=f=>{if(sel==='photo'){pz.s=Math.min(4,Math.max(.8,pz.s*f));draw();persist()}else if(sel==='plot'&&mapMode){mz.s=Math.min(5,Math.max(.8,mz.s*f));draw();persist()}else change(o=>o.s=(o.s||1)*f)};
+const zoom=f=>{if(sel==='photo'){pz.s=Math.min(4,Math.max(.8,pz.s*f));pzClamp();draw();persist()}else if(sel==='plot'&&mapMode){mz.s=Math.min(5,Math.max(.8,mz.s*f));draw();persist()}else change(o=>o.s=(o.s||1)*f)};
 $('bigger').onclick=()=>zoom(1.1);$('smaller').onclick=()=>zoom(1/1.1);
 $('colorBtn').onclick=()=>change(o=>o.color=COLORS[(COLORS.indexOf(o.color)+1)%COLORS.length]);
 $('hide').onclick=()=>{change(o=>o.hidden=true);select(null)};
@@ -1165,10 +1216,10 @@ function show(tp){
  $('home').hidden=!!tp;$('app').hidden=!tp;document.body.classList.toggle('home',!tp);
  if(!tp){TS=null;renderLib();window.scrollTo(0,0);return}
  TS=ST.t[tp];if(!TS.sqs)TS.sqs=[];if([520,380].includes(TS.d.panelH))TS.d.panelH=300;photo=photos[tp]||null;pz=pzs[tp]||{x:0,y:0,s:1};mapImg=maps[tp]||null;mz=mzs[tp]||{x:0,y:0,s:1};
- $('ttl').textContent=TP[tp].name;$('dot').style.background=TP[tp].color;
+ document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===tp?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('photoLab').textContent=tp==='land'?'صورة الأرض':'صورة العقار';
  $('photo').value='';$('photoMsg').textContent='';
- $('cvHint').textContent=tp==='land'?'اضغط على أي نص أو على الصورة لتحريكها. ولوحة الكروكي أو الخريطة اضغط عليها لتعديلها.':'اضغط على أي نص أو على الصورة، ثم اسحب لتحريكه.';
+ $('cvHint').textContent=tp==='land'?'اضغط على أي نص أو على الصورة لتحريكها. ولوحة الكروكي أو الخريطة اضغط عليها لتعديلها.':'اضغط على أي نص أو على الصورة، ثم اسحب لتحريكه. والصورة تكبّرها بإصبعين.';
  syncCtl();
  if(!HS[tp])HS[tp]={a:[hent()],i:0,t:0};else histSync();histBtns();libBtn();
  $('out').textContent='';$('moreD').open=$('plotD').open=false;buildForm();setFull(false);step(1);
@@ -1176,17 +1227,17 @@ function show(tp){
 function step(n){STEP=n;for(const i of [1,2,3])$('p'+i).hidden=i!==n;
  document.querySelectorAll('#steps button').forEach(b=>{const on=+b.dataset.s===n;b.setAttribute('aria-pressed',on)});
  $('prev').hidden=n===1;$('next').hidden=n===3;window.scrollTo(0,0)}
-function setFull(on){document.body.classList.toggle('full',on);if(!on&&sel)select(null);else draw();window.scrollTo(0,0)}
+let backY=0;
+function setFull(on){const was=document.body.classList.contains('full');if(on&&!was)backY=window.scrollY;document.body.classList.toggle('full',on);if(!on&&sel)select(null);else draw();window.scrollTo(0,on||!was?0:backY)}
 const go=tp=>{try{location.hash=tp||''}catch(_){}show(tp)};
 document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>step(+b.dataset.s));
 $('next').onclick=()=>step(Math.min(3,STEP+1));$('prev').onclick=()=>step(Math.max(1,STEP-1));
-$('zoomIn').onclick=()=>setFull(true);$('zoomOut').onclick=()=>setFull(false);
-$('stage').addEventListener('click',()=>{if(!document.body.classList.contains('full')&&matchMedia('(max-width:799px)').matches)setFull(true)});
+$('phEdit').onclick=()=>{setFull(true);select('photo')};$('zoomIn').onclick=()=>setFull(true);$('zoomOut').onclick=()=>setFull(false);
 const isTyping=t=>t&&t.closest&&t.closest('#right')&&t.matches('textarea,input:not([type=file]):not([type=range]):not([type=checkbox])');
 document.addEventListener('focusin',e=>document.body.classList.toggle('typing',!!isTyping(e.target)));
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('back').onclick=()=>go(null);
+document.querySelectorAll('#tabs a').forEach(a=>{if(!['post','video'].includes(a.dataset.tab))a.onclick=e=>{e.preventDefault();go(a.dataset.tab||null)}});
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);show(TP[h]?h:null)});
 // ===== إعلاناتي: كل إعلان ينحفظ كامل مع صورته في هذا الجهاز =====
 const ldb=(()=>{let p;return()=>p=p||new Promise((res,rej)=>{const r=indexedDB.open('ufuq-lib',1);r.onupgradeneeded=()=>{r.result.createObjectStore('ads',{keyPath:'id'});r.result.createObjectStore('drafts')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}).catch(e=>{p=null;throw e})})();
@@ -1222,7 +1273,7 @@ async function libOpen(id,copy){let r;try{r=await ldo('ads','readonly',o=>o.get(
  // النسخة لعقار ثاني، فما تاخذ ترخيص الأول
  for(const k of ADK){S[k]=copy?'':(r.ad&&r.ad[k])||'';$('s_'+k).value=S[k]}
  delete HS[tp];if(!copy)Object.assign(ST.t[tp],{lib:id,key:adKey(tp,ST.t[tp].d),sig:sigOf(tp)});store();go(tp);step(2);draftSoon()}
-async function renderLib(){let a=[];try{a=await ldo('ads','readonly',o=>o.getAll())}catch(_){}
+async function renderLib(){bkInfo();let a=[];try{a=await ldo('ads','readonly',o=>o.getAll())}catch(_){}
  a.sort((x,y)=>y.t-x.t);const box=$('libList');box.textContent='';$('libBox').hidden=!a.length;
  for(const r of a){const el=document.createElement('div');el.className='ad';const n=adName(r.tp,r.d),op=document.createElement('button');op.className='op';op.onclick=()=>libOpen(r.id);
   const im=document.createElement('img');im.src=r.thumb;im.alt='';im.width=270;im.height=480;im.loading='lazy';const b=document.createElement('b');b.textContent=n;const sm=document.createElement('small');sm.textContent=[r.d.district,r.d.price?r.d.price+' ريال':''].filter(Boolean).join(' · ')||'بدون حي';op.append(im,b,sm);
@@ -1237,6 +1288,47 @@ async function saveDraft(tp){const m=media(tp),k=JSON.stringify([cid(m.photo),ci
 async function loadDrafts(){for(const tp of Object.keys(ST.t)){try{const r=await ldo('drafts','readonly',o=>o.get(tp));if(!r||photos[tp]||maps[tp]||(tp===cur&&(photo||mapImg)))continue;
   const ph=await fromBlob(r.photo,r.pid),mp=await fromBlob(r.map,r.mid);if(photos[tp]||(tp===cur&&photo))continue;photos[tp]=ph;maps[tp]=mp;pzs[tp]=r.pz;mzs[tp]=r.mz;
   if(tp===cur){photo=ph;mapImg=mp;pz=r.pz;mz=r.mz;const H=HS[tp];if(H&&H.a.length===1)H.a[0]=hent();if(tp==='land')syncLand();draw();libBtn()}}catch(_){}}}
+// ===== النسخة الاحتياطية: كل الإعلانات وصورها وبيانات المكتب والخطوط في ملف واحد =====
+const BKT='ufuq-backup-at',LSK=['ufuq-social-v1','ufuq-social-drafts','ufuq-riyal','ufuq-video-v1','ufuq-cal'];
+const b64=b=>b?new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)}):Promise.resolve(null);
+const unb64=u=>{if(typeof u!=='string')return null;const m=/^data:([\w.+/-]*);base64,(.*)$/s.exec(u);if(!m)return null;const x=atob(m[2]),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return new Blob([a],{type:m[1]})};
+const adsWord=n=>n===1?'إعلان واحد':n===2?'إعلانين':n<=10?n+' إعلانات':n+' إعلان';
+async function bkInfo(){const p=$('bkInfo');let a=[],at=0;try{a=await ldo('ads','readonly',o=>o.getAll())}catch(_){}try{at=+localStorage.getItem(BKT)||0}catch(_){}
+ const nw=a.filter(r=>r.t>at).length;
+ p.textContent=!a.length?'إعلاناتك تنحفظ في هذا الجهاز فقط. احفظ منها نسخة عشان ما تضيع.':!at?'عندك '+adsWord(a.length)+' بدون نسخة احتياطية.':'آخر نسخة: '+new Date(at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'})+(nw?'. بعدها '+adsWord(nw)+' ما دخلت فيها.':'. كل إعلاناتك فيها.')}
+let bkReady=null;
+const bkReset=()=>{bkReady=null;$('bkSave').textContent='حفظ نسخة';$('bkSave').classList.remove('go');$('bkSave').disabled=false};
+async function bkMake(){const ads=await ldo('ads','readonly',o=>o.getAll()),at=Date.now(),ls={};
+ for(const k of LSK){const v=localStorage.getItem(k);if(v)ls[k]=v}
+ const sh={...ST.shared};for(const k of ADK)delete sh[k];
+ const fonts=[];try{const d=await idbOpen(),st=d.transaction('f').objectStore('f'),ks=idbReq(st.getAllKeys()),vs=idbReq(st.getAll()),K=await ks,V=await vs;for(let i=0;i<K.length;i++)fonts.push([K[i],await b64(new Blob([V[i]],{type:'font/ttf'}))])}catch(_){}
+ // كل إعلان جزء لحاله عشان ما يثقل على الجوال
+ const parts=['{"app":"ufuq","v":1,"at":'+at+',"shared":'+JSON.stringify(sh)+',"ls":'+JSON.stringify(ls)+',"fonts":'+JSON.stringify(fonts)+',"ads":['];
+ for(let i=0;i<ads.length;i++)parts.push((i?',':'')+JSON.stringify({...ads[i],photo:await b64(ads[i].photo),map:await b64(ads[i].map)}));
+ parts.push(']}');const d=new Date(at),p2=n=>String(n).padStart(2,'0');
+ return{at,n:ads.length,file:new File([new Blob(parts)],`ufuq-backup-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.json`,{type:'application/json'})}}
+$('bkSave').onclick=async()=>{const b=$('bkSave'),m=$('bkMsg');
+ if(!bkReady){b.disabled=true;b.textContent='جاري التجهيز…';m.textContent='';
+  try{bkReady=await bkMake();b.disabled=false;b.classList.add('go');b.textContent='حفظ الملف';m.textContent='النسخة جاهزة ('+(bkReady.n?adsWord(bkReady.n):'بيانات المكتب')+'، '+Math.max(.1,bkReady.file.size/1048576).toFixed(1)+' ميجا). اضغط «حفظ الملف».'}
+  catch(_){bkReset();m.textContent='ما قدرت أجهّز النسخة. جرّب مرة ثانية.'}return}
+ const {file,at}=bkReady;let sent=false;
+ if(dl){try{await dl.save({filename:file.name,data:file});sent=true}catch(_){}}
+ if(!sent&&matchMedia('(pointer:coarse)').matches){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});sent=true}}catch(e){if(e&&e.name==='AbortError')return}}
+ if(!sent){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+ try{localStorage.setItem(BKT,at)}catch(_){}bkReset();m.textContent='احتفظ بالملف في مكان ثاني، مثل iCloud أو قوقل درايف.';bkInfo()};
+$('bkFile').onchange=async e=>{const f=e.target.files[0],m=$('bkMsg');e.target.value='';if(!f)return;bkReset();m.textContent='جاري القراءة…';let j;
+ try{j=JSON.parse(await f.text())}catch(_){}
+ if(!j||j.app!=='ufuq'||!Array.isArray(j.ads)){m.textContent='هذا الملف مو نسخة احتياطية من المنصة.';return}
+ const ads=j.ads.filter(r=>r&&typeof r.id==='string'&&Object.hasOwn(TP,r.tp)&&r.d&&typeof r.d==='object'&&/^data:image\//.test(r.thumb||''));
+ if(!confirm('النسخة فيها '+(ads.length?adsWord(ads.length):'بيانات المكتب فقط')+'. نرجّعها؟ إعلاناتك الحالية تبقى، وبيانات المكتب ترجع مثل النسخة.')){m.textContent='';return}
+ let n=0;try{const have=new Map((await ldo('ads','readonly',o=>o.getAll())).map(r=>[r.id,r.t]));
+  // لو الإعلان موجود، تبقى النسخة الأحدث
+  for(const r of ads){if(have.has(r.id)&&have.get(r.id)>=r.t)continue;const x={...r,photo:unb64(r.photo),map:unb64(r.map)};await ldo('ads','readwrite',o=>o.put(x));n++;for(const t of Object.values(ST.t))if(t.lib===r.id){delete t.lib;delete t.sig;delete t.key}}
+  const sh=j.shared;if(sh&&typeof sh==='object'){for(const k of Object.keys(sh))if(!ADK.includes(k)&&k!=='phones'&&k!=='__proto__')ST.shared[k]=sh[k];if(Array.isArray(sh.phones))ST.shared.phones=sh.phones.filter(p=>p&&typeof p==='object').map(p=>({...p,n:String(p.n||'')}))}
+  if(Array.isArray(j.fonts)&&j.fonts.length){const d=await idbOpen();for(const x of j.fonts){const b=Array.isArray(x)&&typeof x[0]==='string'&&unb64(x[1]);if(b){const buf=await b.arrayBuffer();await idbReq(d.transaction('f','readwrite').objectStore('f').put(buf,x[0]))}}}
+  store();for(const k of LSK)if(j.ls&&typeof j.ls[k]==='string')localStorage.setItem(k,j.ls[k])}
+ catch(_){m.textContent='توقف الاسترجاع بعد '+n+' إعلان. تأكد إن الجهاز فيه مساحة وجرّب مرة ثانية.';renderLib();return}
+ alert(n?'رجع '+adsWord(n)+'.':'كل الإعلانات موجودة عندك من قبل، ورجعت بيانات المكتب.');location.reload()};
 window.addEventListener('pagehide',()=>{if(cur){clearTimeout(drT);saveDraft(cur)}});
 refreshFonts();presets();
 buildPhones();symMsg();loadCustomFonts();

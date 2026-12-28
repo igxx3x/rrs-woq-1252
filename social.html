@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1B2E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<title>اكتب براحتك — تصاميم السوشل ميديا</title>
+<title>منشور — واجهة الأفق</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;700;800&family=Reem+Kufi:wght@400;700&family=Amiri:wght@400;700&display=swap">
 <style>
 :root{--navy:#0E1B2E;--gold:#B8893E;--bg:#F4F6FA;--card:#fff;--ink:#0F1B2D;--muted:#536177;--line:#DDE3EC}
-@media (prefers-color-scheme:dark){:root{--bg:#0D1A2E;--card:#13223A;--ink:#EEF2F8;--muted:#A7B3C6;--line:#26364F}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,system-ui,sans-serif;padding-bottom:84px}
@@ -37,48 +36,97 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;background:#0E1B2
 #bar button{flex:1;padding:12px}
 #toast{position:fixed;top:64px;inset-inline:12px;margin:auto;max-width:420px;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;z-index:60;text-align:center;font-weight:700}
 main>*{min-width:0}
-header .back{color:inherit;text-decoration:none;border:1px solid rgba(216,198,163,.5);border-radius:12px;padding:5px 12px;font-size:14px}
 main section details>summary{font-weight:700;cursor:pointer;padding:4px 0;font-size:16px}
-.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.strip button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
-.strip button i{font-style:normal;color:var(--gold);font-size:12px;margin-inline-start:4px}
+
+#topics i{font-style:normal;color:var(--gold);font-size:12px;margin-inline-start:4px}
 .sws{display:flex;gap:10px;flex-wrap:wrap}.sws button{display:grid;justify-items:center;gap:4px;padding:0;border:0;background:none;color:var(--muted);font:500 12px Tajawal,sans-serif;min-width:52px}
 .sws i{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:block}.sws button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700}.sws button[aria-pressed=true] i{outline:3px solid var(--gold);outline-offset:2px}
 .up{position:relative;display:grid;place-items:center;min-height:56px;margin-top:10px;border:2px dashed var(--gold);border-radius:14px;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
 .up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.up:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .rng{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink);font-size:14px}.rng input{flex:1;min-width:0;accent-color:var(--gold)}.rng b{min-width:40px;text-align:center;font-size:13px}
 .ck{display:inline-flex;align-items:center;gap:6px;margin:0;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink);font-size:14px}
-#bar #rand{flex:0 0 56px}#fullOut,#zoomIn{display:none}
+#fullOut,#zoomIn{display:none}
 @media(max-width:859px){
  body:not(.full) #left{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -12px;padding:8px 12px;display:flex;align-items:center;gap:12px}
  body.typing #left{position:static}
  body:not(.full) #stage{width:calc(28vh*.5625);min-width:110px;flex:none}body:not(.full) #stage canvas{border-radius:8px;box-shadow:none}
  body:not(.full) #zoomIn{display:block}
- body.full #right,body.full #rand,body.full #save,body.full #zoomIn{display:none}body.full #fullOut{display:block}
+ body.full #right,body.full #save,body.full #zoomIn{display:none}body.full #fullOut{display:block}
 }
-:root{color-scheme:light dark}button,summary,label{touch-action:manipulation}
+header{padding:0 8px;display:block}
+#tabs{display:grid;grid-template-columns:48px repeat(5,1fr);max-width:1000px;margin:auto}
+#tabs a{display:grid;place-items:center;min-height:50px;color:#D8C6A3;text-decoration:none;font:500 16px Alexandria,Tajawal,sans-serif;border-bottom:3px solid transparent;margin-bottom:-3px}
+#tabs a[aria-current]{color:#fff;border-color:#F3EDE2}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
+#steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}#steps button{padding:11px 4px}
+#next,#prev{display:none}@media(max-width:859px){#next,#prev{display:block}body.full #next,body.full #prev{display:none}}
+#soBox{margin-bottom:14px}#soTag:empty,#soN:empty{display:none}#soTag,#soN{margin-top:10px}#soZ:not([hidden]){display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:14px}#calBox{margin-top:14px}#calWhen button{flex:1;padding:12px}.cv{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.cv label{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;color:var(--ink);min-height:44px;overflow-wrap:anywhere}.cv input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--navy)}.cv input[type=date]{width:148px;min-height:44px}.cv button{grid-column:2;justify-self:end}.cv.off label{color:var(--muted)}#calAdd summary{min-height:44px;align-content:center}#calGo{width:100%;margin-top:10px;padding:12px}
+#upBox{margin-bottom:14px}#upBox summary{min-height:48px;align-content:center;text-align:center;border:1px solid var(--gold);border-radius:12px;list-style:none}#upBox summary::-webkit-details-marker{display:none}#upIn{min-height:84px}#upBox .g{display:grid;gap:8px;margin-top:10px}
+.ur{display:flex;align-items:center;gap:10px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);min-height:44px}.ur input{width:22px;height:22px;flex:none;accent-color:var(--navy)}.ur span{flex:1;min-width:0;overflow-wrap:anywhere}.ur small{display:block;font-size:13px;color:var(--muted)}.ur small.bad,.us .bad{color:#B3261E}.ur small.good,.us .good{color:#1E6B3A}.us{display:grid;gap:2px}.us a{color:var(--ink);min-height:44px;align-content:center;overflow-wrap:anywhere;font-size:14px}
+#hkBox:not([hidden]){display:grid;gap:8px;margin-bottom:12px}#hkIn{min-height:84px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.hd h2{margin:0}
+:root{color-scheme:light}button,summary,label{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><a href="index.html" class="back" aria-label="الرئيسية">› الرئيسية</a>اكتب براحتك</header>
+<header><nav id="tabs" aria-label="الأقسام"><a href="index.html" data-tab="" aria-label="الرئيسية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a><a href="index.html#land" data-tab="land">أرض</a><a href="index.html#sale" data-tab="sale">بيع</a><a href="index.html#rent" data-tab="rent">إيجار</a><a href="social.html" data-tab="post" aria-current="page">منشور</a><a href="video.html" data-tab="video">فيديو</a></nav></header>
 <div id="toast" role="status" hidden></div>
 <main>
  <div id="left"><div id="stage"><canvas id="cv" width="1080" height="1920" aria-label="معاينة التصميم"></canvas></div><button id="zoomIn">⤢ كبّر</button><div id="out"></div></div>
  <div id="right">
+  <nav id="steps" aria-label="خطوات المنشور"><button data-s="1">١ الموضوع</button><button data-s="2">٢ النص</button><button data-s="3">٣ الشكل</button></nav>
+  <div id="warn" class="warn" role="alert" style="margin:0 0 12px" hidden></div>
+  <div id="p1"><section>
+   <div class="hd"><h2>اختر الموضوع</h2><button id="rand">اقترح لي</button></div>
+   <div class="chips" id="topics"></div>
+  </section></div>
+  <div id="p2" hidden><section>
+   <div id="soBox" hidden>
+    <label class="up"><span id="soT">ارفع صورة الإعلان</span><input type="file" id="soF" accept="image/*" multiple aria-label="صورة الإعلان"></label>
+    <div class="chips" id="soN"></div>
+    <p class="hint" id="soH" hidden>اسحب الصورة في المعاينة لين يبان العقار.</p>
+    <div class="chips" id="soTag"></div>
+   </div>
+   <details id="upBox" hidden><summary id="upT"></summary><div class="g">
+    <button id="upAsk">١. انسخ الطلب</button>
+    <p class="hint" style="margin:0">الصقه في جيميناي أو أي مودل يبحث في النت، ثم انسخ الرد كامل مع المصادر.</p>
+    <textarea id="upIn" aria-label="رد المودل" placeholder="٢. الصق الرد هنا"></textarea>
+    <div id="upR" class="g" style="margin:0" aria-live="polite"></div>
+    <button id="upBack" hidden>رجّع اللي قبل التحديث</button>
+   </div></details>
+   <div id="hkBox" hidden>
+    <button id="hkAsk">انسخ الطلب لجيميناي</button>
+    <textarea id="hkIn" aria-label="رد جيميناي" placeholder="الصق رد جيميناي هنا، ويترتب لحاله"></textarea>
+    <button id="hkBack" hidden>رجّع اللي قبل اللصق</button>
+   </div>
+   <div class="row" id="varBox" hidden><button id="vary" class="main">نص آخر ↻</button><span class="hint" id="vcount" style="margin:0"></span></div>
+   <div class="chips" id="vars"></div>
+   <div id="calBox" hidden>
+    <div class="row" id="calWhen"></div>
+    <p class="hint" id="calN"></p>
+    <div id="calL"></div>
+    <details id="calAdd"><summary>أضف موعد للمكتب</summary>
+     <label for="calT">اسم الموعد</label><input id="calT" type="text" maxlength="20" autocomplete="off" placeholder="مثال: آخر يوم للسوم">
+     <label for="calD">تاريخه</label><input id="calD" type="date">
+     <button id="calGo">أضف الموعد</button>
+    </details>
+   </div>
+   <p class="hint" id="thint" hidden></p>
+   <div id="fields"></div>
+   <div id="soZ" hidden><span>الحجم</span><button id="soM">أصغر</button><button id="soP">أكبر</button></div>
+   <button id="orig" style="margin-top:12px" hidden>رجّع النص الأصلي</button>
+  </section></div>
+  <div id="p3" hidden>
   <section>
-   <h2>الموضوع</h2>
-   <div class="strip" id="topics"></div>
-   <div class="row" id="varBox" style="margin-top:10px" hidden><button id="vary" class="main">نص آخر ↻</button><span class="hint" id="vcount" style="margin:0"></span></div>
-   <div class="chips" id="vars" style="margin-top:8px"></div>
-   <p class="hint" id="thint" hidden></p><div id="warn" class="warn" role="alert" hidden></div>
-   <h2 style="margin-top:14px">الخلفية</h2>
+   <h2>الخلفية</h2>
    <div class="sws" id="bgs"></div>
    <div id="photoBox" hidden>
     <label class="up"><span>اختر صورة</span><input type="file" id="photo" accept="image/*" aria-label="صورة الخلفية"></label>
     <label class="rng">تعتيم الصورة <input type="range" id="ov" min="0" max="90" value="55"><b id="ovv"></b></label>
    </div>
   </section>
-  <section><details id="editD"><summary>تعديل النص</summary><div id="fields"></div></details></section>
   <section><details><summary>الإعدادات</summary>
    <label for="phone">رقم الجوال</label><input id="phone" inputmode="tel" dir="ltr">
    <label for="fal">رخصة فال</label><input id="fal" inputmode="numeric" dir="ltr">
@@ -97,9 +145,10 @@ main section details>summary{font-weight:700;cursor:pointer;padding:4px 0;font-s
     <div class="row" style="margin-top:8px"><button id="copyP">نسخ الوصف</button></div>
    </details>
   </details></section>
+  </div>
  </div>
 </main>
-<div id="bar"><button id="rand" aria-label="موضوع عشوائي">🎲</button><button id="fullOut">تم</button><button class="main" id="save">حفظ الصورة</button></div>
+<div id="bar"><button id="fullOut">تم</button><button id="prev" hidden>السابق</button><button id="next">التالي</button><button class="main" id="save">حفظ الصورة</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),W=1080,H=1920;
@@ -113,8 +162,19 @@ const nextSalary=()=>{const t=today0();let d=new Date(t.getFullYear(),t.getMonth
 const hijriDay=d=>{try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'}).format(d)}catch(e){return 0}};
 
 /* ===== المواضيع ===== */
-const F={title:['العنوان'],body:['النص','ta'],note:['سطر إضافي','ta'],src:['المصدر'],sub:['سطر ثانٍ'],num:['الرقم الكبير'],numLabel:['وصف الرقم'],items:['النقاط (كل سطر نقطة)','ta6'],label:['العنوان'],date:['التاريخ'],unit:['الوحدة'],rows:['البنك | النسبة (كل سطر بنك)','ta6']};
+const F={title:['العنوان'],body:['النص','ta'],note:['سطر إضافي','ta'],src:['المصدر'],sub:['سطر ثانٍ'],num:['الرقم الكبير'],numLabel:['وصف الرقم'],items:['النقاط (كل سطر نقطة)','ta6'],label:['العنوان'],date:['التاريخ'],unit:['الوحدة'],rows:['البنك | النسبة (كل سطر بنك)','ta6'],kick:['سطر قبل الهوك'],hook:['جملة الهوك (آخر سطر بالذهبي)','ta'],when:['تاريخ التطبيق'],cmp:['المقارنة: الوصف | قبل | بعد (كل سطر)','ta6'],points:['نقاط مهمة (كل سطر نقطة)','ta6'],big:['الرقم الكبير'],was:['قبل'],now:['بعد'],bid:['كم وصل السوم؟'],line:['الجملة تحته'],head:['العنوان الكبير']};
+const isPic=()=>ST.topic==='soom'||ST.topic==='offer',TAGS=['عرضنا القادم','عرض حصري','قريبًا'];
+// تصاميم الهوك: كل واحد وخاناته
+const HK=[['kick','big','hook','points','src'],['kick','hook','points','src'],['kick','was','now','hook','src']];
+const fieldsOf=t=>t.layout==='hook'?HK[ST.vi%3]:t.fields;
 const TOPICS={
+ soom:{cat:'gen',n:'سوم جديد',en:true,own:true,layout:'soom',fields:['bid','line'],mood:'خلفية كحلية هادئة',bg:'navy',v:[{bid:'',line:'وصل السوم، والباب مفتوح'}]},
+ offer:{cat:'gen',n:'عرض حصري',en:true,own:true,layout:'offer',names:['البوابة','الصورة كاملة'],fields:['head','line'],mood:'خلفية كحلية هادئة',bg:'navy',v:[{tag:'عرضنا القادم',head:'فلل للبيع',line:'بسعر حصري'},{tag:'عرضنا القادم',head:'فلل للبيع',line:'بسعر حصري'}]},
+ cal:{cat:'gen',n:'التقويم',en:true,layout:'cal',names:['اليومي','الشهري'],fields:[],hint:'المواعيد حسب الموعد المعتاد وقد تتغير، والهجري حسب تقويم أم القرى. راجعها قبل النشر.',mood:'خلفية هادئة بألوان كحلية وذهبية',bg:'navy',v:[{},{}]},
+ hook:{cat:'gen',n:'هوك خبر',en:true,own:true,layout:'hook',names:['رقم كبير','سؤال','قبل وبعد'],fields:[],hint:'تأكد من الرقم والمصدر قبل النشر.',mood:'أحياء سكنية سعودية حديثة بإضاءة مسائية هادئة',bg:'royal',
+  v:[{kick:'الدعم السكني الجديد',big:'100 ألف',hook:'بدل 150 ألف',points:'للراتب من 3 إلى 10 آلاف\nيبدأ 1 يناير 2027',src:''},
+     {hook:'ناوي تشتري\nأول بيت لك؟',points:'اعرف كم يطلع لك من الدعم\nحدد ميزانيتك قبل الحي\nتأكد من الصك قبل العربون',src:''},
+     {kick:'الدعم السكني',was:'150 ألف',now:'100 ألف',hook:'يبدأ 1 يناير 2027',src:''}]},
  adhkar:{cat:'deen',n:'أذكار',layout:'quote',fields:['title','body','note','src'],mood:'نمط إسلامي هادئ، زخارف هندسية دقيقة وإضاءة ناعمة، هلال ونجوم خفيفة',bg:'night',
   v:[{title:'ذكر اليوم',body:'سبحان الله وبحمده',note:'مئة مرة صباحًا ومساءً',src:'صحيح مسلم'},
      {title:'ذكر اليوم',body:'لا حول ولا قوة إلا بالله',note:'كنز من كنوز الجنة',src:'متفق عليه'},
@@ -143,6 +203,8 @@ const TOPICS={
   v:[()=>({title:'يوم التأسيس',num:String(annYear(2,22,1727)),numLabel:'عامًا على التأسيس',body:'ذكرى تأسيس الدولة السعودية الأولى عام ١٧٢٧م',sub:''})]},
  news:{cat:'gen',n:'خبر عقاري',layout:'quote',fields:['title','body','note','src'],hint:'اكتب المصدر والتاريخ دايمًا، وتأكد من الخبر قبل النشر.',mood:'أحياء سكنية سعودية حديثة بإضاءة مسائية هادئة، مظهر إخباري رسمي',bg:'navy',
   v:[{title:'الدعم السكني',body:'إيداع 1.103 مليار ريال\nلمستفيدي الدعم السكني\nعن شهر ديسمبر',note:'إجمالي الإيداعات في 2026: 13.016 مليار ريال',src:'المصدر: صندوق التنمية العقارية، عبر عكاظ\n24 ديسمبر 2026'}]},
+ change:{cat:'gen',n:'خبر: قبل وبعد',en:true,layout:'change',fields:['kick','hook','when','cmp','points','src'],hint:'اكتب المصدر والتاريخ دايمًا، وتأكد من الخبر قبل النشر.',mood:'أحياء سكنية سعودية حديثة بإضاءة مسائية هادئة، مظهر إخباري رسمي',bg:'royal',
+  v:[{kick:'ناوي تشتري بيت؟',hook:'الدعم السكني\nينقص 50 ألف',when:'يبدأ التطبيق 1 يناير 2027',cmp:'الراتب من 3 إلى 10 آلاف | 150 ألف | 100 ألف\nالراتب أكثر من 10 آلاف | 100 ألف | 50 ألف',points:'سقف 900 ألف لسعر الوحدة أو تمويل البناء\nيتوقف الدعم الشهري للطلبات الجديدة\nعلى الطلبات الجديدة فقط، والموقّعة ما تتأثر',src:'المصدر: صندوق التنمية العقارية\n«تحديث مصفوفة الدعم السكني» ديسمبر 2026'}]},
  banks:{cat:'gen',n:'نسب البنوك',layout:'table',fields:['title','date','rows','note'],mood:'مدينة حديثة وأبراج ومنازل بإضاءة غروب ذهبية، مظهر رسمي أنيق',bg:'navy',
   v:[()=>({title:'نسب التمويل العقاري',date:AR(`${pad(new Date().getDate())}/${pad(new Date().getMonth()+1)}/${new Date().getFullYear()}`),rows:'مصرف الراجحي | —\nالبنك الأهلي السعودي | —\nبنك الرياض | —\nبنك الإنماء | —\nبنك البلاد | —\nبنك الجزيرة | —\nساب | —',note:'للاستئناس فقط، والنسب تتغير حسب جهة التمويل'})]},
  need:{cat:'gen',n:'كيف تختار احتياجك',layout:'list',fields:['title','items','note'],mood:'منازل وفلل حديثة بإضاءة غروب هادئة، مظهر أنيق',bg:'navy',
@@ -211,11 +273,11 @@ const nextHol=()=>{const t=iso(today0());return HOL.find(h=>h[0]>=t)||HOL[HOL.le
 TOPICS.count.names=['الراتب','حساب المواطن','الراتب التقاعدي','الدعم السكني','أقرب إجازة دراسية'];
 TOPICS.count.hint='المواعيد حسب الموعد المعتاد لكل جهة، وقد تتقدم أو تتأخر عند الإجازات الرسمية. راجع الإعلان الرسمي قبل النشر، وتقدر تعدّل التاريخ بنفسك.';
 TOPICS.count.v=[
- ()=>({label:'متبقي على الراتب',date:nextPay(27,'thu'),unit:'يوم',body:'موعد الراتب المعتاد: ٢٧ من الشهر الميلادي'}),
- ()=>({label:'متبقي على حساب المواطن',date:nextPay(10,'gov'),unit:'يوم',body:'يُودع الدعم يوم ١٠ من كل شهر ميلادي'}),
- ()=>({label:'متبقي على الراتب التقاعدي',date:nextPay(1,'thu'),unit:'يوم',body:'تُصرف المعاشات التقاعدية في أول كل شهر ميلادي'}),
- ()=>({label:'متبقي على الدعم السكني',date:nextPay(24,'sun'),unit:'يوم',body:'يُودع الدعم السكني يوم ٢٤ من كل شهر ميلادي'}),
- ()=>{const h=nextHol();return {label:'متبقي على '+h[1],date:h[0],unit:'يوم',body:'حسب تقويم وزارة التعليم، وقد تختلف الإجازات الإضافية بين المناطق'}}];
+ ()=>({label:'متبقي على الراتب',date:(calNextOf('pay')||{}).d||nextPay(27,'thu'),unit:'يوم',body:'موعد الراتب المعتاد: ٢٧ من الشهر الميلادي'}),
+ ()=>({label:'متبقي على حساب المواطن',date:(calNextOf('cit')||{}).d||nextPay(10,'gov'),unit:'يوم',body:'يُودع الدعم يوم ١٠ من كل شهر ميلادي'}),
+ ()=>({label:'متبقي على الراتب التقاعدي',date:(calNextOf('ret')||{}).d||nextPay(1,'thu'),unit:'يوم',body:'تُصرف المعاشات التقاعدية في أول كل شهر ميلادي'}),
+ ()=>({label:'متبقي على الدعم السكني',date:(calNextOf('sakan')||{}).d||nextPay(24,'sun'),unit:'يوم',body:'يُودع الدعم السكني يوم ٢٤ من كل شهر ميلادي'}),
+ ()=>{const e=calNextOf('hol'),h=e?[e.d,e.hn]:nextHol();return {label:'متبقي على '+h[1],date:h[0],unit:'يوم',body:'حسب تقويم وزارة التعليم، وقد تختلف الإجازات الإضافية بين المناطق'}}];
 /* ===== أذكار إضافية ===== */
 TOPICS.adhkar.v.push(
  {title:'ذكر اليوم',body:'آية الكرسي',note:'من قرأها دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا الموت',src:'رواه النسائي'},
@@ -231,6 +293,7 @@ TOPICS.adhkar.v.push(
 const CATS={deen:'اديني',gen:'مناسبات عامة'};
 const BGS={
  navy:{n:'كحلي وذهبي',ink:'#FFFFFF',acc:'#E4C07A',sub:'#C9D3E3',mark:'#F3EDE2',g:['#0A1424','#14294A','#0A1424'],pat:'rgba(228,192,122,.07)'},
+ royal:{n:'كحلي صافي',ink:'#FFFFFF',acc:'#E4C07A',sub:'#C9D3E3',mark:'#F3EDE2',g:['#12294F','#1A3766','#12294F'],pat:'rgba(228,192,122,.05)'},
  green:{n:'أخضر وطني',ink:'#FFFFFF',acc:'#EAD197',sub:'#CFE3D6',mark:'#F3EDE2',g:['#05301F','#0D5738','#05301F'],pat:'rgba(234,209,151,.08)'},
  night:{n:'ليل وهلال',ink:'#FFFFFF',acc:'#EBCB86',sub:'#C5CCE0',mark:'#F3EDE2',g:['#060E1E','#101C3C','#1D2C58'],pat:'rgba(235,203,134,.05)',moon:1},
  sand:{n:'رملي',ink:'#0E1B2E',acc:'#8E6A22',sub:'#4A5568',mark:'#0E1B2E',g:['#F7F1E5','#EBDDC3','#F2E8D3'],pat:'rgba(14,27,46,.06)'},
@@ -239,12 +302,13 @@ const BGS={
 };
 const FONTS=['Alexandria','Amiri','Cairo','Noto Kufi Arabic','Reem Kufi','Tajawal'];
 
-const ST={topic:'jumuah',vi:0,f:{},bg:'navy',fontD:'Alexandria',fontB:'Tajawal',scale:100,ov:55,photo:null,showLogo:true,showPhone:true,showFal:true,ar:true,phone:'056 081 2888',fal:'1200011720'};
+const ST={topic:'jumuah',vi:0,f:{},bg:'navy',fontD:'Alexandria',fontB:'Tajawal',scale:100,ov:55,photo:null,sz:1,oz:1,showLogo:true,showPhone:true,showFal:true,ar:true,phone:'056 081 2888',fal:'1200011720'};
 
-const SKEY='ufuq-social-v1',KEEP=['phone','fal','showLogo','showPhone','showFal','ar','scale','logoScale','fontD','ov'];
+const SKEY='ufuq-social-v1',KEEP=['phone','fal','showLogo','showPhone','showFal','ar','scale','logoScale','fontD','ov','sz','oz'];
 try{const sv=JSON.parse(localStorage.getItem(SKEY));if(sv)for(const k of KEEP)if(sv[k]!==undefined)ST[k]=sv[k];
  else{const pl=JSON.parse(localStorage.getItem('ufuq-plat-v2'));const sh=pl&&pl.ST&&pl.ST.shared;if(sh){const big=(sh.phones||[]).find(p=>p.big&&p.n)||(sh.phones||[]).find(p=>p.n);if(big)ST.phone=big.n;if(sh.fal)ST.fal=sh.fal}}}catch(_){}
-const saveSet=()=>{try{const o={};for(const k of KEEP)o[k]=ST[k];localStorage.setItem(SKEY,JSON.stringify(o))}catch(_){}};
+let arKeep=null; // المواضيع اللي أرقامها إنجليزية ما تغيّر اختيارك لباقي المواضيع
+const saveSet=()=>{try{const o={};for(const k of KEEP)o[k]=ST[k];if(arKeep!==null)o.ar=arKeep;localStorage.setItem(SKEY,JSON.stringify(o))}catch(_){}};
 /* ===== رسم ===== */
 function grad(cols){const g=ctx.createLinearGradient(0,0,0,H);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 function pattern(col){if(!col)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.5;const s=216;
@@ -280,28 +344,59 @@ function blocks(b){
  else if(L==='count'){
   const d=Math.ceil((new Date((f.date||iso(new Date()))+'T00:00:00')-today0())/864e5);
   a=[T(f.label,{size:88,min:50,w:700,disp:1,color:I,maxL:2,lh:1.3}),G(14),T(d>0?String(d):'اليوم',{size:d>0?470:300,min:160,w:800,disp:1,color:A,maxL:1,lh:1.05}),d>0?T(f.unit,{size:96,disp:1,color:I,maxL:1}):null,G(50),RULE(),G(40),T(f.body,{size:46,color:S,maxL:3,lh:1.6})]}
+ else if(L==='change'){
+  const hk=T(f.hook,{size:136,min:80,w:800,disp:1,color:I,maxL:3,lh:1.46,maxW:W-150});if(hk)hk.last=A;
+  a=[T(f.kick,{size:58,min:40,w:600,disp:1,color:S,maxL:1}),G(6),hk,G(26),String(f.when||'').trim()&&{k:'badge',text:num(f.when),size:56},G(36),{k:'cmp',rows:String(f.cmp||'').split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(r=>r[0]||r[1]),size:46},G(20),{k:'pts',items:String(f.points||'').split('\n').map(s=>s.trim()).filter(Boolean),size:42},G(26),T(f.src,{size:33,min:26,color:A,w:500,maxL:3,lh:1.45})]}
+ else if(L==='hook'){
+  const pts={k:'pts',items:String(f.points||'').split('\n').map(s=>s.trim()).filter(Boolean),size:52},src=T(f.src,{size:33,min:26,color:S,w:500,maxL:3,lh:1.45}),D=ST.vi%3;
+  if(D===0)a=[T(f.kick,{size:68,min:44,w:600,disp:1,color:I,maxL:2}),G(64),T(f.big,{size:300,min:110,w:800,disp:1,color:A,maxL:1,lh:1.3}),T(f.hook,{size:104,min:60,w:700,disp:1,color:I,maxL:3,lh:1.4}),G(44),RULE(),G(44),pts,G(36),src];
+  else if(D===1){const q=T(f.hook,{size:150,min:84,w:800,disp:1,color:I,maxL:Math.max(2,String(f.hook||'').split('\n').length),lh:1.42,maxW:W-150});if(q)q.last=A;a=[T(f.kick,{size:60,min:42,w:600,disp:1,color:S,maxL:1}),f.kick&&G(20),q,G(56),RULE(),G(56),pts,G(36),src]}
+  else a=[T(f.kick,{size:84,min:50,w:700,disp:1,color:I,maxL:2}),G(44),{k:'duo',a:num(f.was||'—'),b:num(f.now||'—'),size:100},G(48),T(f.hook,{size:72,min:46,w:600,disp:1,color:I,maxL:3,lh:1.45}),G(30),src]}
  else if(L==='table'){
   a=[T(f.title,{size:94,min:56,w:800,disp:1,color:A,maxL:2,lh:1.3}),G(10),f.date&&T('بتاريخ '+f.date,{size:42,color:S,maxL:1}),G(40),{k:'table',rows:String(f.rows||'').split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(r=>r[0]),size:48},G(36),T(f.note,{size:34,min:26,color:S,maxL:3,lh:1.6})]}
  return a.filter(Boolean)}
 
-function prep(bl,b){const sc=ST.scale/100;
+function prep(bl,b,fit=1){const sc=ST.scale/100*fit;
  for(const x of bl){
   if(x.k==='t'){let size=x.size*sc;for(let i=0;i<40;i++){ctx.font=fnt(x,size);x.lines=wrap(x.text,x.maxW);if(x.lines.length>x.maxL&&size>x.min*sc)size-=4;else break}x.fs=size;x.h=x.lines.length*size*x.lh}
   else if(x.k==='g')x.h=x.h*sc;
   else if(x.k==='r')x.h=14;
   else if(x.k==='pill'){const s=48*sc;ctx.font=fnt({w:700,disp:1},s);x.fs=s;x.pw=Math.min(ctx.measureText(x.text).width+110,W-160);x.h=s*1.9}
   else if(x.k==='rows'){const s=x.size*sc;ctx.font=fnt({w:600},s);x.fs=s;x.rows=x.items.map(t=>({lines:wrap(num(t),W-420)}));x.rows.forEach(r=>r.h=Math.max(r.lines.length*s*1.35,s*1.5)+30);x.h=x.rows.reduce((q,r)=>q+r.h,0)}
+  else if(x.k==='duo'){x.fs=x.size*sc;x.h=x.fs*6.1}
+  else if(x.k==='badge'){x.fs=x.size*sc;ctx.font=fnt({w:700,disp:1},x.fs);x.pw=Math.min(ctx.measureText(x.text).width+x.fs*1.8,W-180);x.h=x.fs*1.95}
+  else if(x.k==='cmp'){x.fs=x.size*sc;x.rh=x.fs*5.1;x.h=x.rows.length*x.rh}
+  else if(x.k==='pts'){const s=x.size*sc;x.fs=s;ctx.font=fnt({w:500},s);x.rows=x.items.map(t=>{const lines=wrap(num(t),W-300);return {lines,h:lines.length*s*1.45,w:Math.max(...lines.map(l=>ctx.measureText(l).width))}});x.h=x.rows.reduce((q,r)=>q+r.h,0)}
   else if(x.k==='table'){const s=x.size*sc;x.fs=s;x.rh=s*2.05;x.h=x.rows.length*x.rh}}}
 
 function drawBlocks(bl,b){const top=310+(ST.showLogo?Math.max(0,(Math.min(2,Math.max(.5,(+ST.logoScale||100)/100))-1)*290*200/340):0),bot=1590,tot=bl.reduce((q,x)=>q+x.h,0);let y=Math.max(top,top+(bot-top-tot)/2);
  ctx.textBaseline='top';ctx.direction='rtl';
  for(const x of bl){
-  if(x.k==='t'){ctx.font=fnt(x,x.fs);ctx.fillStyle=x.color;ctx.textAlign='center';x.lines.forEach((l,i)=>ctx.fillText(l,W/2,y+i*x.fs*x.lh+(x.fs*x.lh-x.fs)/2,W-120))}
+  if(x.k==='t'){ctx.font=fnt(x,x.fs);ctx.textAlign='center';x.lines.forEach((l,i)=>{ctx.fillStyle=x.last&&i&&i===x.lines.length-1?x.last:x.color;ctx.fillText(l,W/2,y+i*x.fs*x.lh+(x.fs*x.lh-x.fs)/2,W-120)})}
   else if(x.k==='r'){ctx.strokeStyle=b.acc;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-150,y+7);ctx.lineTo(W/2-18,y+7);ctx.moveTo(W/2+18,y+7);ctx.lineTo(W/2+150,y+7);ctx.stroke();ctx.fillStyle=b.acc;ctx.save();ctx.translate(W/2,y+7);ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.restore()}
   else if(x.k==='pill'){const h=x.fs*1.6;rr(W/2-x.pw/2,y+(x.h-h)/2,x.pw,h,h/2);ctx.strokeStyle=b.acc;ctx.lineWidth=3;ctx.stroke();ctx.fillStyle=b.acc;ctx.font=fnt({w:700,disp:1},x.fs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(x.text,W/2,y+x.h/2+2,x.pw-60);ctx.textBaseline='top'}
   else if(x.k==='rows'){let yy=y;x.rows.forEach((r,i)=>{const cx=W-150,cyy=yy+r.h/2,rad=x.fs*.62;
     ctx.fillStyle=b.acc;ctx.beginPath();ctx.arc(cx,cyy,rad,0,7);ctx.fill();ctx.fillStyle=b.g[0];ctx.font=fnt({w:800,disp:1},x.fs*.72);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(num(i+1),cx,cyy+2);
     ctx.fillStyle=b.ink;ctx.font=fnt({w:600},x.fs);ctx.textAlign='right';r.lines.forEach((l,j)=>ctx.fillText(l,cx-rad-28,cyy+(j-(r.lines.length-1)/2)*x.fs*1.35+2));ctx.textBaseline='top';yy+=r.h})}
+  else if(x.k==='duo'){const s=x.fs,L0=110,w=W-220,h1=s*2.1,h2=s*3.3,y2=y+x.h-h2,dk=b===BGS.sand;ctx.textBaseline='middle';
+    rr(L0,y,w,h1,30);ctx.fillStyle=dk?'rgba(14,27,46,.07)':'rgba(255,255,255,.08)';ctx.fill();
+    const g=ctx.createLinearGradient(0,y2,0,y2+h2);g.addColorStop(0,dk?'#1A3766':'#F0D6A2');g.addColorStop(1,dk?'#12294F':'#DDB56A');rr(L0,y2,w,h2,30);ctx.fillStyle=g;ctx.fill();
+    const lab=(t,yy,c)=>{ctx.textAlign='right';ctx.fillStyle=c;ctx.font=fnt({w:600},s*.52);ctx.fillText(t,L0+w-44,yy+3)};lab('قبل',y+h1/2,b.sub);lab('بعد',y2+h2/2,dk?'#fff':'#12294F');
+    ctx.textAlign='center';const cx=W/2-60;let z=s;ctx.font=fnt({w:700,disp:1},z);while(ctx.measureText(x.a).width>w-330&&z>30)ctx.font=fnt({w:700,disp:1},z-=3);ctx.fillStyle=b.sub;ctx.fillText(x.a,cx,y+h1/2+3);const vw=ctx.measureText(x.a).width;if(x.a!=='—'){ctx.strokeStyle=b.acc;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cx+vw/2+14,y+h1/2-4);ctx.lineTo(cx-vw/2-14,y+h1/2+8);ctx.stroke()}
+    z=s*1.75;ctx.font=fnt({w:800,disp:1},z);while(ctx.measureText(x.b).width>w-330&&z>40)ctx.font=fnt({w:800,disp:1},z-=3);ctx.fillStyle=dk?'#fff':'#12294F';ctx.fillText(x.b,cx,y2+h2/2+4);
+    const m=(y+h1+y2)/2;ctx.strokeStyle=b.acc;ctx.lineWidth=7;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(W/2-22,m-10);ctx.lineTo(W/2,m+12);ctx.lineTo(W/2+22,m-10);ctx.stroke();ctx.lineCap='butt';ctx.lineJoin='miter';ctx.textBaseline='top'}
+  else if(x.k==='badge'){const dk=b===BGS.sand;rr(W/2-x.pw/2,y,x.pw,x.h,x.h/2);ctx.fillStyle=dk?'#12294F':'#F7F1E5';ctx.fill();ctx.fillStyle=dk?'#FFFFFF':'#12294F';ctx.font=fnt({w:700,disp:1},x.fs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(x.text,W/2,y+x.h/2+2,x.pw-x.fs*1.2);ctx.textBaseline='top'}
+  else if(x.k==='cmp'){const s=x.fs,L0=90,R0=W-90,nw=(R0-L0)*.54;x.rows.forEach((r,i)=>{const yy=y+i*x.rh,h=x.rh-22,top=s*1.75,my=yy+top+(h-top)/2+s*.08;
+    rr(L0,yy,R0-L0,h,26);ctx.fillStyle=b===BGS.sand?'rgba(14,27,46,.06)':'rgba(255,255,255,.07)';ctx.fill();
+    ctx.save();rr(L0,yy,R0-L0,h,26);ctx.clip();ctx.fillStyle=b.acc;ctx.fillRect(L0,yy+top,nw,h-top);ctx.restore();
+    rr(L0,yy,R0-L0,h,26);ctx.strokeStyle=b.acc;ctx.globalAlpha=.55;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+    ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=b.ink;ctx.font=fnt({w:700},s);ctx.fillText(num(r[0]||''),W/2,yy+top/2+3,R0-L0-60);
+    const cell=(lab,v,x0,x1,sz,c,lc,cut)=>{const m=(x0+x1)/2,g=s*.36;ctx.font=fnt({w:500},s*.72);const lw=ctx.measureText(lab).width;ctx.font=fnt({w:800,disp:1},sz);const vw=Math.min(ctx.measureText(v).width,x1-x0-lw-g-50),a=m+(lw+g+vw)/2;
+     ctx.textAlign='right';ctx.fillStyle=c;ctx.fillText(v,a-lw-g,my+3,vw);if(cut){ctx.strokeStyle=b.acc;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a-lw-g+8,my-4);ctx.lineTo(a-lw-g-vw-8,my+6);ctx.stroke()}
+     ctx.fillStyle=lc;ctx.font=fnt({w:500},s*.72);ctx.fillText(lab,a,my+3)};
+    const dk=b===BGS.sand?'#FFFFFF':b.g[0];
+    cell('قبل',num(r[1]||'—'),L0+nw,R0,s*1.12,b.sub,b.sub,!!r[1]);cell('بعد',num(r[2]||'—'),L0,L0+nw,s*1.6,dk,dk)});ctx.textBaseline='top'}
+  else if(x.k==='pts'){let yy=y;const mw=Math.max(0,...x.rows.map(r=>r.w)),rx=W/2+(mw+44)/2;ctx.textAlign='right';ctx.textBaseline='middle';x.rows.forEach(r=>{ctx.save();ctx.fillStyle=b.acc;ctx.translate(rx-9,yy+x.fs*.72);ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.restore();ctx.fillStyle=b.ink;ctx.font=fnt({w:500},x.fs);r.lines.forEach((l,j)=>ctx.fillText(l,rx-44,yy+(j+.5)*x.fs*1.45+2));yy+=r.h});ctx.textBaseline='top'}
   else if(x.k==='table'){x.rows.forEach((r,i)=>{const yy=y+i*x.rh,h=x.rh-14;rr(110,yy,W-220,h,18);ctx.fillStyle=b===BGS.sand?'rgba(14,27,46,.07)':'rgba(255,255,255,.09)';ctx.fill();ctx.strokeStyle=b.acc;ctx.globalAlpha=.4;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;
     ctx.textBaseline='middle';ctx.fillStyle=b.ink;ctx.font=fnt({w:600},x.fs);ctx.textAlign='right';ctx.fillText(num(r[0]),W-160,yy+h/2+2,560);
     ctx.fillStyle=b.acc;ctx.font=fnt({w:800,disp:1},x.fs*1.05);ctx.textAlign='left';ctx.direction='ltr';ctx.fillText(num(r[1]||'—'),160,yy+h/2+2,260);ctx.direction='rtl';ctx.textBaseline='top'})}
@@ -312,18 +407,99 @@ function footer(b){let y=1650;ctx.direction='ltr';ctx.textBaseline='top';ctx.tex
  if(ST.showPhone&&ST.phone.trim()){ctx.fillStyle=b.ink;ctx.font=`800 70px '${ST.fontB}',Tajawal,sans-serif`;{const gs=num(ST.phone).trim().split(/\s+/),sp=22,ws=gs.map(g=>ctx.measureText(g).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(gs.length-1);let x=W/2-tot/2;ctx.textAlign='left';gs.forEach((g,i)=>{ctx.fillText(g,x,y+8);x+=ws[i]+sp});ctx.textAlign='center'}y+=100}
  if(ST.showFal&&ST.fal.trim()){ctx.direction='rtl';ctx.fillStyle=b.sub;ctx.font=`500 30px '${ST.fontB}',Tajawal,sans-serif`;ctx.fillText('رخصة فال '+num(ST.fal),W/2,y+14,W-200)}}
 
+/* سوم جديد: السوم فوق، وصورة الإعلان كاملة تحته. الحجم يكبّر السوم والصورة تاخذ الباقي */
+let SO=[],soI=0;const SOS={};
+const bidText=s=>{const t=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim(),d=t.replace(/[,،٬\s]/g,'');if(!/^\d{4,}$/.test(d))return t;const n=+d;return n===1e6?'مليون':n%1e6===0?n/1e6+' مليون':n<1e6&&n%1000===0?n/1000+' ألف':n.toLocaleString('en-US')};
+function drawSoom(b){const z=ST.sz,f=ST.f,big=bidText(f.bid),line=String(f.line||'').trim();
+ const t=(s,y,w,size,col,mw)=>{size*=z;do ctx.font=`${w} ${size}px '${ST.fontD}',Alexandria,Tajawal,sans-serif`;while(ctx.measureText(s).width>mw&&(size-=2)>20);ctx.fillStyle=col;ctx.fillText(s,W/2,y)};
+ ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+ const py=60+42*z;ctx.font=`700 ${44*z}px '${ST.fontD}',Alexandria,sans-serif`;const pw=ctx.measureText('سوم جديد').width+100*z;rr(W/2-pw/2,60,pw,84*z,42*z);ctx.fillStyle=b.acc;ctx.fill();t('سوم جديد',py+2,700,44,b.g[0],900);
+ ctx.globalAlpha=big?1:.35;t(big||'كم السوم؟',60+240*z,800,176,b.acc,940);ctx.globalAlpha=1;if(line)t(line,60+388*z,500,48,b.ink,960);
+ const top=60+(line?450:352)*z,bw=W-90,bh=H-40-top,im=SO[soI];let w=bh*9/16,h=bh;if(im){const k=Math.min(bw/im.width,bh/im.height);w=im.width*k;h=im.height*k}
+ const x=(W-w)/2,y=top+(bh-h)/2;ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=46;ctx.shadowOffsetY=12;rr(x,y,w,h,28);ctx.fillStyle=b.g[0];ctx.fill();ctx.restore();
+ ctx.save();rr(x,y,w,h,28);ctx.clip();if(im)ctx.drawImage(im,x,y,w,h);else{ctx.fillStyle='rgba(127,140,165,.22)';ctx.fillRect(x,y,w,h);ctx.fillStyle=b.ink;ctx.font="500 46px Alexandria,Tajawal";ctx.fillText('ارفع صورة الإعلان',W/2,y+h/2)}ctx.restore()}
+/* عرض حصري: البوابة، أو الصورة كاملة. المسافات تنحسب من تحت لفوق حسب الحجم */
+function drawOffer(b){const z=ST.oz,f=ST.f,full=ST.vi%2===1,im=SO[soI],line=String(f.line||'').trim(),head=String(f.head||'').trim();
+ const t=(s,y,w,size,col,mw=920)=>{do ctx.font=`${w} ${size}px '${ST.fontD}',Alexandria,Tajawal,sans-serif`;while(ctx.measureText(s).width>mw&&(size-=2)>20);ctx.fillStyle=col;ctx.fillText(s,W/2,y)};
+ const ly=1590-100*z,hy=line?ly-165*z:1590-135*z,bot=hy-200*z,ls=Math.min(2,Math.max(.5,(+ST.logoScale||100)/100)),top=ST.showLogo?Math.max(330,159+171*ls):150;
+ const pic=(x,y,w,h)=>{if(!im){ctx.fillStyle='#8A97AD';ctx.fillRect(x,y,w,h);ctx.fillStyle='#0E1B2E';ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font="600 48px Alexandria,Tajawal";ctx.fillText('ارفع صورة العقار',W/2,y+h/2);return}
+  const k=Math.max(w/im.width,h/im.height),ox=im.px??.5,oy=im.py??.35;im.rx=im.width*k-w;im.ry=im.height*k-h;ctx.drawImage(im,x-im.rx*ox,y-im.ry*oy,im.width*k,im.height*k)};
+ if(full){const h=bot+270;pic(0,0,W,h);const c=b.g[0],fade=(y0,y1,a0,a1)=>{const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c+a0);g.addColorStop(1,c+a1);ctx.fillStyle=g;ctx.fillRect(0,y0,W,y1-y0)};if(ST.showLogo)fade(0,top+100,'D9','00');fade(bot-350,bot+80,'00','FF');ctx.fillStyle=c;ctx.fillRect(0,bot+79,W,H)}
+ else{const w=580,x=(W-w)/2,r=w/2,arch=o=>{ctx.beginPath();ctx.moveTo(x-o,bot);ctx.lineTo(x-o,top+r);ctx.arc(W/2,top+r,r+o,Math.PI,0);ctx.lineTo(x+w+o,bot);ctx.closePath()};
+  ctx.save();ctx.shadowColor=b.acc+'8C';ctx.shadowBlur=110;arch(0);ctx.fillStyle=b.acc;ctx.fill();ctx.restore();ctx.save();arch(0);ctx.clip();pic(x,top,w,bot-top);ctx.restore();ctx.strokeStyle=b.acc;ctx.lineWidth=7;arch(0);ctx.stroke();ctx.globalAlpha=.4;ctx.lineWidth=3;arch(26);ctx.stroke();ctx.globalAlpha=1}
+ if(ST.showLogo)logo(b);
+ ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';const tag=f.tag||TAGS[0];ctx.font=`700 ${42*z}px '${ST.fontD}',Alexandria,sans-serif`;const pw=ctx.measureText(tag).width+96*z;rr(W/2-pw/2,bot-40*z,pw,80*z,40*z);ctx.fillStyle=b.acc;ctx.fill();t(tag,bot+2,700,42*z,b.g[0]);
+ if(head)t(head,hy,800,178*z,full?b.acc:b.ink);if(line)t(line,ly,700,78*z,full?b.ink:b.acc);
+ ctx.globalAlpha=.5;ctx.fillStyle=b.acc;ctx.fillRect(W/2-150,1590,300,3);ctx.globalAlpha=1;
+ if(ST.showPhone&&ST.phone.trim())t('\u202D'+num(ST.phone).trim()+'\u202C',1690,700,72,b.ink);if(ST.showFal&&ST.fal.trim())t('رخصة فال '+num(ST.fal),1790,500,32,b.sub)}
+/* التقويم: يومي وشهري. المواعيد تنحسب لحالها، وتعديلاتك (إخفاء، نقل، موعد خاص) تنحفظ في الجهاز */
+const CALK='ufuq-cal',CAL={hide:[],mv:{},own:[],hols:[],st:{}};let calNext=false,calDirty=false;
+try{const x=JSON.parse(localStorage.getItem(CALK));if(x&&typeof x==='object'){if(Array.isArray(x.hide))CAL.hide=x.hide;if(x.mv&&typeof x.mv==='object')CAL.mv=x.mv;if(x.st&&typeof x.st==='object')CAL.st=x.st;if(Array.isArray(x.hols))CAL.hols=x.hols.filter(h=>Array.isArray(h)&&/^\d{4}-\d\d-\d\d$/.test(h[0])&&h[1]);if(Array.isArray(x.own))CAL.own=x.own.filter(o=>o&&o.n&&/^\d{4}-\d\d-\d\d$/.test(o.d))}}catch(_){}
+const calSave=()=>{try{localStorage.setItem(CALK,JSON.stringify(CAL))}catch(_){toast('ما انحفظ التعديل. مساحة الجهاز ممتلية')}};
+const PAYS=[['pay','الراتب',27,'thu'],['cit','حساب المواطن',10,'gov'],['ret','الراتب التقاعدي',1,'thu'],['sakan','الدعم السكني',24,'sun']];
+const calDate=s=>new Date(s+'T00:00:00'),calDay=()=>{const d=today0();if(calNext)d.setDate(d.getDate()+1);return d},calMonth=()=>{const d=today0();return new Date(d.getFullYear(),d.getMonth()+(calNext?1:0),1)};
+// كل المواعيد حول التاريخ: o التاريخ المعتاد، d التاريخ بعد تعديلك
+function calAll(at){const a=[];for(let k=-1;k<4;k++)for(const [id,n,day,rule] of PAYS)a.push({id,n,o:iso(wk(new Date(at.getFullYear(),at.getMonth()+k,day),rule))});
+ for(const h of [...HOL,...CAL.hols])a.push({id:'hol',hn:h[1],n:'إجازة المدارس',full:/المدارس/.test(h[1])?h[1]:'إجازة المدارس ('+h[1].replace(/^إجازة /,'').replace(/^الإجازة /,'')+')',o:h[0]});
+ for(const e of a){e.k=e.id+'|'+e.o;e.d=CAL.mv[e.k]||e.o;e.off=CAL.hide.includes(e.id);e.st=CAL.st[e.k]}
+ CAL.own.forEach(x=>a.push({id:'own',own:x,n:x.n,o:x.d,d:x.d,off:!!x.off}));
+ return a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(y.id==='own')-(x.id==='own'))}
+const calNextOf=id=>calAll(today0()).find(e=>e.id===id&&e.d>=iso(today0()));
+function calList(){if(ST.vi%2){const m=iso(calMonth()).slice(0,7);return calAll(calMonth()).filter(e=>e.d.startsWith(m)||e.o.startsWith(m))}
+ const t=iso(calDay()),seen={};return calAll(calDay()).filter(e=>e.d>=t&&(e.own||!seen[e.id]&&(seen[e.id]=1)))}
+// اللي يطلع في الصورة: أقرب ٣ لليومي، و٦ للشهري وموعد المكتب له الأولوية
+function calShown(){let l=calList().filter(e=>!e.off);if(!(ST.vi%2))return l.slice(0,3);const m=iso(calMonth()).slice(0,7);l=l.filter(e=>e.d.startsWith(m));if(l.length>6){const top=[...l].sort((x,y)=>(y.id==='own')-(x.id==='own')).slice(0,6);l=l.filter(e=>top.includes(e))}return l}
+const calLeft=n=>n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد '+n+(n%100>2&&n%100<11?' أيام':' يوم');
+function drawCal(b){const N='#0E1B2E',S='#E9C793',P='#FBF8F2',G='#8E6A22',dark=b.ink!=='#FFFFFF',tile=dark?'rgba(14,27,46,.08)':'rgba(255,255,255,.09)',c=ctx;
+ const T=(t,x,y,w,s,col,al='center',mw=900)=>{c.direction='rtl';c.textAlign=al;c.textBaseline='middle';do c.font=`${w} ${s}px '${ST.fontD}',Alexandria,Tajawal,sans-serif`;while(c.measureText(t).width>mw&&(s-=2)>20);c.fillStyle=col;c.fillText(t,x,y)};
+ const fm=(d,o,h)=>num(new Intl.DateTimeFormat('ar-u-nu-latn-ca-'+(h?'islamic-umalqura':'gregory'),o).format(d)),box=(x,y,w,h,r,f)=>{rr(x,y,w,h,r);c.fillStyle=f;c.fill()};
+ if(ST.showLogo){const l=ST.logoScale;ST.logoScale=Math.min(115,+l||100);logo(b);ST.logoScale=l}
+ const ev=calShown();
+ if(!(ST.vi%2)){const t=calDay();c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=60;c.shadowOffsetY=16;box(130,310,820,800,40,P);c.restore();c.save();rr(130,310,820,800,40);c.clip();c.fillStyle=S;c.fillRect(130,310,820,150);c.restore();
+  for(const x of [330,750])box(x-14,270,28,90,14,dark?N:'#F3EDE2');
+  T(fm(t,{weekday:'long'}),540,392,700,76,N);T(num(t.getDate()),540,700,800,400,N,'center',760);T(fm(t,{month:'long'})+' '+num(t.getFullYear()),540,935,600,64,N,'center',760);T(fm(t,{day:'numeric',month:'long',year:'numeric'},1),540,1030,500,46,G,'center',760);
+  ev.forEach((e,i)=>{const y=1180+i*148;box(130,y,820,126,26,tile);T(e.n,910,y+66,600,48,b.ink,'right',470);T(num(calLeft(Math.round((calDate(e.d)-t)/864e5))),170,y+66,700,48,b.acc,'left',290)})}
+ else{const m=calMonth(),n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),z=new Date(m.getFullYear(),m.getMonth(),n),hm=d=>fm(d,{month:'long'},1),hy=d=>fm(d,{year:'numeric'},1);
+  T(fm(m,{month:'long'})+' '+num(m.getFullYear()),540,350,800,104,b.acc);T(hm(m)===hm(z)?hm(z)+' '+hy(z):hm(m)+(hy(m)===hy(z)?'':' '+hy(m))+' - '+hm(z)+' '+hy(z),540,452,500,44,b.sub);
+  box(60,520,960,800,36,P);const cw=130,X=i=>995-cw*(i+.5),on=new Set(ev.map(e=>+e.d.slice(8))),rows=Math.ceil((m.getDay()+n)/7),rh=660/rows;
+  ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].forEach((d,i)=>T(d,X(i),580,600,32,i>4?G:'#5B6472','center',cw-8));
+  for(let d=1;d<=n;d++){const k=m.getDay()+d-1,x=X(k%7),y=634+rh*(Math.floor(k/7)+.5);if(on.has(d)){c.beginPath();c.arc(x,y,48,0,7);c.fillStyle=N;c.fill()}T(num(d),x,y+2,on.has(d)?800:600,50,on.has(d)?S:k%7>4?G:N)}
+  const st=ev.length>4?92:116,h=ev.length>4?80:96,y0=1335+(290-(Math.ceil(ev.length/2)*st-(st-h)))/2+h/2;
+  ev.forEach((e,i)=>{const x=i===ev.length-1&&i%2===0?540:i%2?298:782,y=y0+Math.floor(i/2)*st;box(x-230,y-h/2,460,h,24,tile);T(num(+e.d.slice(8)),x+180,y+2,800,48,b.acc,'center',80);T(e.n,x+130,y+2,600,40,b.ink,'right',335)})}
+ if(ST.showPhone&&ST.phone.trim())T('\u202D'+num(ST.phone).trim()+'\u202C',540,1730,700,68,b.ink);if(ST.showFal&&ST.fal.trim())T('رخصة فال '+num(ST.fal),540,1815,500,32,b.sub)}
+function uiCal(){const on=ST.topic==='cal';$('calBox').hidden=!on;calDirty=false;if(!on)return;const mo=ST.vi%2===1,l=calList(),sh=calShown(),redo=()=>{calSave();uiCal();draw()};
+ $('calWhen').replaceChildren(...(mo?['هذا الشهر','الشهر الجاي']:['اليوم','بكرة']).map((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',calNext===!!i);b.onclick=()=>{calNext=!!i;uiCal();draw()};return b}));
+ const act=l.filter(e=>!e.off).length;$('calN').textContent=!act?'ما فيه مواعيد ظاهرة.':mo?(act>6?'يطلع في الصورة 6 مواعيد بس، وموعد المكتب له الأولوية.':'شيل الصح عن اللي ما تبيه يطلع.'):'يطلع في الصورة أقرب 3. شيل الصح عن اللي ما تبيه.';
+ $('calL').replaceChildren(...l.map(e=>{const r=document.createElement('div'),lb=document.createElement('label'),ck=document.createElement('input'),d=document.createElement('input'),nm=e.full||e.n;r.className='cv'+(sh.includes(e)?'':' off');ck.type='checkbox';ck.checked=!e.off;const tx=document.createElement('span');tx.textContent=nm;if(e.st){const m=document.createElement('small');m.style.display='block';m.textContent=e.st==='ok'?'مؤكد':'متوقع';tx.append(m)}lb.append(ck,tx);
+  ck.onchange=()=>{if(e.own)e.own.off=!ck.checked;else CAL.hide=ck.checked?CAL.hide.filter(x=>x!==e.id):[...CAL.hide,e.id];redo()};
+  // iOS يغيّر القيمة وأنت تقلّب التاريخ، فالقائمة تترتب بعد ما تطلع من الخانة
+  d.type='date';d.value=e.d;d.setAttribute('aria-label','تاريخ '+nm);d.onchange=()=>{const v=d.value||e.o;if(e.own)e.own.d=v;else{if(v===e.o)delete CAL.mv[e.k];else CAL.mv[e.k]=v;delete CAL.st[e.k]}calSave();draw();calDirty=true;if(document.activeElement!==d)uiCal()};d.onblur=()=>setTimeout(()=>{const a=document.activeElement;if(calDirty&&!(a&&a.type==='date'&&a.closest('#calL')))uiCal()},250);
+  r.append(lb,d);if(e.own||e.d!==e.o){const x=document.createElement('button');x.textContent=e.own?'احذف':'رجّع التاريخ المعتاد';x.onclick=()=>{if(e.own){if(!confirm('تحذف موعد «'+e.n+'»؟'))return;CAL.own=CAL.own.filter(o=>o!==e.own)}else{delete CAL.mv[e.k];delete CAL.st[e.k]}redo()};r.append(x)}return r}))}
+$('calGo').onclick=()=>{const n=$('calT').value.trim(),d=$('calD').value;if(!n){$('calT').focus();toast('اكتب اسم الموعد أول');return}if(!d){$('calD').focus();toast('اختر تاريخ الموعد');return}
+ const x={n,d};CAL.own.push(x);calSave();$('calT').value=$('calD').value='';$('calAdd').open=false;uiCal();draw();
+ toast(calShown().some(e=>e.own===x)?'انضاف الموعد':d<iso(today0())?'انضاف، لكن تاريخه فات':ST.vi%2?'انضاف، ويطلع في شهره':'انضاف، ويطلع إذا صار من أقرب 3 مواعيد')};
 function draw(){const b=BGS[ST.bg];ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.shadowColor='transparent';
- if(ST.bg==='photo'&&ST.photo){const im=ST.photo,s=Math.max(W/im.width,H/im.height);ctx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);ctx.fillStyle=`rgba(8,16,30,${ST.ov/100})`;ctx.fillRect(0,0,W,H)}
- else{grad(b.g);pattern(b.pat);if(b.moon)moon();
+ if(ST.bg==='photo'&&ST.photo&&!isPic()){const im=ST.photo,s=Math.max(W/im.width,H/im.height);ctx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);ctx.fillStyle=`rgba(8,16,30,${ST.ov/100})`;ctx.fillRect(0,0,W,H)}
+ else{const cal=ST.topic==='cal';grad(cal&&ST.bg==='navy'?['#16294A','#0E1B2E']:b.g);if(!isPic()&&!cal){pattern(b.pat);if(b.moon)moon()}
   if(ST.bg==='photo'){ctx.fillStyle='rgba(255,255,255,.5)';ctx.font="500 44px Tajawal";ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText('ارفع صورة الخلفية',W/2,H/2)}}
+ if(isPic()){(ST.topic==='soom'?drawSoom:drawOffer)(b);renderPrompt();checkWarn();saveSet();return}
+ if(ST.topic==='cal'){drawCal(b);renderPrompt();checkWarn();saveSet();return}
  frame(b);if(ST.showLogo)logo(b);
  if(ST.bg==='photo'){ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=14}
- const bl=blocks(b);prep(bl,b);drawBlocks(bl,b);footer(b);ctx.shadowColor='transparent';ctx.shadowBlur=0;
+ if(ST.topic==='hook'&&ST.vi%3===1&&/[؟?]/.test(ST.f.hook||'')){ctx.save();ctx.globalAlpha=.09;ctx.fillStyle=b.acc;ctx.font="800 1250px Alexandria,Tajawal,sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('؟',W/2,900);ctx.restore()}
+ let bl=blocks(b);prep(bl,b);if(['change','hook'].includes(TOPICS[ST.topic].layout))for(let q=.96;q>.45&&bl.reduce((a,x)=>a+x.h,0)>1270;q-=.04){bl=blocks(b);prep(bl,b,q)}drawBlocks(bl,b);footer(b);ctx.shadowColor='transparent';ctx.shadowBlur=0;
  renderPrompt();checkWarn();saveSet()}
 
 /* ===== الواجهة ===== */
+// كل موضوع عدّلته ينحفظ نصه في الجهاز، وما يضيع لو حدّثت الصفحة أو غيّرت الموضوع
+const DKEY='ufuq-social-drafts';let DR={};try{const x=JSON.parse(localStorage.getItem(DKEY));if(x&&typeof x==='object')DR=x}catch(_){}
+const drSave=()=>{try{localStorage.setItem(DKEY,JSON.stringify(DR))}catch(_){}$('orig').hidden=isPic()||!Object.hasOwn(DR,ST.topic)};
+const drKeep=()=>{DR[ST.topic]={vi:ST.vi,f:{...ST.f},bg:ST.bg};drSave()};
+const drDrop=()=>{delete DR[ST.topic];drSave()};
 function applyVariant(){const t=TOPICS[ST.topic],prev=ST.f||{};let v=t.v[ST.vi%t.v.length];if(typeof v==='function')v=v();const n={...v};for(const k of (t.keep||[]))if(prev[k]!==undefined)n[k]=prev[k];ST.f=n}
-function setTopic(id,keep){ST.topic=id;ST.vi=0;ST.f={};applyVariant();if(!keep){ST.bg=TOPICS[id].bg}uiAll();draw()}
+function setTopic(id,keep){if(TOPICS[id].en){if(arKeep===null)arKeep=ST.ar;ST.ar=false}else if(arKeep!==null){ST.ar=arKeep;arKeep=null}$('ar').checked=!!ST.ar;SOS[ST.topic]=[SO,soI];ST.topic=id;[SO,soI]=SOS[id]||[[],0];ST.vi=0;ST.f={};applyVariant();if(!keep){ST.bg=TOPICS[id].bg}
+ const d=Object.hasOwn(DR,id)&&DR[id];if(d&&d.f&&typeof d.f==='object'){ST.vi=d.vi|0;ST.f={};if(!TOPICS[id].own)applyVariant();ST.f={...ST.f,...d.f};if(Object.hasOwn(BGS,d.bg))ST.bg=d.bg}
+ try{sessionStorage.setItem('ufuq-social-topic',id)}catch(_){}drSave();uiAll();draw()}
 function uiAll(){uiTopics();uiFields();uiBgs();uiVars();$('photoBox').hidden=ST.bg!=='photo'}
 // موضوع اليوم: الجمعة، أو الأيام البيض، أو الأذكار
 const todayTopic=()=>{const d=new Date(),h=hijriDay(d);return d.getDay()===5?'jumuah':(h>=12&&h<=15)?'white':'adhkar'};
@@ -331,30 +507,154 @@ const TODAY=todayTopic(),special=TODAY!=='adhkar';
 function uiTopics(){const el=$('topics');el.textContent='';const ids=Object.keys(TOPICS);if(special)ids.sort((a,b)=>(b===TODAY)-(a===TODAY));
  for(const id of ids){const t=TOPICS[id],b=document.createElement('button');b.textContent=t.n;if(special&&id===TODAY){const i=document.createElement('i');i.textContent='اليوم';b.append(i)}
   b.setAttribute('aria-pressed',ST.topic===id);b.onclick=()=>setTopic(id);el.append(b)}
- const on=el.querySelector('[aria-pressed=true]');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+ }
 function uiFields(){const t=TOPICS[ST.topic],el=$('fields');el.textContent='';$('thint').hidden=!t.hint;$('thint').textContent=t.hint||'';
- for(const k of t.fields){const [lab,kind]=F[k];const l=document.createElement('label');l.textContent=lab;l.htmlFor='f_'+k;el.append(l);
+ for(const k of fieldsOf(t)){const [lab,kind]=F[k];const l=document.createElement('label');l.textContent=lab;l.htmlFor='f_'+k;el.append(l);
   let i;if(kind==='ta'||kind==='ta6'){i=document.createElement('textarea');if(kind==='ta6')i.style.minHeight='130px'}else{i=document.createElement('input');if(k==='date'&&t.layout==='count')i.type='date'}
-  i.id='f_'+k;i.value=ST.f[k]||'';i.oninput=()=>{ST.f[k]=i.value;draw()};el.append(i)}}
-function uiBgs(){const el=$('bgs');el.textContent='';for(const [k,b] of Object.entries(BGS)){const x=document.createElement('button'),sw=document.createElement('i');sw.style.background=k==='photo'?'repeating-linear-gradient(45deg,#C9D3E3 0 6px,#8A97AD 6px 12px)':`linear-gradient(${b.g.join(',')})`;x.append(sw,b.n);x.setAttribute('aria-pressed',ST.bg===k);x.onclick=()=>{ST.bg=k;uiBgs();$('photoBox').hidden=k!=='photo';draw()};el.append(x)}}
-function uiVars(){const n=TOPICS[ST.topic].v.length,nm=TOPICS[ST.topic].names;$('varBox').hidden=n<2||!!nm;$('vcount').textContent=AR(ST.vi%n+1)+' من '+AR(n);const el=$('vars');el.textContent='';if(!nm)return;
- for(let i=0;i<n;i++){const b=document.createElement('button');const nm=TOPICS[ST.topic].names;b.textContent=nm&&nm[i]?nm[i]:AR(i+1);b.style.minWidth='44px';b.setAttribute('aria-pressed',(ST.vi%n)===i);b.onclick=()=>{ST.vi=i;applyVariant();uiFields();uiVars();draw()};el.append(b)}}
-$('vary').onclick=()=>{ST.vi=(ST.vi+1)%TOPICS[ST.topic].v.length;applyVariant();uiFields();uiVars();draw()};
-function suggest(shuffle){const d=new Date(),h=hijriDay(d),pool=Object.keys(TOPICS).filter(k=>k!=='news');let id;
+  if(k==='bid'){i.placeholder='مثال: 850 ألف';i.autocomplete='off'}i.id='f_'+k;i.value=ST.f[k]||'';i.oninput=()=>{ST.f[k]=i.value;drKeep();draw()};el.append(i)}}
+function uiBgs(){const el=$('bgs');el.textContent='';for(const [k,b] of Object.entries(BGS)){if(k==='photo'&&isPic())continue;const x=document.createElement('button'),sw=document.createElement('i');sw.style.background=k==='photo'?'repeating-linear-gradient(45deg,#C9D3E3 0 6px,#8A97AD 6px 12px)':`linear-gradient(${b.g.join(',')})`;x.append(sw,b.n);x.setAttribute('aria-pressed',ST.bg===k);x.onclick=()=>{ST.bg=k;if(Object.hasOwn(DR,ST.topic))drKeep();uiBgs();$('photoBox').hidden=k!=='photo';draw()};el.append(x)}}
+function uiVars(){uiSo();uiCal();uiUp();$('hkBox').hidden=ST.topic!=='hook';const n=TOPICS[ST.topic].v.length,nm=TOPICS[ST.topic].names;$('varBox').hidden=n<2||!!nm;$('vcount').textContent=AR(ST.vi%n+1)+' من '+AR(n);const el=$('vars');el.textContent='';if(!nm)return;
+ for(let i=0;i<n;i++){const b=document.createElement('button');const nm=TOPICS[ST.topic].names;b.textContent=nm&&nm[i]?nm[i]:AR(i+1);b.style.minWidth='44px';b.setAttribute('aria-pressed',(ST.vi%n)===i);b.onclick=()=>{ST.vi=i;if(TOPICS[ST.topic].own&&Object.hasOwn(DR,ST.topic))drKeep();else{applyVariant();drDrop()}uiFields();uiVars();draw()};el.append(b)}}
+function uiSo(){const on=isPic(),of=ST.topic==='offer',k=of?'oz':'sz',lo=of?.8:.7,hi=of?1.2:1.3;$('soBox').hidden=$('soZ').hidden=!on;cv.style.touchAction=of&&SO.length?'none':'';if(!on)return;$('soT').textContent=SO.length?'غيّر الصورة':of?'ارفع صورة العقار':'ارفع صورة الإعلان';$('soM').disabled=ST[k]<=lo;$('soP').disabled=ST[k]>=hi;$('soH').hidden=!of||!SO.length;
+ $('soTag').replaceChildren(...(of?TAGS:[]).map(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',(ST.f.tag||TAGS[0])===n);b.onclick=()=>{ST.f.tag=n;drKeep();uiSo();draw()};return b}));
+ $('soN').replaceChildren(...(SO.length>1?SO:[]).map((_,i)=>{const b=document.createElement('button');b.textContent='صورة '+(i+1);b.setAttribute('aria-pressed',i===soI);b.onclick=()=>{soI=i;uiSo();draw()};return b}))}
+// سحب صورة العقار داخل الإطار
+let soD=null;cv.addEventListener('pointerdown',e=>{const im=SO[soI];if(ST.topic!=='offer'||!im||!e.isPrimary)return;soD={x:e.clientX,y:e.clientY,px:im.px??.5,py:im.py??.35,im};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!soD||!e.isPrimary)return;const k=W/cv.getBoundingClientRect().width,m=soD.im,c=v=>Math.min(1,Math.max(0,v));if(m.rx>1)m.px=c(soD.px-(e.clientX-soD.x)*k/m.rx);if(m.ry>1)m.py=c(soD.py-(e.clientY-soD.y)*k/m.ry);if(!soD.q)soD.q=requestAnimationFrame(()=>{if(soD)soD.q=0;draw()})});
+for(const n of ['pointerup','pointercancel'])cv.addEventListener(n,()=>{soD=null});
+const soZ=d=>{const of=ST.topic==='offer',k=of?'oz':'sz';ST[k]=Math.round(Math.min(of?1.2:1.3,Math.max(of?.8:.7,ST[k]+d))*100)/100;uiSo();draw()};$('soM').onclick=()=>soZ(-.1);$('soP').onclick=()=>soZ(.1);
+$('soF').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const ok=[];for(const f of fs.slice(0,10)){const im=new Image(),u=URL.createObjectURL(f);im.src=u;try{await im.decode();ok.push(im)}catch(_){URL.revokeObjectURL(u)}}
+ if(!ok.length){toast('ما قدرت أقرأ الصورة. جرّب صورة ثانية');return}SO.forEach(i=>URL.revokeObjectURL(i.src));SO=ok;soI=0;
+ // إعلان جديد بعد الحفظ: السوم القديم ينمسح عشان ما يطلع بالغلط
+ if(ST.f.done){ST.f.bid='';delete ST.f.done;drKeep();uiFields()}
+ uiSo();draw();toast(ok.length<fs.length?'رفعت '+ok.length+' من '+fs.length+' صور':ok.length>1?'رفعت '+ok.length+' صور، والكلام ينكتب عليها كلها':'تم رفع الصورة')};
+/* الهوك: يقرأ الرد حسب العناوين، وإذا ما فيه عناوين يرتبه بالتخمين */
+const HKL={kick:/^(سطر البداية|البداية|المقدمة|التمهيد)/,big:/^(الرقم الكبير|الرقم)/,was:/^(قبل|السابق)/,now:/^(بعد|الجديد|الحين)/,hook:/^(جملة الهوك|الهوك|الجملة|السؤال|العنوان)/,points:/^(النقاط المهمة|النقاط|التفاصيل|نقاط)/,src:/^(المصدر|المصادر)/};
+function hkRead(raw){const o={kick:'',big:'',was:'',now:'',hook:'',points:'',src:''},loose=[],bul=[];let cur='',hit=0;
+ for(let l of String(raw).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).split('\n')){const b=/^\s*([-•*–]|\d+[.)-])\s+/.test(l);l=l.replace(/\*\*|__|`|^\s*#+/g,'').replace(/^\s*([-•*–]|\d+[.)-])\s+/,'').trim();if(!l||/^-+$/.test(l))continue;
+  const m=l.match(/^([^:：]{2,18})[:：]\s*(.*)$/),k=m&&Object.keys(HKL).find(k=>HKL[k].test(m[1].trim())&&m[1].trim().split(' ').length<3);
+  if(k){hit++;cur=k;l=m[2].trim();if(!l||/^(فاضي|لا يوجد|غير متوفر|—|-)\.?$/.test(l))continue;o[k]=k==='points'?l.split(/\s*[|؛]\s*/).join('\n'):l;continue}
+  if(cur==='points'||cur==='hook'||cur==='src')o[cur]+=(o[cur]?'\n':'')+l;else(b?bul:loose).push(l)}
+ if(!hit){const i=loose.findIndex(l=>/^(المصدر)/.test(l));if(i>=0)o.src=loose.splice(i,1)[0];o.hook=loose.shift()||bul.shift()||'';o.points=[...loose,...bul].slice(0,4).join('\n')}
+ else if(!o.hook)o.hook=loose[0]||'';
+ if(o.src&&!/^المصدر/.test(o.src))o.src='المصدر: '+o.src;return o}
+let hkOld=null;
+function hkFill(raw){if(!raw.trim())return;const o=hkRead(raw);if(!Object.values(o).some(Boolean)){toast('ما لقيت نص أرتبه. انسخ الرد كامل');return}
+ hkOld={vi:ST.vi,f:{...ST.f},had:Object.hasOwn(DR,'hook')};ST.vi=o.was&&o.now?2:o.big?0:1;ST.f=o;drKeep();$('hkIn').value='';$('hkBack').hidden=false;uiFields();uiVars();draw();toast('رتّبته لك. راجع النص والأرقام')}
+$('hkIn').addEventListener('paste',()=>setTimeout(()=>hkFill($('hkIn').value),0));$('hkIn').onchange=e=>hkFill(e.target.value);
+$('hkBack').onclick=()=>{if(!hkOld)return;ST.vi=hkOld.vi;ST.f=hkOld.f;if(hkOld.had)drKeep();else drDrop();hkOld=null;$('hkBack').hidden=true;uiFields();uiVars();draw()};
+/* زر التحديث: طلب جاهز، ثم لصق الرد، ثم مراجعة، ثم اعتماد. ما يتغير شي قبل «اعتمد» */
+const upD=(d=today0())=>iso(d),upEnd=()=>{const t=today0();return iso(new Date(t.getFullYear(),t.getMonth()+2,0))};
+const UPQ={cal:()=>`ابحث في الإنترنت الآن، ولا تعتمد على ذاكرتك.
+أبي المواعيد في السعودية من ${upD()} إلى ${upEnd()}:
+- رواتب موظفي الدولة (وزارة المالية)
+- حساب المواطن (الموقع أو الحساب الرسمي للبرنامج)
+- الراتب التقاعدي (التأمينات الاجتماعية)
+- الدعم السكني (سكني أو صندوق التنمية العقارية)
+- إجازة المدارس القادمة: تاريخ بدايتها فقط (وزارة التعليم)
+
+القواعد:
+- الأولوية للموقع أو الحساب الرسمي للجهة، ثم وكالة الأنباء السعودية.
+- اكتب «مؤكد» فقط إذا فتحت إعلانًا رسميًا فيه التاريخ. غير كذا اكتب «متوقع».
+- إذا ما لقيت الموعد اكتب «غير متوفر» ولا تخمّن.
+- إذا تكرر الموعد في الفترة، اكتب كل تاريخ بسطر.
+
+رد بهذا الشكل فقط، بدون جدول وبدون كلام زيادة:
+الراتب | 2027-01-27 | مؤكد
+المصادر:
+اسم الجهة | الرابط الكامل للصفحة | تاريخ نشرها`,
+banks:()=>`ابحث في الإنترنت الآن، ولا تعتمد على ذاكرتك. تاريخ اليوم ${upD()}.
+أبي أقل «معدل نسبة سنوي APR» معلن وساري للتمويل العقاري للأفراد في: مصرف الراجحي، البنك الأهلي السعودي، بنك الرياض، بنك الإنماء، بنك البلاد، بنك الجزيرة، ساب.
+
+القواعد:
+- المصدر الموقع الرسمي للبنك فقط، مثل صفحة «أسعار المنتجات التمويلية والادخارية». لا تأخذ من المدونات ولا مواقع الحاسبات.
+- لا تخلط APR مع هامش الربح. إذا المعلن هامش ربح فقط اكتب —
+- تجاهل العروض المنتهية، والعروض الخاصة بمشروع أو فئة معينة.
+- إذا ما لقيت رقمًا ساريًا اكتب — ولا تخمّن.
+
+رد بهذا الشكل فقط، بدون جدول وبدون كلام زيادة:
+مصرف الراجحي | 0.00%
+المصادر:
+اسم البنك | الرابط الكامل للصفحة | تاريخ التحديث أو سريان العرض`};
+const upN=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[\u064B-\u0652\u200e\u200f\u2066-\u2069]/g,'');
+const UPE=[['hol',/اجاز/],['ret',/تقاعد|متقاعد|معاش/],['cit',/المواطن/],['sakan',/سكني|التنميه العقاريه/],['pay',/راتب|رواتب/]],UPEN={hol:'إجازة المدارس',ret:'الراتب التقاعدي',cit:'حساب المواطن',sakan:'الدعم السكني',pay:'الراتب'};
+const UPB=[['مصرف الراجحي',/راجحي|rajhi/i],['البنك الأهلي السعودي',/اهلي|snb/i],['بنك الرياض',/الرياض|riyad/i],['بنك الإنماء',/انماء|alinma/i],['بنك البلاد',/البلاد|albilad/i],['بنك الجزيرة',/الجزيره|aljazira/i],['ساب',/(^|[^\u0621-\u064A])ساب([^\u0621-\u064A]|$)|السعودي الاول|\bsabb?\b/i],['البنك العربي الوطني',/العربي|\banb\b/i],['البنك السعودي الفرنسي',/فرنسي|fransi/i]];
+const UPM=['يناير','فبراير','مارس','ابريل','مايو','يونيو','يوليو','اغسطس','سبتمبر','اكتوبر','نوفمبر','ديسمبر'];
+function upDate(l){let m,y,o,d;if(m=l.match(/(20\d\d)\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})/))[,y,o,d]=m;else if(m=l.match(/(\d{1,2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(20\d\d)/))[,d,o,y]=m;
+ else if(m=l.match(new RegExp('(\\d{1,2})\\s+('+UPM.join('|')+')\\S*\\s+(20\\d\\d)')))[d,o,y]=[m[1],UPM.indexOf(m[2])+1,m[3]];else return null;
+ const t=new Date(+y,o-1,+d);return t.getMonth()===o-1&&t.getDate()===+d?{d:iso(t),i:m.index}:null}
+const UPO={cal:/(^|\.)(gov\.sa|sakani\.sa)$/,banks:/(^|\.)(alrajhibank\.com\.sa|alahli\.com|riyadbank\.com|alinma\.com|bankalbilad\.com(\.sa)?|bankaljazira\.com|baj\.com\.sa|sab\.com|sabb\.com|anb\.com\.sa|alfransi\.com\.sa|bsf\.sa)$/};
+// يقرأ الرد: سطور أو جدول أو خلايا كل وحدة بسطر، ويوقف عند المصادر
+function upRead(raw,kind){const en=String(raw).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.'),rows=[],none=[],src=[],seen=new Set();
+ for(const m of en.matchAll(/https?:\/\/[^\s)\]|<>"'،]+/g)){try{const u=new URL(m[0].replace(/[.,;:]+$/,''));if(!seen.has(u.href)){seen.add(u.href);const h=u.hostname.replace(/^www\./,'');src.push({u:u.href,h,s:UPO[kind].test(h)?'ok':/^(x|twitter)\.com$/.test(h)?'x':'no'})}}catch(_){}}
+ let pend=null,last=null;for(let l of en.split('\n')){l=upN(l.replace(/https?:\/\/\S+/g,' ').replace(/\*\*|__|`|^\s*#+/g,'')).replace(/^[\s|•*–-]+(?=[^\s|•*–-])/,'').trim();if(/^(المصادر|المصدر|الملاحظات|ملاحظ)/.test(l))break;if(!l)continue;
+  if(kind==='cal'){const dt=upDate(l),bf=dt?l.slice(0,dt.i):l,hit=UPE.find(e=>e[1].test(bf)),st=/متوقع|غير مؤكد/.test(l)?'exp':/مؤكد/.test(l)?'ok':'';
+   if(dt){const id=hit?hit[0]:pend;pend=null;if(!id)continue;if(rows.some(r=>r.id===id&&r.d===dt.d))continue;last={id,n:UPEN[id],d:dt.d,st:st||'exp',hn:id==='hol'?bf.split('|')[0].replace(/[:\s-]+$/,'').trim():'',said:!!st};rows.push(last)}
+   else if(hit){last=null;if(/غير متوفر|لا يوجد|غير معلن|\|\s*[—-]/.test(l)){none.push(UPEN[hit[0]]);pend=null}else pend=hit[0]}
+   else if(/^\|?\s*(غير متوفر|لا يوجد|—)/.test(l)&&pend){none.push(UPEN[pend]);pend=null}
+   else if(st&&last&&!last.said){last.st=st;last.said=true}}
+  else{const hit=UPB.find(b=>b[1].test(l)),v=l.match(/(\d{1,2}(?:\.\d{1,3})?)\s*[%٪]/)||l.match(/[%٪]\s*(\d{1,2}(?:\.\d{1,3})?)/)||l.match(/(?:\||\t|^)\s*(\d{1,2}\.\d{1,3})\s*(?:\||\t|$)/),n=hit?hit[0]:pend;
+   if(v&&n){pend=null;if(!rows.some(r=>r.n===n))rows.push({n,v:+v[1],t:v[1],mg:/هامش/.test(l)})}
+   else if(n&&/[—–]|غير متوفر|لا يوجد|غير معلن|(\||\t)\s*-/.test(l)){none.push(n);pend=null}else if(hit)pend=hit[0]}}
+ return{rows,none:[...new Set(none)].filter(n=>!rows.some(r=>r.n===n)),src}}
+// أقرب موعد معتاد للتاريخ اللي جا في الرد
+function upSlot(r){const t=calDate(r.d),gap=e=>Math.abs(calDate(e.o)-t)/864e5;return calAll(t).filter(e=>e.id===r.id&&gap(e)<=(r.id==='hol'?10:14)).sort((a,b)=>gap(a)-gap(b))[0]}
+function upBad(r,kind){if(kind==='banks')return r.mg?'هامش ربح، مو معدل سنوي':r.v<1||r.v>15?'النسبة غريبة، تأكد منها':'';
+ const t=calDate(r.d),n=(t-today0())/864e5;return n<0?'التاريخ فات':n>400?'التاريخ بعيد، تأكد منه':r.id!=='hol'&&!upSlot(r)?'بعيد عن الموعد المعتاد، تأكد منه':r.id!=='hol'&&t.getDay()>4?'يوافق إجازة الأسبوع، تأكد منه':''}
+let upOld=null,upTopic='';
+function uiUp(){const k=ST.topic,on=k in UPQ;$('upBox').hidden=!on;if(upTopic!==k){upTopic=k;$('upBox').open=false;$('upIn').value='';$('upR').replaceChildren()}if(!on)return;$('upT').textContent=k==='cal'?'↻ حدّث المواعيد':'↻ حدّث النسب';$('upBack').hidden=!(upOld&&upOld.k===k)}
+function upShow(raw){const k=ST.topic,box=$('upR');if(!(k in UPQ)||!raw.trim())return;const o=upRead(raw,k),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+ if(!o.rows.length){box.replaceChildren(mk('p','warn',o.none.length?'المودل ما لقى أي '+(k==='cal'?'موعد':'نسبة')+'. ما تغيّر شي عندك.':'ما لقيت '+(k==='cal'?'مواعيد':'نسب')+' في الرد. انسخ الرد كامل، والصقه مرة ثانية.'));return}
+ const out=[mk('b','','راجع قبل ما تعتمد')],pick=[];
+ for(const r of o.rows){const bad=upBad(r,k),l=mk('label','ur'),c=mk('input'),t=mk('span','',r.n);c.type='checkbox';c.checked=!bad;pick.push([c,r]);
+  const v=mk('b','',k==='cal'?new Intl.DateTimeFormat('ar-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long'}).format(calDate(r.d)):r.t+'%');
+  if(k==='cal')t.append(mk('small',r.st==='ok'?'good':'',r.st==='ok'?'مؤكد حسب الرد':'متوقع'));if(bad)t.append(mk('small','bad',bad));l.append(c,t,v);out.push(l)}
+ if(o.none.length)out.push(mk('p','hint','ما لقى: '+o.none.join('، ')+(k==='cal'?'. يبقى تاريخها مثل ما هو.':'. ما تطلع في الصورة.')));
+ const s=mk('div','us');s.append(mk('b','','المصادر'));if(!o.src.length)s.append(mk('small','bad','ما فيه روابط في الرد. اطلبها من المودل قبل ما تعتمد.'));
+ for(const x of o.src.slice(0,12)){const a=mk('a','',x.h+' ');a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.append(mk('small',x.s==='ok'?'good':'bad',x.s==='ok'?'موقع رسمي':x.s==='x'?'تأكد إنه الحساب الرسمي':'مو موقع رسمي معروف'));s.append(a)}
+ if(o.src.length)s.append(mk('small','','افتح الروابط وتأكد من الأرقام بنفسك.'));out.push(s);
+ const go=mk('button','main','اعتمد المحدد');go.onclick=()=>{const l=pick.filter(p=>p[0].checked).map(p=>p[1]);if(!l.length){toast('حدد شي واحد على الأقل');return}upApply(k,l,o.src)};out.push(go);box.replaceChildren(...out)}
+function upApply(k,l,src){if(k==='cal'){upOld={k,c:JSON.stringify(CAL)};for(const r of l){let e=upSlot(r);if(!e){if(r.id!=='hol')continue;CAL.hols.push([r.d,r.hn||'إجازة المدارس']);e={k:'hol|'+r.d,o:r.d}}
+   if(e.o===r.d)delete CAL.mv[e.k];else CAL.mv[e.k]=r.d;CAL.st[e.k]=r.st}calSave()}
+ else{upOld={k,f:{...ST.f},vi:ST.vi,had:Object.hasOwn(DR,k)};const d=new Date();ST.f.rows=l.map(r=>r.n+' | '+r.t+'%').join('\n');ST.f.date=AR(`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`);
+  ST.f.note='أقل معدل نسبة سنوي معلن (APR)، ويختلف حسب العميل'+(src.length&&src.every(x=>x.s==='ok')?'\nالمصدر: المواقع الرسمية للبنوك':'');drKeep()}
+ $('upIn').value='';$('upR').replaceChildren();$('upBox').open=false;uiFields();uiVars();draw();toast(k==='cal'?'تحدّثت المواعيد':'تحدّثت النسب')}
+$('upIn').addEventListener('paste',()=>setTimeout(()=>upShow($('upIn').value),0));$('upIn').onchange=e=>upShow(e.target.value);
+$('upBack').onclick=()=>{if(!upOld)return;const o=upOld;upOld=null;if(o.k==='cal'){Object.assign(CAL,JSON.parse(o.c));calSave()}else{ST.f=o.f;ST.vi=o.vi;if(o.had)drKeep();else drDrop()}uiFields();uiVars();draw();toast('رجع مثل ما كان')};
+const copyT=async v=>{let ok=true;try{await navigator.clipboard.writeText(v)}catch(_){const t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){ok=false}t.remove()}return ok};
+$('upAsk').onclick=async()=>toast(await copyT(UPQ[ST.topic]())?'تم النسخ. الصقه في المودل':'ما قدرت أنسخ. جرّب مرة ثانية');
+const HKP=`اكتب لي هوك قصير لسناب مكتب عقاري سعودي، بلهجة سعودية مهذبة وبدون مبالغة.
+لا تخترع أي رقم أو تاريخ. إذا ما كنت متأكد اترك الخانة فاضية.
+رد علي بهذا الشكل فقط، بدون أي كلام زيادة:
+البداية: (3 كلمات تمهّد)
+الرقم: (أهم رقم مع وحدته، مثل 100 ألف)
+قبل: (القيمة القديمة إذا فيه تغيير)
+بعد: (القيمة الجديدة إذا فيه تغيير)
+الهوك: (جملة تشد، 6 كلمات بالكثير)
+النقاط: (3 نقاط، كل نقطة بسطر و6 كلمات بالكثير)
+المصدر: (الجهة والتاريخ)
+
+الموضوع: `;
+$('hkAsk').onclick=async()=>toast(await copyT(HKP)?'تم النسخ. الصقه في جيميناي واكتب موضوعك بآخره':'ما قدرت أنسخ. جرّب مرة ثانية');
+$('orig').onclick=()=>{if(!confirm('ترجّع النص الأصلي؟ ينمسح اللي كتبته في هذا الموضوع.'))return;drDrop();setTopic(ST.topic,true)};
+$('vary').onclick=()=>{ST.vi=(ST.vi+1)%TOPICS[ST.topic].v.length;applyVariant();drDrop();uiFields();uiVars();draw()};
+function suggest(shuffle){const d=new Date(),h=hijriDay(d),pool=Object.keys(TOPICS).filter(k=>k!=='news'&&k!=='change'&&k!=='hook'&&k!=='soom'&&k!=='offer');let id;
  if(!shuffle){if(d.getDay()===5)id=Math.random()<.5?'jumuah':'friday';else if(h>=13&&h<=15)id='white';else id=pool[Math.floor(Math.random()*pool.length)]}
  else{let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===ST.topic&&pool.length>1);id=c;
   if(d.getDay()===5&&Math.random()<.4)id='jumuah';if(h>=13&&h<=15&&Math.random()<.4)id='white'}
- setTopic(id);if(TOPICS[id].v.length>1){ST.vi=Math.floor(Math.random()*TOPICS[id].v.length);applyVariant();uiFields();uiVars();draw()}
+ setTopic(id);if(TOPICS[id].v.length>1&&!Object.hasOwn(DR,id)){ST.vi=Math.floor(Math.random()*TOPICS[id].v.length);applyVariant();uiFields();uiVars();draw()}
  toast('اقتراح: '+TOPICS[id].n)}
 $('rand').onclick=()=>suggest(true);
 function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
 function checkWarn(){const w=$('warn');const cnt=TOPICS[ST.topic].layout==='count'&&ST.f.date&&new Date(ST.f.date+'T00:00:00')<today0();
- if(cnt){w.hidden=false;w.textContent='التاريخ فات. عدّله من «تعديل النص».';return}
+ if(cnt){w.hidden=false;w.textContent='التاريخ فات. عدّله من خطوة «النص».';return}
 if(ST.topic==='banks'&&/\|\s*—?\s*$/m.test(String(ST.f.rows||''))){w.hidden=false;w.textContent='النسب فاضية (—). اكتب النسبة بعد الخط | قبل الحفظ.'}else w.hidden=true}
-function renderPrompt(){const t=TOPICS[ST.topic],pal={navy:'كحلي غامق وذهبي',green:'أخضر سعودي غامق وذهبي',night:'كحلي ليلي مع لمسات ذهبية',sand:'بيج رملي فاتح مع لمسات ذهبية',dusk:'بنفسجي داكن يتدرج إلى برتقالي غروب',photo:'كحلي وذهبي'}[ST.bg];
+function renderPrompt(){const t=TOPICS[ST.topic],pal={navy:'كحلي غامق وذهبي',royal:'كحلي صافي وذهبي',green:'أخضر سعودي غامق وذهبي',night:'كحلي ليلي مع لمسات ذهبية',sand:'بيج رملي فاتح مع لمسات ذهبية',dusk:'بنفسجي داكن يتدرج إلى برتقالي غروب',photo:'كحلي وذهبي'}[ST.bg];
  $('prompt').value=`خلفية عمودية بنسبة 9:16 لتصميم ستوري. ${t.mood}. الألوان: ${pal}. اترك مساحة هادئة وفارغة في المنتصف للنص. ممنوع أي نصوص أو حروف أو أرقام أو شعارات أو وجوه أشخاص. جودة عالية وإضاءة سينمائية ناعمة.`}
 $('copyP').onclick=async()=>{const p=$('prompt');try{await navigator.clipboard.writeText(p.value)}catch(e){p.removeAttribute('readonly');p.select();try{document.execCommand('copy')}catch(_){}p.setAttribute('readonly','')}toast('تم نسخ الوصف')};
-$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{ST.photo=im;draw()};im.src=URL.createObjectURL(f)};
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{ST.photo=im;draw()};im.src=URL.createObjectURL(f);phDb('readwrite',o=>o.put({photo:f},'social')).catch(()=>{})};
+const phDb=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('ufuq-lib',1);q.onupgradeneeded=()=>{q.result.createObjectStore('ads',{keyPath:'id'});q.result.createObjectStore('drafts')};q.onerror=()=>rej(q.error);q.onsuccess=()=>{const t=q.result.transaction('drafts',mode),r=fn(t.objectStore('drafts'));t.oncomplete=()=>{q.result.close();res(r.result)};t.onerror=t.onabort=()=>{q.result.close();rej(t.error)}}});
+(async()=>{try{const r=await phDb('readonly',o=>o.get('social'));if(!r||!r.photo||ST.photo)return;const im=new Image();im.onload=()=>{if(!ST.photo){ST.photo=im;draw()}};im.src=URL.createObjectURL(r.photo)}catch(_){}})();
 $('ov').oninput=e=>{ST.ov=+e.target.value;$('ovv').textContent=AR(ST.ov)+'٪';draw()};
 $('scale').oninput=e=>{ST.scale=+e.target.value;$('scv').textContent=AR(ST.scale)+'٪';draw()};
 $('ls').oninput=e=>{ST.logoScale=+e.target.value;$('lsv').textContent=AR(ST.logoScale)+'٪';draw()};
@@ -366,30 +666,34 @@ $('phone').value=ST.phone;$('fal').value=ST.fal;$('ov').value=ST.ov;$('scale').v
 for(const k of ['showLogo','showPhone','showFal','ar'])$(k).checked=!!ST[k];
 $('ovv').textContent=AR(ST.ov)+'٪';$('scv').textContent=AR(ST.scale)+'٪';$('lsv').textContent=AR(ST.logoScale||100)+'٪';
 // المعاينة الكبيرة في الجوال
-const setFull=on=>{document.body.classList.toggle('full',on);window.scrollTo(0,0)};
+let backY=0;const setFull=on=>{if(on)backY=window.scrollY;document.body.classList.toggle('full',on);window.scrollTo(0,on?0:backY)};
+let STEP=1;function step(n){STEP=n;for(const i of [1,2,3])$('p'+i).hidden=i!==n;document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===n));$('prev').hidden=n===1;$('next').hidden=n===3;window.scrollTo(0,0)}
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>step(+b.dataset.s));$('next').onclick=()=>step(Math.min(3,STEP+1));$('prev').onclick=()=>step(Math.max(1,STEP-1));
 $('zoomIn').onclick=()=>setFull(true);$('fullOut').onclick=()=>setFull(false);
-$('stage').onclick=()=>{if(matchMedia('(max-width:859px)').matches)setFull(!document.body.classList.contains('full'))};
 document.addEventListener('focusin',e=>document.body.classList.toggle('typing',!!(e.target.closest&&e.target.closest('#right')&&e.target.matches('textarea,input[type=text],input:not([type])'))));
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 
 /* ===== الحفظ ===== */
 let dl=null;
 (async()=>{if(window.claude&&claude.use){try{claude.use('downloads').then(d=>dl=d)}catch(_){}}})();
-$('save').onclick=async()=>{draw();
- const blob=await new Promise(r=>cv.toBlob(r,'image/png')),name=`ufuq-${ST.topic}-${Date.now().toString(36)}.png`;
- if(dl){try{await dl.save({filename:name,data:blob});return}catch(_){}}
- try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
- const url=URL.createObjectURL(blob),ov=document.createElement('div');
+$('save').onclick=async()=>{const so=isPic();
+ if(so&&!SO.length){step(2);toast(ST.topic==='soom'?'ارفع صورة الإعلان أول':'ارفع صورة العقار أول');return}
+ if(ST.topic==='soom'&&!bidText(ST.f.bid)){step(2);$('f_bid').focus();toast('اكتب السوم أول');return}
+ const files=[],id=Date.now().toString(36),keep=soI,n=so?SO.length:1;
+ for(let i=0;i<n;i++){if(so)soI=i;draw();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));files.push(new File([blob],`ufuq-${ST.topic}-${id}${n>1?'-'+(i+1):''}.png`,{type:'image/png'}))}
+ if(so){soI=keep;draw();if(ST.topic==='soom'){ST.f.done=1;drKeep()}}
+ if(dl){try{for(const f of files)await dl.save({filename:f.name,data:f});return}catch(_){}}
+ try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const urls=files.map(f=>URL.createObjectURL(f)),ov=document.createElement('div');
  ov.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(5,10,20,.96);display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;overflow:auto;direction:rtl';
  const t=document.createElement('p');t.style.cssText='color:#fff;font:700 17px Tajawal,sans-serif;margin:4px 0;text-align:center;line-height:1.7';t.textContent='اضغط مطولًا على الصورة واختر «حفظ في الصور»';
- const img=document.createElement('img');img.src=url;img.alt='التصميم';img.style.cssText='max-width:100%;max-height:70vh;object-fit:contain;border-radius:10px;-webkit-touch-callout:default';
- const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
- const a1=document.createElement('a');a1.href=url;a1.download=name;a1.textContent='تنزيل الملف';a1.style.cssText='background:#C9A35A;color:#0E1B2E;font:700 16px Tajawal,sans-serif;padding:12px 20px;border-radius:12px;text-decoration:none';
- const x=document.createElement('button');x.textContent='إغلاق';x.style.cssText='font:700 16px Tajawal,sans-serif;padding:12px 24px;border-radius:12px;border:1px solid #C9A35A;background:transparent;color:#fff';x.onclick=()=>{ov.remove();URL.revokeObjectURL(url)};
- row.append(a1,x);ov.append(t,img,row);document.body.append(ov)};
+ const x=document.createElement('button');x.textContent='إغلاق';x.style.cssText='font:700 16px Tajawal,sans-serif;padding:12px 24px;border-radius:12px;border:1px solid #C9A35A;background:transparent;color:#fff;flex:none';x.onclick=()=>{ov.remove();urls.forEach(u=>URL.revokeObjectURL(u))};
+ ov.append(t);urls.forEach((u,i)=>{const img=document.createElement('img');img.src=u;img.alt='التصميم';img.style.cssText='max-width:100%;max-height:70vh;object-fit:contain;border-radius:10px;-webkit-touch-callout:default;flex:none';
+  const a=document.createElement('a');a.href=u;a.download=files[i].name;a.textContent=n>1?'تنزيل صورة '+(i+1):'تنزيل الملف';a.style.cssText='background:#C9A35A;color:#0E1B2E;font:700 16px Tajawal,sans-serif;padding:12px 20px;border-radius:12px;text-decoration:none;flex:none';ov.append(img,a)});
+ ov.append(x);document.body.append(ov)};
 
 /* ===== تشغيل ===== */
-setTopic(TODAY);
+{const h=location.hash.slice(1);if(Object.hasOwn(TOPICS,h)){setTopic(h);step(2)}else{let l=null;try{l=sessionStorage.getItem('ufuq-social-topic')}catch(_){}setTopic(l&&Object.hasOwn(TOPICS,l)?l:TODAY);step(1)}}
 (async()=>{try{await Promise.all(FONTS.map(f=>document.fonts.load(`700 40px '${f}'`)))}catch(_){}draw();document.fonts&&(document.fonts.onloadingdone=()=>draw())})();
 </script>
 </body>
