@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1B2E">
+<title>تجربة الفيديو — واجهة الأفق</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#0E1B2E;--gold:#B8893E;--sand:#E9C793;--bg:#F4F6FA;--card:#fff;--ink:#0F1B2D;--muted:#536177;--line:#DDE3EC;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;padding-bottom:96px}
+header{background:var(--navy);border-bottom:3px solid var(--gold);padding:0 8px}
+#tabs{display:grid;grid-template-columns:48px repeat(5,1fr);max-width:1000px;margin:auto}
+#tabs a{display:grid;place-items:center;min-height:50px;color:#D8C6A3;text-decoration:none;font:500 16px Alexandria,sans-serif;border-bottom:3px solid transparent;margin-bottom:-3px}
+#tabs a[aria-current]{color:#fff;border-color:#F3EDE2}
+main{max-width:1000px;margin:auto;padding:12px;display:grid;gap:12px}main>*{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{font:600 17px Alexandria,sans-serif;margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+button{font:600 15px 'IBM Plex Sans Arabic',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.two>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.up{position:relative;display:grid;place-items:center;min-height:64px;margin:0;border:2px dashed var(--gold);border-radius:14px;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer}
+.up input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.up:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}.err{color:#B3261E}
+summary{font:600 16px Alexandria,sans-serif;cursor:pointer;min-height:32px}
+#left{display:flex;gap:14px;align-items:center}
+#stage{width:calc(33vh*.5625);min-width:146px;flex:none}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:var(--navy)}
+#ctl{flex:1;min-width:0;display:grid;gap:8px}#seek{padding:0;min-height:32px;accent-color:var(--gold);direction:ltr}
+#time{font-size:14px;color:var(--muted);direction:ltr;text-align:center}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.hd h2{margin:0}#wipe{border:0;background:none;color:var(--muted);font-weight:500;padding:9px 0}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.strip::-webkit-scrollbar{display:none}.strip button{flex:none}
+#xtra{margin-top:16px}.gap{margin:14px 0 0}.jump{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jump button{padding:9px 4px}.mv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mv button{padding:0;font-size:14px}#tune,#cut{display:grid;gap:8px;min-width:0}#cut .strip{margin:0;padding:2px 0}#cut .hint{margin:0}#cutM{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#cutM button{padding:9px 2px}[hidden]{display:none!important}#cutB[aria-expanded=true],#tuneB[aria-expanded=true]{background:var(--navy);color:#fff}.sec{display:flex;align-items:center;gap:8px;margin:0}.sec input{width:54px;min-height:40px;padding:4px;text-align:center;font-weight:600}#time{align-self:center}
+#upB{margin-top:12px}body:not(.nov) #upB{min-height:46px;border-width:1px;font-size:15px}
+.nov #info,.nov #more,.nov #bar{display:none}#cv{touch-action:none;cursor:ns-resize}
+@media(max-width:799px){.nov #left{display:none}body:not(.nov) #left{position:sticky;top:0;z-index:10;background:var(--bg);margin:-12px -12px 0;padding:10px 12px}body.typing #left{position:static!important}}
+#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
+#bar button{display:block;width:100%;max-width:976px;margin:auto;min-height:50px;font-size:17px}
+#pop{position:fixed;inset:0;z-index:50;background:rgba(14,27,46,.94);color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;overflow:auto}
+#pop h2{font-size:22px;margin:0}#pop p{margin:0;color:#D5DBE6;max-width:30ch}#pct{font:700 56px Alexandria,sans-serif}
+#pop video{max-height:46vh;max-width:80vw;border-radius:14px;background:#000}
+#pop button{min-width:220px;background:transparent;color:#fff;border-color:rgba(233,199,147,.6)}#pop button.go{background:var(--sand);color:var(--navy);border-color:var(--sand)}
+progress{width:min(300px,78vw);height:10px;accent-color:var(--sand)}
+@media(min-width:800px){main{grid-template-columns:340px 1fr;align-items:start}#left{position:sticky;top:12px;display:block}#stage{width:100%}#ctl{margin-top:12px}}
+</style>
+</head>
+<body class="nov">
+<header><nav id="tabs" aria-label="الأقسام"><a href="index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a><a href="index.html#land">أرض</a><a href="index.html#sale">بيع</a><a href="index.html#rent">إيجار</a><a href="social.html">منشور</a><a href="video.html" aria-current="page">فيديو</a></nav></header>
+<main>
+<div id="left">
+ <div id="stage"><canvas id="cv" width="1080" height="1920" aria-label="معاينة الفيديو"></canvas></div>
+ <div id="ctl" hidden>
+  <div class="jump"><button id="play">تشغيل</button><div id="time"></div></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="مكان الفيديو">
+  <div class="jump"><button id="toCard">المعلومات</button><button id="toPh">الأرقام</button></div>
+  <button id="cutB" aria-expanded="false" aria-controls="cut">القص والمقاطع</button>
+  <div id="cut" hidden>
+   <div class="strip" id="clips"></div>
+   <p class="hint" id="cutH"></p>
+   <div class="jump"><button id="cutA">ابدأ من هنا</button><button id="cutZ">وقّف هنا</button></div>
+   <div class="row" id="cutM"><button id="cutR">رجّعه كامل</button><button id="cutU">قدّمه</button><button id="cutX">شيله</button></div>
+   <label class="up" style="margin-top:0"><span>أضف مقطع ثاني</span><input type="file" id="addF" accept="video/*" multiple aria-label="أضف مقطع ثاني"></label>
+  </div>
+  <button id="tuneB" aria-expanded="false" aria-controls="tune">ضبط البطاقة</button>
+  <div id="tune" hidden>
+  <div class="mv"><button id="up" aria-label="ارفع البطاقة">▲</button><button id="dn" aria-label="نزّل البطاقة">▼</button><button id="sm" aria-label="صغّر البطاقة">أصغر</button><button id="lg" aria-label="كبّر البطاقة">أكبر</button></div>
+  <label class="sec">مدة البطاقة <input id="sec" inputmode="numeric" maxlength="2" autocomplete="off"> ثواني</label>
+  </div>
+ </div>
+</div>
+<div id="right">
+ <section>
+  <div class="two" id="dep"><button data-d="rent">إيجار</button><button data-d="sale">مبيعات</button></div>
+  <label class="up" id="upB"><span id="upT">اختر الفيديو</span><input type="file" id="file" accept="video/*" multiple aria-label="اختر الفيديو"></label>
+  <p class="hint" id="msg" role="status">صفحة تجربة. يطلع عليه الشعار والمعلومات والأرقام لحالها.</p>
+ </section>
+ <section id="info">
+  <div class="hd"><h2>نوع العقار</h2><button id="wipe">امسح الكل</button></div>
+  <div class="strip" id="kinds"></div>
+  <input id="f_kind" data-f="kind" aria-label="نوع العقار" placeholder="اكتب نوع العقار" autocomplete="off" hidden>
+  <h2 class="gap">الحي</h2>
+  <div class="strip" id="dists"></div>
+  <input id="f_dist" data-f="dist" placeholder="اكتب الحي والمدينة" aria-label="الحي" autocomplete="off" hidden>
+  <div class="two">
+   <div><label for="f_price" id="priceL">السعر</label><input id="f_price" data-f="price" inputmode="numeric" autocomplete="off"></div>
+   <div><label for="f_no">رقم الإعلان</label><input id="f_no" data-f="no" inputmode="numeric" autocomplete="off"></div>
+  </div>
+  <p class="hint" id="priceH">إذا خليت السعر فاضي ينكتب «على السوم».</p>
+  <div id="rentB">
+   <div id="monB"><label>الدفع الشهري</label><div class="two" id="mon"><button data-m="متاح">متاح</button><button data-m="غير متاح">غير متاح</button></div></div>
+  </div>
+  <div id="licB"><label for="f_lic">ترخيص الإعلان</label><input id="f_lic" data-f="lic" inputmode="numeric" autocomplete="off"></div>
+  <h2 class="gap">المكونات</h2>
+  <div class="strip" id="parts"></div>
+  <input id="f_more" data-f="more" placeholder="اكتبها وبينها فاصلة" aria-label="المكونات" autocomplete="off" hidden>
+  <details id="xtra"><summary>تفاصيل زيادة</summary>
+   <div class="two" id="per" style="margin-top:8px"><button data-p="سنوي">السعر سنوي</button><button data-p="شهري">السعر شهري</button></div>
+  <label for="f_area">المساحة م² (اختياري)</label><input id="f_area" data-f="area" inputmode="decimal" autocomplete="off">
+  </details>
+ </section>
+ <section id="more"><details><summary>الأرقام والشعار</summary>
+  <label for="ph" id="phL"></label><textarea id="ph" rows="5" dir="ltr" inputmode="tel"></textarea>
+  <p class="hint">كل رقم بسطر، والأول يطلع كبير.</p>
+  <label>لون رقم الإعلان</label>
+  <div class="chips" id="tone"><button data-t="">تلقائي</button><button data-t="day">فيديو فاتح</button><button data-t="night">فيديو ليلي</button></div>
+  <label>لون رمز الشعار</label>
+  <div class="chips" id="lgc"><button data-l="sand">رملي</button><button data-l="white">أبيض</button><button data-l="navy">كحلي</button></div>
+  <label class="up" style="margin-top:16px"><span>بدّل الشعار (صورة بدون خلفية)</span><input type="file" id="logoF" accept="image/png,image/svg+xml,image/webp" aria-label="بدّل الشعار"></label>
+  <button id="logoX" style="margin-top:8px" hidden>رجّع شعار المكتب</button>
+ </details></section>
+</div>
+</main>
+<div id="bar"><button class="main" id="save" disabled>حفظ الفيديو</button></div>
+<div id="pop" role="dialog" aria-modal="true" aria-label="حفظ الفيديو" hidden></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=1080,H=1920;
+const NAVY='#0E1B2E',SAND='#E9C793',FAL='1200011720',KEY='ufuq-video-v1';
+// الشعار المعتمد من ملف المكتب «رمز-رملي.svg»، والاسم أبيض دايمًا
+const MARK=new Path2D('M12 74 86 61v8L12 82z M24 56 86 45v8L24 64z M36 38 86 29v8L36 46z M10 88h80v3H10z'),NAME=new Path2D('M16.94 365.12Q13.39 365.12 10.28 364.29Q7.17 363.46 4.89 361.83Q2.61 360.2 1.3 357.74Q0 355.29 0 351.97Q0 348.3 1.66 345.45Q3.32 342.61 6.34 340.63Q9.36 338.64 13.36 337.46Q17.36 336.27 22.04 335.8L22.63 343.14Q19.78 343.44 17 344.06Q14.22 344.68 11.88 345.78Q9.54 346.87 8.14 348.42Q6.75 349.96 6.75 351.97Q6.75 353.92 8.12 355.23Q9.48 356.53 11.79 357.12Q14.1 357.71 16.94 357.71Q19.19 357.71 21.09 357.39Q22.98 357.06 24.64 356.47L27.01 363.46Q24.7 364.29 22.12 364.7Q19.55 365.12 16.94 365.12ZM34.12 367.07Q29.79 367.07 27.04 365.65Q24.29 364.23 22.92 361.42Q21.56 358.6 21.56 354.4V334.14H28.31V354.4Q28.31 356.41 28.73 357.48Q29.14 358.54 30.42 358.93Q31.69 359.31 34.12 359.31H36.49V367.07ZM36.49 367.07V359.31Q37.08 359.31 37.38 360.38Q37.67 361.45 37.67 363.16Q37.67 364.94 37.38 366.01Q37.08 367.07 36.49 367.07ZM19.37 327.92Q17.71 327.92 16.64 326.85Q15.58 325.79 15.58 324.19Q15.58 322.47 16.64 321.43Q17.71 320.4 19.37 320.4Q20.97 320.4 22.04 321.43Q23.1 322.47 23.1 324.19Q23.1 325.79 22.04 326.85Q20.97 327.92 19.37 327.92ZM10.6 327.92Q8.94 327.92 7.88 326.85Q6.81 325.79 6.81 324.19Q6.81 322.47 7.88 321.43Q8.94 320.4 10.6 320.4Q12.2 320.4 13.3 321.43Q14.39 322.47 14.39 324.19Q14.39 325.79 13.3 326.85Q12.2 327.92 10.6 327.92ZM44.96 338.05H51.71V367.07H36.49V359.31H44.96ZM36.49 367.07Q35.84 367.07 35.57 366.01Q35.3 364.94 35.3 363.11Q35.3 361.39 35.57 360.35Q35.84 359.31 36.49 359.31ZM50.17 381.47Q48.57 381.47 47.51 380.37Q46.44 379.28 46.44 377.68Q46.44 376.02 47.51 374.98Q48.57 373.94 50.17 373.94Q51.83 373.94 52.9 374.98Q53.96 376.02 53.96 377.68Q53.96 379.28 52.9 380.37Q51.83 381.47 50.17 381.47ZM41.46 381.47Q39.81 381.47 38.74 380.37Q37.67 379.28 37.67 377.68Q37.67 376.02 38.74 374.98Q39.81 373.94 41.46 373.94Q43.06 373.94 44.16 374.98Q45.25 376.02 45.25 377.68Q45.25 379.28 44.16 380.37Q43.06 381.47 41.46 381.47ZM58.64 375.66Q61.54 375.66 63.26 375.04Q64.98 374.42 65.72 373Q66.46 371.58 66.46 369.44V338.05H73.21V369.44Q73.21 373.65 71.58 376.67Q69.96 379.69 67.02 381.32Q64.09 382.95 59.89 383.07ZM88.02 367.07V359.31H95.07V367.07ZM81.39 367.07V317.79H88.14V367.07ZM95.07 367.07V359.31Q95.66 359.31 95.96 360.38Q96.26 361.45 96.26 363.16Q96.26 364.94 95.96 366.01Q95.66 367.07 95.07 367.07ZM95.07 367.07V359.31Q98.27 359.31 101.14 359.17Q104.02 359.02 106.44 358.66Q106.8 358.6 107.07 359.02Q107.33 359.43 107.6 359.76Q107.87 360.08 108.16 360.08Q112.84 359.25 115.95 357.86Q119.06 356.47 120.66 354.63Q122.26 352.8 122.26 350.55Q122.26 348.53 121.31 346.99Q120.36 345.45 118.68 344.56Q116.99 343.68 114.74 343.68Q112.54 343.68 110.83 344.56Q109.11 345.45 108.16 346.99Q107.21 348.53 107.21 350.49Q107.21 352.74 108.9 354.66Q110.59 356.59 113.88 357.98Q117.17 359.37 122.02 360.14Q122.38 360.2 122.61 359.82Q122.85 359.43 123.15 359.05Q123.44 358.66 123.68 358.72Q126.11 359.02 128.75 359.17Q131.38 359.31 134.34 359.31V367.07Q126.94 367.07 120.72 366.07Q114.5 365.06 109.97 362.99Q105.44 360.91 102.92 357.63Q100.4 354.34 100.4 349.9Q100.4 345.87 102.33 342.82Q104.25 339.77 107.51 338.02Q110.77 336.27 114.74 336.27Q118.71 336.27 121.93 337.99Q125.16 339.71 127.12 342.79Q129.07 345.87 129.07 349.96Q129.07 353.98 127.09 356.92Q125.1 359.85 121.73 361.8Q118.35 363.76 113.97 364.94Q109.58 366.13 104.73 366.6Q99.87 367.07 95.07 367.07ZM134.34 367.07V359.31Q134.99 359.31 135.26 360.38Q135.53 361.45 135.53 363.16Q135.53 364.94 135.26 366.01Q134.99 367.07 134.34 367.07ZM95.07 367.07Q94.42 367.07 94.15 366.01Q93.89 364.94 93.89 363.11Q93.89 361.39 94.15 360.35Q94.42 359.31 95.07 359.31ZM119.12 329.4Q117.46 329.4 116.4 328.33Q115.33 327.27 115.33 325.67Q115.33 323.95 116.4 322.91Q117.46 321.88 119.12 321.88Q120.72 321.88 121.79 322.91Q122.85 323.95 122.85 325.67Q122.85 327.27 121.79 328.33Q120.72 329.4 119.12 329.4ZM110.35 329.4Q108.69 329.4 107.63 328.33Q106.56 327.27 106.56 325.67Q106.56 323.95 107.63 322.91Q108.69 321.88 110.35 321.88Q111.95 321.88 113.05 322.91Q114.14 323.95 114.14 325.67Q114.14 327.27 113.05 328.33Q111.95 329.4 110.35 329.4ZM134.34 367.07V359.31H145.12Q147.61 359.31 150.51 358.48Q153.42 357.66 156.23 356.35Q159.04 355.05 161.38 353.51Q163.72 351.97 165.12 350.52Q166.51 349.07 166.51 347.94Q166.51 346.87 165.14 345.99Q163.78 345.1 161.35 344.51Q158.93 343.91 155.73 343.91Q153.06 343.91 150.66 344.36Q148.26 344.8 145.54 345.69L143.29 348.53L139.08 346.99L144.47 338.29Q146.84 337.52 149.66 336.92Q152.47 336.33 155.96 336.33Q161.12 336.33 165.03 337.69Q168.94 339.06 171.1 341.46Q173.26 343.85 173.26 347.11Q173.26 349.78 171.81 352.32Q170.36 354.87 167.9 357.09Q165.44 359.31 162.33 361.12Q159.22 362.93 155.93 364.29Q152.65 365.65 149.51 366.36Q146.37 367.07 143.88 367.07ZM166.45 367.07Q159.52 367.07 153.95 364.56Q148.38 362.04 144.59 357.54Q140.8 353.04 139.08 346.99L144.77 343.5Q145.66 348.3 148.41 351.88Q151.17 355.46 155.43 357.39Q159.7 359.31 165.03 359.31H178.59V367.07ZM178.59 367.07V359.31Q179.24 359.31 179.51 360.38Q179.78 361.45 179.78 363.16Q179.78 364.94 179.51 366.01Q179.24 367.07 178.59 367.07ZM134.34 367.07Q133.69 367.07 133.43 366.01Q133.16 364.94 133.16 363.11Q133.16 361.39 133.43 360.35Q133.69 359.31 134.34 359.31ZM178.59 367.07V359.31H186.47V317.79H193.22V367.07ZM178.59 367.07Q177.94 367.07 177.67 366.01Q177.41 364.94 177.41 363.11Q177.41 361.39 177.67 360.35Q177.94 359.31 178.59 359.31ZM201.4 367.07V317.79H208.15V367.07ZM272.48 367.07V359.31H284.74V367.07ZM284.74 367.07V359.31Q285.33 359.31 285.63 360.38Q285.92 361.45 285.92 363.16Q285.92 364.94 285.63 366.01Q285.33 367.07 284.74 367.07ZM254.47 384.55Q249.08 384.55 244.76 382.62Q240.43 380.7 237.38 377.17Q234.33 373.65 232.73 369.03Q231.13 364.41 231.13 359.08Q231.13 356.47 231.55 353.83Q231.96 351.2 232.67 348.71L239.07 349.96Q238.42 352.38 238.15 354.61Q237.88 356.83 237.88 358.78Q237.88 364.47 239.99 368.5Q242.09 372.52 245.85 374.69Q249.61 376.85 254.47 376.85Q259.27 376.85 263 374.72Q266.73 372.58 268.83 368.58Q270.94 364.59 270.94 359.08V339.17L277.69 339.41V359.08Q277.69 364.41 276.12 369.03Q274.55 373.65 271.5 377.17Q268.45 380.7 264.15 382.62Q259.86 384.55 254.47 384.55ZM265.9 367.07Q261.16 367.07 257.67 365.03Q254.17 362.99 252.22 359.52Q250.26 356.06 250.26 351.97Q250.26 348.59 251.48 345.75Q252.69 342.91 254.88 340.77Q257.08 338.64 259.92 337.46Q262.76 336.27 266.02 336.27Q269.28 336.27 272.3 337.25Q275.32 338.23 277.69 339.41L274.79 346.34Q269.87 343.91 266.02 343.91Q263.47 343.91 261.43 344.98Q259.39 346.05 258.2 347.85Q257.02 349.66 257.02 351.91Q257.02 354.04 258.11 355.73Q259.21 357.42 261.19 358.37Q263.18 359.31 265.9 359.31H274.67V367.07ZM270.46 329.4Q268.8 329.4 267.74 328.33Q266.67 327.27 266.67 325.67Q266.67 323.95 267.74 322.91Q268.8 321.88 270.46 321.88Q272.06 321.88 273.13 322.91Q274.2 323.95 274.2 325.67Q274.2 327.27 273.13 328.33Q272.06 329.4 270.46 329.4ZM261.7 329.4Q260.04 329.4 258.97 328.33Q257.91 327.27 257.91 325.67Q257.91 323.95 258.97 322.91Q260.04 321.88 261.7 321.88Q263.3 321.88 264.39 322.91Q265.49 323.95 265.49 325.67Q265.49 327.27 264.39 328.33Q263.3 329.4 261.7 329.4ZM284.74 367.07V359.31H312.76V339.41H319.51V367.07ZM302.57 366.9Q299.55 365.83 297.15 363.73Q294.75 361.62 293.39 358.66Q292.02 355.7 292.02 352.15Q292.02 347.53 294.16 343.94Q296.29 340.36 299.87 338.32Q303.46 336.27 307.84 336.27Q311.04 336.27 314.09 337.25Q317.14 338.23 319.51 339.41L316.55 346.28Q314.12 345.1 311.87 344.48Q309.62 343.85 307.66 343.85Q305 343.85 302.95 344.95Q300.91 346.05 299.75 347.91Q298.6 349.78 298.6 352.15Q298.6 355.35 300.11 357.83Q301.62 360.32 304.58 361.8ZM284.74 367.07Q284.09 367.07 283.82 366.01Q283.55 364.94 283.55 363.11Q283.55 361.39 283.82 360.35Q284.09 359.31 284.74 359.31ZM307.84 328.57Q306.06 328.57 304.82 327.36Q303.58 326.14 303.58 324.31Q303.58 322.47 304.82 321.26Q306.06 320.04 307.84 320.04Q309.74 320.04 310.95 321.26Q312.16 322.47 312.16 324.31Q312.16 326.14 310.95 327.36Q309.74 328.57 307.84 328.57ZM353.92 367.07V317.79H360.74V367.07ZM327.62 367.07V359.31H360.74V367.07ZM335.98 367.07V331.18H342.73V367.07ZM341.43 324.84Q338.05 324.84 335.92 323.54Q333.78 322.23 333.78 319.69Q333.78 317.91 334.82 316.64Q335.86 315.36 337.49 314.68Q339.12 314 341.07 314Q342.2 314 343.32 314.24Q344.45 314.47 345.45 315.01L343.8 318.62Q343.26 318.5 342.61 318.44Q341.96 318.38 341.43 318.38Q339.65 318.38 338.64 318.89Q337.63 319.39 337.63 320.04Q337.63 320.63 338.64 321.17Q339.65 321.7 341.43 321.7ZM332.66 326.14V321.7H346.11V326.14ZM370.04 367.07V317.79H376.79V367.07ZM416.71 365.12Q413.16 365.12 410.05 364.29Q406.94 363.46 404.66 361.83Q402.38 360.2 401.07 357.74Q399.77 355.29 399.77 351.97Q399.77 348.3 401.43 345.45Q403.09 342.61 406.11 340.63Q409.13 338.64 413.13 337.46Q417.13 336.27 421.81 335.8L422.4 343.14Q419.56 343.44 416.77 344.06Q413.99 344.68 411.65 345.78Q409.31 346.87 407.92 348.42Q406.52 349.96 406.52 351.97Q406.52 353.92 407.89 355.23Q409.25 356.53 411.56 357.12Q413.87 357.71 416.71 357.71Q418.96 357.71 420.86 357.39Q422.75 357.06 424.41 356.47L426.78 363.46Q424.47 364.29 421.9 364.7Q419.32 365.12 416.71 365.12ZM433.89 367.07Q429.57 367.07 426.81 365.65Q424.06 364.23 422.7 361.42Q421.33 358.6 421.33 354.4V334.14H428.09V354.4Q428.09 356.41 428.5 357.48Q428.91 358.54 430.19 358.93Q431.46 359.31 433.89 359.31H436.26V367.07ZM436.26 367.07V359.31Q436.85 359.31 437.15 360.38Q437.44 361.45 437.44 363.16Q437.44 364.94 437.15 366.01Q436.85 367.07 436.26 367.07ZM419.14 327.92Q417.48 327.92 416.42 326.85Q415.35 325.79 415.35 324.19Q415.35 322.47 416.42 321.43Q417.48 320.4 419.14 320.4Q420.74 320.4 421.81 321.43Q422.87 322.47 422.87 324.19Q422.87 325.79 421.81 326.85Q420.74 327.92 419.14 327.92ZM410.37 327.92Q408.72 327.92 407.65 326.85Q406.58 325.79 406.58 324.19Q406.58 322.47 407.65 321.43Q408.72 320.4 410.37 320.4Q411.97 320.4 413.07 321.43Q414.17 322.47 414.17 324.19Q414.17 325.79 413.07 326.85Q411.97 327.92 410.37 327.92ZM458.06 384.78Q455.04 384.78 452.05 383.6Q449.05 382.42 446.57 380.13Q444.08 377.85 442.6 374.51Q441.12 371.16 441.12 366.78V358.9Q441.12 352.8 442.57 348.42Q444.02 344.03 446.45 341.22Q448.88 338.4 451.9 337.07Q454.92 335.74 458 335.74Q461.67 335.74 464.6 337.37Q467.54 339 469.25 341.96Q470.97 344.92 470.97 348.83Q470.97 352.92 469.13 356.29Q467.3 359.67 463.98 362.07Q460.66 364.47 456.28 365.77Q451.9 367.07 446.8 367.07H436.26V359.31H447.28Q452.25 359.31 456.07 357.92Q459.89 356.53 462.06 354.13Q464.22 351.73 464.22 348.83Q464.22 347.05 463.48 345.78Q462.74 344.51 461.32 343.85Q459.89 343.2 457.94 343.2Q454.92 343.2 452.64 344.98Q450.36 346.76 449.11 350.25Q447.87 353.75 447.87 358.9V366.84Q447.87 369.86 449.2 372.26Q450.54 374.66 452.82 376.02Q455.1 377.38 457.94 377.38Q459.95 377.38 461.35 376.67Q462.74 375.96 463.48 374.66Q464.22 373.35 464.22 371.58Q464.22 369.38 463.06 366.93Q461.91 364.47 459.42 362.75L462.2 358.13Q470.97 362.93 470.97 371.75Q470.97 375.78 469.28 378.71Q467.59 381.65 464.66 383.22Q461.73 384.78 458.06 384.78ZM475.95 367.07Q469.96 367.07 466 365.77Q462.03 364.47 459.42 362.75L463.15 356.29Q465.28 357.71 468.48 358.51Q471.68 359.31 475.95 359.31ZM475.95 367.07V359.31Q476.6 359.31 476.86 360.38Q477.13 361.45 477.13 363.16Q477.13 364.94 476.86 366.01Q476.6 367.07 475.95 367.07ZM436.26 367.07Q435.61 367.07 435.34 366.01Q435.08 364.94 435.08 363.11Q435.08 361.39 435.34 360.35Q435.61 359.31 436.26 359.31ZM502.07 365.65V351.5Q502.07 348.89 500.74 346.96Q499.4 345.04 496.86 343.94Q494.31 342.85 490.76 342.85Q487.97 342.85 485.34 343.47Q482.7 344.09 480.74 344.98L477.9 338.76Q480.86 336.92 484.15 336.01Q487.44 335.09 490.81 335.09Q494.72 335.09 498.01 336.24Q501.3 337.4 503.73 339.59Q506.16 341.78 507.52 344.8Q508.88 347.82 508.88 351.5V365.65ZM475.95 367.07V359.31H511.37L510.07 367.07ZM475.95 367.07Q475.3 367.07 475.03 366.01Q474.76 364.94 474.76 363.11Q474.76 361.39 475.03 360.35Q475.3 359.31 475.95 359.31ZM492 383.3Q490.22 383.3 488.98 382.09Q487.73 380.88 487.73 379.04Q487.73 377.2 488.98 375.99Q490.22 374.77 492 374.77Q493.89 374.77 495.11 375.99Q496.32 377.2 496.32 379.04Q496.32 380.88 495.11 382.09Q493.89 383.3 492 383.3ZM518.83 367.07V317.79H525.58V367.07ZM535 383.07V375.37H546.32Q550.05 375.37 551.65 373.92Q553.25 372.46 553.25 369.44V339.41H560V369.44Q560 373.77 558.34 376.82Q556.68 379.87 553.6 381.47Q550.52 383.07 546.32 383.07ZM548.21 367.07Q543.47 367.07 539.98 365.03Q536.48 362.99 534.53 359.52Q532.57 356.06 532.57 351.97Q532.57 348.59 533.79 345.75Q535 342.91 537.19 340.77Q539.39 338.64 542.23 337.46Q545.07 336.27 548.33 336.27Q551.59 336.27 554.61 337.25Q557.63 338.23 560 339.41L557.1 346.34Q552.18 343.79 548.33 343.79Q545.78 343.79 543.74 344.89Q541.7 345.99 540.51 347.82Q539.33 349.66 539.33 351.97Q539.33 354.1 540.42 355.82Q541.52 357.54 543.5 358.54Q545.49 359.55 548.21 359.55H556.98V367.07ZM115 418.91H117.09L122.04 434.67H121.53L126.46 418.91H128.41L133.36 434.67H132.88L137.78 418.91H139.82L134.07 435.91H132.05L127.17 420.51H127.68L122.72 435.91H120.73ZM154.35 418.91H156.34L163.94 435.91H161.85L155.29 420.9L148.78 435.91H146.74ZM150.1 429.81H160.42V431.49H150.1ZM181.4 430.86Q181.4 433.31 180.1 434.64Q178.8 435.98 176.52 435.98Q175.11 435.98 173.92 435.35Q172.73 434.72 171.83 433.58L172.81 432.17Q173.61 433.14 174.58 433.66Q175.55 434.18 176.52 434.18Q177.91 434.18 178.67 433.31Q179.44 432.43 179.44 430.81V420.61H173.36V418.91H181.4ZM193.91 418.91H195.85V435.91H193.91ZM208.78 418.91H210.72V426.65H220.97V418.91H222.91V435.91H220.97V428.33H210.72V435.91H208.78ZM240.98 418.91H242.97L250.58 435.91H248.49L241.93 420.9L235.42 435.91H233.38ZM236.73 429.81H247.05V431.49H236.73ZM257.16 418.91H270.2V420.61H264.64V435.91H262.69V420.61H257.16ZM299.61 418.91H301.6L309.21 435.91H307.12L300.56 420.9L294.05 435.91H292.01ZM295.36 429.81H305.68V431.49H295.36ZM319.67 418.91H321.62V434.23H329.07V435.91H319.67ZM355.23 428.99Q355.23 431.54 356.62 432.96Q358 434.38 360.41 434.38Q362.81 434.38 364.18 432.97Q365.55 431.56 365.55 428.99V418.91H367.47V428.99Q367.47 431.2 366.64 432.79Q365.8 434.38 364.21 435.22Q362.62 436.05 360.41 436.05Q358.19 436.05 356.59 435.22Q354.99 434.38 354.14 432.79Q353.29 431.2 353.29 428.99V418.91H355.23ZM380.03 418.91H390.84V420.61H381.97V426.87H389.91V428.55H381.97V435.91H380.03ZM403.03 428.99Q403.03 431.54 404.41 432.96Q405.8 434.38 408.2 434.38Q410.61 434.38 411.98 432.97Q413.35 431.56 413.35 428.99V418.91H415.27V428.99Q415.27 431.2 414.43 432.79Q413.6 434.38 412 435.22Q410.41 436.05 408.2 436.05Q405.99 436.05 404.39 435.22Q402.79 434.38 401.94 432.79Q401.09 431.2 401.09 428.99V418.91H403.03ZM436.91 435.2Q437.93 436.42 438.92 437.06Q439.9 437.71 440.9 437.71Q441.65 437.71 442.49 437.32Q443.32 436.93 444.17 436.18L445 437.46Q444.03 438.39 442.91 438.86Q441.79 439.33 440.68 439.33Q439.2 439.33 437.82 438.45Q436.45 437.56 435.26 435.88ZM435.14 418.78Q436.98 418.78 438.6 419.44Q440.22 420.1 441.43 421.29Q442.64 422.48 443.34 424.03Q444.03 425.59 444.03 427.38Q444.03 429.18 443.34 430.76Q442.64 432.34 441.43 433.53Q440.22 434.72 438.6 435.39Q436.98 436.05 435.14 436.05Q433.27 436.05 431.65 435.39Q430.04 434.72 428.82 433.53Q427.61 432.34 426.92 430.76Q426.23 429.18 426.23 427.38Q426.23 425.59 426.92 424.02Q427.61 422.45 428.82 421.27Q430.04 420.1 431.65 419.44Q433.27 418.78 435.14 418.78ZM435.14 420.44Q433.71 420.44 432.46 420.97Q431.2 421.51 430.25 422.46Q429.29 423.42 428.74 424.69Q428.19 425.95 428.19 427.38Q428.19 428.84 428.74 430.1Q429.29 431.37 430.26 432.34Q431.23 433.31 432.48 433.84Q433.73 434.38 435.14 434.38Q436.57 434.38 437.82 433.84Q439.07 433.31 440.02 432.34Q440.97 431.37 441.5 430.1Q442.04 428.84 442.04 427.38Q442.04 425.95 441.5 424.69Q440.97 423.42 440.02 422.46Q439.07 421.51 437.82 420.97Q436.57 420.44 435.14 420.44Z'),LGC={sand:'#D8C6A3',white:'#FFFFFF',navy:'#0E1B2E'};
+const KINDS={rent:['شقة أرضية','شقة علوية','دور','فيلا','دبلكس','استراحة','شاليه'],sale:['فيلا','أرض','دور أرضي','دور علوي','دبلكس','شقة','عمارة']};
+const DISTS={rent:['الحي الأخضر، شمال بريدة','حي سلطانة، شمال غرب بريدة','حي النهضة، بريدة','حي الفايزية، شمال بريدة'],sale:['حي الرحاب، شمال بريدة','حي روضة الأفق، شمال بريدة','حي الحزم، شمال بريدة','حي الفلاح، شمال غرب بريدة']};
+const PARTS=['غرفتين نوم','3 غرف نوم','4 غرف نوم','مجلس','مقلط','صالة','مطبخ','مطبخ راكب','مكيفات','سطح','ملحق','مدخل خاص','مدخل سيارة'];
+// التوقيت: بطاقة المعلومات أول ٦ ثواني، والأرقام ٤ ثواني كل مرة
+let CARD=6;const PHS=4;
+// مكان أسفل البطاقة، والخط اللي تحته يغطي كلام التيك توك
+const YMIN=1020,YMAX=1860,TIK=1610,ZMIN=.6,ZMAX=1.1;let guide=0;
+const ST={dep:'rent',tone:'',f:{rent:{per:'سنوي'},sale:{}},ph:{rent:'0564021888\n0562373909\n0560888426\n0560888642',sale:'0560812888\n0564021888\n0562373909\n0560888426\n0560888642'},logo:'',lgc:'sand',y:1600,z:.85,sec:6,rec:{rent:[],sale:[]},done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.f&&s.ph){ST.dep=s.dep==='sale'?'sale':'rent';for(const d of ['rent','sale']){Object.assign(ST.f[d],s.f[d]);if(typeof s.ph[d]==='string')ST.ph[d]=s.ph[d]}ST.logo=s.logo||'';if(Object.hasOwn(LGC,s.lgc))ST.lgc=s.lgc;if(s.y>=YMIN&&s.y<=YMAX)ST.y=s.y;if(s.z>=ZMIN&&s.z<=ZMAX)ST.z=s.z;if(s.sec>=3&&s.sec<=15)CARD=ST.sec=s.sec;for(const d of ['rent','sale'])if(s.rec&&Array.isArray(s.rec[d]))ST.rec[d]=s.rec[d];if(s.done)ST.done=s.done}}catch(_){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}};
+// المقاطع: CL ملف وبداية ونهاية لكل مقطع، وCI المقطع المعروض. مشغّل واحد يبدّل بينها
+let CL=[],CI=0,PL=false,swp=false,job=0;const off=i=>CL.slice(0,i).reduce((s,c)=>s+c.b-c.a,0);
+const now=()=>v&&CL[CI]?Math.min(D,Math.max(0,off(CI)+v.currentTime-CL[CI].a)):0;
+let v=null,D=0,night=false,logoI=null,busy=false,AC=null,URLv='';
+const en=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();
+const phone=s=>{let n=en(s).replace(/\D/g,'').replace(/^00966|^966/,'0').replace(/^00/,'0');if(/^5\d{8}$/.test(n))n='0'+n;return /^05\d{8}$/.test(n)?n.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'):n};
+const phones=()=>ST.ph[ST.dep].split('\n').map(phone).filter(Boolean).slice(0,5);
+const money=s=>{const t=en(s).replace(/[,،٬]/g,'');return /^\d+$/.test(t)?Number(t).toLocaleString('en-US')+' ريال':en(s)};
+// متى تطلع الأرقام: ٣ مرات تحت الدقيقتين، و٤ من دقيقتين وفوق، وآخر مرة مع نهاية الفيديو
+function phTimes(d){const n=Math.min(d<120?3:4,Math.max(0,Math.floor((d-CARD)/(PHS+1)))),a=[];
+ for(let i=1;i<=n;i++)a.push(n<3?d-PHS-(n-i)*(PHS+1):i*d/n-PHS);
+ if(a.length&&a[0]<CARD+.5){const st=CARD+.5,en=d-PHS;for(let i=0;i<n;i++)a[i]=n===1?en:st+(en-st)*i/(n-1)}return a}
+const fade=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/.35,(b-t)/.35));
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function txt(s,x,y,size,wt,col,al,max,ltr,font){ctx.direction=ltr?'ltr':'rtl';ctx.textAlign=al;ctx.textBaseline='alphabetic';ctx.fillStyle=col;let z=size;do{ctx.font=`${wt} ${z}px ${font||'Alexandria'},'IBM Plex Sans Arabic',sans-serif`;if(ctx.measureText(s).width<=max)break;z-=2}while(z>26);ctx.fillText(s,x,y,max);return ctx.measureText(s).width}
+const IBM="'IBM Plex Sans Arabic'";
+function drawVid(){ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
+ if(FR){const k=FR.w/FR.h<.8?Math.max(W/FR.w,H/FR.h):Math.min(W/FR.w,H/FR.h),w=FR.w*k,h=FR.h*k,q=FR.rot%2;ctx.save();ctx.translate(W/2,H/2);ctx.rotate(FR.rot*Math.PI/2);ctx.drawImage(FR.f,-(q?h:w)/2,-(q?w:h)/2,q?h:w,q?w:h);ctx.restore();return}
+ if(!v||!v.videoWidth){txt('اختر الفيديو',W/2,H/2,56,500,'rgba(255,255,255,.6)','center',900);return}
+ const a=v.videoWidth/v.videoHeight,cover=Math.max(W/v.videoWidth,H/v.videoHeight),fit=Math.min(W/v.videoWidth,H/v.videoHeight),k=a<.8?cover:fit,w=v.videoWidth*k,h=v.videoHeight*k;ctx.drawImage(v,(W-w)/2,(H-h)/2,w,h)}
+function draw(tt){if(swp&&!FR)return;const t=tt===undefined?now():tt,f=ST.f[ST.dep],sale=ST.dep==='sale';drawVid();
+ let g=ctx.createLinearGradient(0,0,0,560);g.addColorStop(0,'rgba(14,27,46,.78)');g.addColorStop(.6,'rgba(14,27,46,.42)');g.addColorStop(1,'rgba(14,27,46,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,560);
+ // الشعار وتحته الترخيص، ثابتين طول الفيديو
+ if(logoI){const k=Math.min(480/logoI.width,290/logoI.height);ctx.drawImage(logoI,(W-logoI.width*k)/2,60+(290-logoI.height*k)/2,logoI.width*k,logoI.height*k)}
+ else{const k=.7;ctx.save();ctx.translate(W/2-280*k,56);ctx.scale(k,k);ctx.fillStyle='#fff';ctx.fill(NAME);ctx.translate(78.39,-116.94);ctx.scale(4.0323,4.0323);ctx.fillStyle=LGC[ST.lgc];ctx.fill(MARK);ctx.restore()}
+ const lic=en(sale?f.lic:FAL);if(lic)txt((sale?'ترخيص الإعلان ':'رخصة فال ')+lic,W/2,418,28,500,'#fff','center',800,false,IBM);
+ if(en(f.no)){const nt=ST.tone?ST.tone==='night':night,t2='رقم الإعلان '+en(f.no);ctx.font="500 29px Alexandria,'IBM Plex Sans Arabic',sans-serif";const w=ctx.measureText(t2).width+44;ctx.fillStyle=nt?SAND:NAVY;rr(W-64-w,452,w,58,16);ctx.fill();txt(t2,W-64-w/2,491,29,500,nt?NAVY:'#F4F1EB','center',w-30)}
+ const X=110,CW=W-220,B=ST.y;
+ let al=fade(t,-1,CARD);const kind=(f.kind||'').trim();ctx.save();ctx.translate(W/2,B);ctx.scale(ST.z,ST.z);ctx.translate(-W/2,-B);
+ if(al>0&&(kind||f.dist||f.area)){const more=en(f.more),pr=money(f.price)||(sale?'على السوم':''),cells=[];if(pr)cells.push([sale||!en(f.price)?'السعر':'الإيجار ال'+(f.per||'سنوي'),pr]);const mon=!sale&&f.per!=='شهري'&&f.mon;if(mon)cells.push(['الدفع الشهري',mon,mon==='متاح'?'#8FDCB0':'#F2B08A']);if(en(f.area))cells.push(['المساحة',en(f.area)+' م²']);
+  ctx.font=`500 40px ${IBM},sans-serif`;let ml=more?[more]:[];if(more&&ctx.measureText(more).width>CW-96){const ws=more.split(/\s+/);let a='';while(ws.length&&ctx.measureText(a+' '+ws[0]).width<=CW-96)a=(a+' '+ws.shift()).trim();ml=a?[a,ws.join(' ')].filter(Boolean):[more]}
+  const h=44+(kind?84:0)+(f.dist?58:0)+ml.length*56+(cells.length?148:0)+22;let y=B-h;ctx.globalAlpha=al;ctx.fillStyle='rgba(14,27,46,.74)';rr(X,y,CW,h,40);ctx.fill();const R=X+CW-48,L=X+48,mx=CW-96;y+=44;
+  if(kind){y+=84;txt(kind+(sale?' للبيع':' للإيجار'),R,y-22,72,600,'#fff','right',mx)}
+  if(f.dist){y+=58;txt(en(f.dist),R,y-14,42,500,SAND,'right',mx,false,IBM)}
+  for(const q of ml){y+=56;txt(q,R,y-14,40,500,'#fff','right',mx,false,IBM)}
+  if(cells.length){ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(L,y+12,mx,2);const ws=cells.length===3?[.42,.32,.26]:[.6,.4,0];let x=R;cells.forEach((c,i)=>{const w=mx*(cells.length>1?ws[i]:1);txt(c[0],x,y+62,30,400,'#D5DBE6','right',w-14,false,IBM);txt(c[1],x,y+122,cells.length===3?46:52,600,c[2]||'#fff','right',w-14);x-=w})}
+  ctx.globalAlpha=1}
+ const ps=phones();for(const a of phTimes(D)){al=a+PHS>=D-.05?Math.min(1,Math.max(0,(t-a)/.35)):fade(t,a,a+PHS);if(al<=0||!ps.length)continue;
+  const rest=ps.slice(1),rows=Math.ceil(rest.length/2),h=196+rows*100+(rows?16:0);let y=B-h;ctx.globalAlpha=al;ctx.fillStyle='rgba(14,27,46,.9)';rr(X,y,CW,h,40);ctx.fill();
+  txt('للتواصل واتساب أو اتصال',W/2,y+66,38,500,SAND,'center',CW-80,false,IBM);txt(ps[0],W/2,y+158,90,700,'#fff','center',CW-80,true);
+  const cw=(CW-96-20)/2;rest.forEach((p,i)=>{const lone=i===rest.length-1&&rest.length%2===1,x=lone?W/2-cw/2:X+48+(i%2?0:cw+20),yy=y+196+(i>>1)*100;ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;rr(x,yy,cw,84,20);ctx.stroke();txt(p,x+cw/2,yy+57,46,600,'#fff','center',cw-24,true)});ctx.globalAlpha=1}
+ ctx.restore();
+ // دليل يطلع وقت تحريك البطاقة بس، وما ينحفظ مع الفيديو
+ if(!busy&&performance.now()<guide){ctx.fillStyle='rgba(14,27,46,.55)';ctx.fillRect(0,TIK,W,H-TIK);ctx.setLineDash([22,16]);ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,TIK);ctx.lineTo(W,TIK);ctx.stroke();ctx.setLineDash([]);txt('كلام التيك توك يغطي هذا الجزء',W/2,H-60,42,500,'#fff','center',900,false,IBM)}
+}
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function tick(){if(!v||busy)return;const c=CL[CI];if(!swp&&PL&&c&&v.currentTime>=c.b-.02){if(CI<CL.length-1){nextClip();return}PL=false;v.pause()}
+ draw();$('time').textContent=mm(now())+' / '+mm(D);if(document.activeElement!==$('seek')||PL)$('seek').value=now()/D*1000;$('play').textContent=PL?'إيقاف':'تشغيل';
+ if(PL&&!v.paused&&!v.ended){if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick);else requestAnimationFrame(tick)}}
+const ev=(el,n,ms)=>new Promise(r=>{const f=()=>{clearTimeout(T);el.removeEventListener(n,f);r()},T=setTimeout(f,ms||5000);el.addEventListener(n,f)});
+// يفتح مقطع في المشغّل، وآخر لقطة تبقى ظاهرة لين يجهز
+async function load(i){swp=true;CI=i;v.src=CL[i].u;if(v.readyState<2)await ev(v,'loadeddata',8000)}
+const raw=async t=>{if(Math.abs(v.currentTime-t)<.001&&v.readyState>1)return;const p=ev(v,'seeked',4000);v.currentTime=t;await p};
+// ينقل لوقت معين في الفيديو كامل، وإذا جاه طلب جديد وهو مشغول ياخذ الأخير
+let going=null,want=null;
+function seekTo(t){want=t;return going=going||(async()=>{while(want!==null){let t=Math.min(Math.max(0,want),Math.max(0,D-.04));want=null;let i=0;while(i<CL.length-1&&t>=off(i+1)-.001)i++;if(!CL[i])break;if(i!==CI||!v.src)await load(i);await raw(CL[i].a+t-off(i));swp=false}})().finally(()=>{going=null})}
+async function nextClip(){const id=++job;try{await load(CI+1);await raw(CL[CI].a);swp=false;if(id===job&&PL)await v.play();tick()}catch(_){swp=false;PL=false;tick()}}
+const halt=()=>{PL=false;job++;if(v)v.pause()};
+// ليلي أو فاتح: نفحص ٧ لقطات، وإذا ربعها غامق يصير ليلي
+async function scan(){const id=++job,c=document.createElement('canvas');c.width=36;c.height=64;const q=c.getContext('2d',{willReadFrequently:true});let dark=0,n=0;
+ for(const p of [.01,.08,.2,.4,.6,.8,.95]){const s0=performance.now();await seekTo(D*p);if(id!==job)return;q.drawImage(v,0,0,36,64);const d=q.getImageData(0,0,36,64).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(s/(d.length/4)<72)dark++;n++;if(performance.now()-s0>3500)break}night=dark/n>=.25;await seekTo(0);tick()}
+const probe=f=>new Promise(r=>{const n=document.createElement('video'),u=URL.createObjectURL(f),end=x=>{clearTimeout(T);n.removeAttribute('src');n.load();if(!x)URL.revokeObjectURL(u);r(x)},T=setTimeout(()=>end(null),15000);n.preload='metadata';n.muted=true;n.playsInline=true;
+ n.onloadedmetadata=()=>end(n.videoWidth&&isFinite(n.duration)&&n.duration>.2?{f,u,d:n.duration,a:0,b:n.duration,w:n.videoWidth,h:n.videoHeight}:null);n.onerror=()=>end(null);n.src=u});
+const setD=()=>{D=off(CL.length);lenMsg();uiCut()};
+async function openFiles(fs,add){if(busy||!fs.length)return;const m=$('msg');halt();m.className='hint';m.textContent=fs.length>1?'جاري فتح المقاطع…':'جاري فتح الفيديو…';$('save').disabled=true;const ok=[];for(const f of fs.slice(0,12)){const c=await probe(f);if(c)ok.push(c)}
+ if(!ok.length){$('save').disabled=!CL.length;m.className='hint err';m.textContent='ما قدرت أفتح هذا الفيديو. جرّب تحفظه من تطبيق الصور بصيغة MP4 وارفعه مرة ثانية.';return}
+ if(!add){CL.forEach(c=>URL.revokeObjectURL(c.u));CL=[];CI=0}const at=off(CL.length);CL.push(...ok);
+ if(!v){v=document.createElement('video');v.playsInline=true;v.preload='auto';v.onpause=v.onseeked=()=>{if(!busy&&!swp)tick()};v.onended=()=>{if(busy||!PL)return;if(CI<CL.length-1)nextClip();else{PL=false;tick()}}}
+ if(!add){if(ST.done[ST.dep])wipe();D=off(CL.length);v.muted=true;await load(0);try{await Promise.race([v.play(),new Promise(r=>setTimeout(r,2500))])}catch(_){}v.pause();v.muted=false;swp=false}
+ document.body.classList.remove('nov');$('ctl').hidden=false;$('upT').textContent='غيّر الفيديو';setD();if(ok.length<fs.length)$('msg').textContent='انفتح '+ok.length+' من '+fs.length+'. '+$('msg').textContent;
+ if(add)await seekTo(at+.01);else await scan();uiCut();tick();$('save').disabled=false}
+$('file').onchange=e=>{const f=[...e.target.files];e.target.value='';openFiles(f)};
+$('addF').onchange=e=>{const f=[...e.target.files];e.target.value='';openFiles(f,true)};
+$('play').onclick=async()=>{if(!v||swp)return;if(PL){halt();tick();return}PL=true;const id=++job;if(now()>=D-.1)await seekTo(0);if(id!==job)return;try{await v.play();tick()}catch(_){PL=false;tick()}};
+$('seek').oninput=e=>{if(v){halt();seekTo(e.target.value/1000*D).then(()=>{uiCut();tick()})}};
+/* القص والمقاطع */
+$('cutB').onclick=()=>{const o=$('cut').hidden;$('cut').hidden=!o;$('cutB').setAttribute('aria-expanded',o);uiCut()};
+function uiCut(){const can=canExact();$('cutB').hidden=!can;if(!can)$('cut').hidden=true;if(!CL.length)return;const c=CL[CI];
+ $('clips').replaceChildren(...CL.map((c,i)=>{const b=document.createElement('button');b.textContent=(CL.length>1?'مقطع '+(i+1)+' · ':'المدة ')+mm(c.b-c.a);b.setAttribute('aria-pressed',i===CI);b.onclick=()=>{halt();seekTo(off(i)).then(()=>{uiCut();tick()})};return b}));
+ $('cutH').textContent=(CL.length>1?'مقطع '+(CI+1)+': ':'')+'حرّك الشريط للمكان اللي تبيه، ثم اضغط:';$('cutR').hidden=c.a<.01&&c.b>c.d-.01;$('cutU').hidden=!CI;$('cutX').hidden=CL.length<2}
+const cutDone=async t=>{setD();await seekTo(t);uiCut();tick()};
+$('cutA').onclick=()=>{if(swp)return;halt();const c=CL[CI],x=v.currentTime;if(c.b-x<1){alert('لازم يبقى من المقطع ثانية على الأقل.');return}c.a=Math.max(0,x);cutDone(off(CI))};
+$('cutZ').onclick=()=>{if(swp)return;halt();const c=CL[CI],x=v.currentTime;if(x-c.a<1){alert('لازم يبقى من المقطع ثانية على الأقل.');return}c.b=Math.min(c.d,x);cutDone(off(CI)+c.b-c.a-.05)};
+$('cutR').onclick=()=>{halt();const c=CL[CI];c.a=0;c.b=c.d;cutDone(off(CI))};
+$('cutU').onclick=()=>{if(swp||!CI)return;halt();const i=CI;[CL[i-1],CL[i]]=[CL[i],CL[i-1]];CI=i-1;cutDone(off(i-1))};
+$('cutX').onclick=async()=>{if(swp||CL.length<2||!confirm('تشيل مقطع '+(CI+1)+' من الفيديو؟ الأصل يبقى في جوالك.'))return;halt();const [c]=CL.splice(CI,1);const i=Math.min(CI,CL.length-1);D=off(CL.length);swp=true;await load(i);URL.revokeObjectURL(c.u);cutDone(off(i))};
+// البطاقة تنسحب بالإصبع فوق وتحت، أو بالأزرار
+const inCard=t=>t<CARD-.4||phTimes(D).some(a=>t>a+.3&&t<a+PHS-.3);let gT=0;
+function moveTo(y){ST.y=Math.round(Math.min(YMAX,Math.max(YMIN,y)));if(PL)halt();guide=performance.now()+1500;clearTimeout(gT);gT=setTimeout(()=>{if(!busy){store();draw(shown())}},1550);draw(shown())}
+const shown=()=>v&&inCard(now())?undefined:1;
+const resize=d=>{ST.z=Math.round(Math.min(ZMAX,Math.max(ZMIN,ST.z+d))*100)/100;$('sm').disabled=ST.z<=ZMIN;$('lg').disabled=ST.z>=ZMAX;if(d){moveTo(ST.y)}};$('sm').onclick=()=>resize(-.05);$('lg').onclick=()=>resize(.05);
+$('sec').value=CARD;$('sec').onfocus=e=>e.target.select();$('sec').oninput=e=>{const n=parseInt(en(e.target.value),10);if(n>=3&&n<=15){CARD=ST.sec=n;store();lenMsg();draw()}};
+$('sec').onblur=e=>{const n=parseInt(en(e.target.value),10);if(n>0&&(n<3||n>15)){CARD=ST.sec=Math.min(15,Math.max(3,n));store();lenMsg();draw()}e.target.value=CARD};$('sec').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+const lenMsg=()=>{if(!v||!CL.length)return;const low=CL.find(c=>Math.min(c.w,c.h)<1000);$('msg').textContent=(CL.length>1?CL.length+' مقاطع، والمدة ':'مدته ')+mm(D)+'، والأرقام تطلع '+(['ولا مرة','مرة','مرتين','3 مرات','4 مرات'][phTimes(D).length])+'.'+(low?' انتبه: الدقة '+low.w+'×'+low.h+'، أقل من 1080. إذا عندك النسخة الأصلية ارفعها، تطلع أوضح.':'')};
+$('tuneB').onclick=()=>{const o=$('tune').hidden;$('tune').hidden=!o;$('tuneB').setAttribute('aria-expanded',o)};
+$('up').onclick=()=>moveTo(ST.y-50);$('dn').onclick=()=>moveTo(ST.y+50);
+let dy=null;cv.onpointerdown=e=>{dy={y:e.clientY,s:ST.y};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dy||busy)return;const d=(e.clientY-dy.y)*H/cv.getBoundingClientRect().height;if(dy.on||Math.abs(d)>14){dy.on=1;moveTo(dy.s+d)}};cv.onpointerup=cv.onpointercancel=()=>{dy=null};
+$('toCard').onclick=()=>{if(v){halt();seekTo(Math.min(1,D/2)).then(()=>{uiCut();tick()})}};
+$('toPh').onclick=()=>{const a=phTimes(D);if(!v||!a.length)return;halt();const nx=a.find(x=>x+1>now()+.2);seekTo((nx===undefined?a[0]:nx)+1).then(()=>{uiCut();tick()})};
+/* الخانات */
+const OT={};const partsOf=s=>String(s||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean);
+function fill(id,list,on,cb){const k=$(id),key=list.join('|');if(k.dataset.k!==key){k.dataset.k=key;k.replaceChildren(...list.map(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;return b}));k.scrollLeft=0}
+ [...k.children].forEach((b,i)=>{const n=list[i];b.setAttribute('aria-pressed',!!on(n));b.onclick=()=>{cb(n);if(v)draw(shown())}})}
+function ui(){const d=ST.dep,sale=d==='sale',f=ST.f[d];document.querySelectorAll('#dep button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+ document.querySelectorAll('[data-f]').forEach(i=>i.value=f[i.dataset.f]||'');$('licB').hidden=!sale;$('priceH').hidden=!sale;$('ph').value=ST.ph[d];$('phL').textContent=sale?'أرقام المبيعات':'أرقام الإيجار';
+ document.querySelectorAll('#per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===(f.per||'سنوي')));document.querySelectorAll('#tone button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ST.tone));
+ // «غيره» تفتح خانة الكتابة، والباقي ضغطة
+ const line=(id,k,list,name)=>{const other=!!f[k]&&!list.includes(f[k]);fill(id,[...list,name],n=>n===name?other||OT[k]:!OT[k]&&f[k]===n,n=>{OT[k]=n===name;if(OT[k]){if(!other)f[k]=''}else f[k]=n;ui();store();if(OT[k])$('f_'+k).focus()});$('f_'+k).hidden=!(other||OT[k])};
+ line('kinds','kind',KINDS[d],'غيره');line('dists','dist',[...new Set([...ST.rec[d],...DISTS[d]])].slice(0,8),'حي ثاني');
+ const ps=partsOf(f.more),odd=ps.some(p=>!PARTS.includes(p));fill('parts',[...PARTS,'غيره'],n=>n==='غيره'?odd||OT.more:ps.includes(n),n=>{if(n==='غيره'){OT.more=!OT.more;ui();if(OT.more)$('f_more').focus();return}const p=partsOf(f.more);f.more=(p.includes(n)?p.filter(x=>x!==n):[...p,n]).join('، ');ui();store()});$('f_more').hidden=!(odd||OT.more);
+ $('priceL').textContent=sale?'السعر':f.per==='شهري'?'الإيجار الشهري':'الإيجار السنوي';$('per').hidden=sale;
+ $('rentB').hidden=sale;$('monB').hidden=f.per==='شهري';document.querySelectorAll('#mon button').forEach(b=>b.setAttribute('aria-pressed',f.mon===b.dataset.m));
+ $('logoX').hidden=!ST.logo;document.querySelectorAll('#lgc button').forEach(b=>b.setAttribute('aria-pressed',!ST.logo&&b.dataset.l===ST.lgc));draw()}
+document.querySelectorAll('#lgc button').forEach(b=>b.onclick=()=>{ST.lgc=b.dataset.l;ST.logo='';store();setLogo()});
+document.querySelectorAll('#dep button').forEach(b=>b.onclick=()=>{ST.dep=b.dataset.d;for(const k in OT)delete OT[k];store();ui()});
+document.querySelectorAll('#per button').forEach(b=>b.onclick=()=>{ST.f.rent.per=b.dataset.p;store();ui()});
+document.querySelectorAll('#mon button').forEach(b=>b.onclick=()=>{const f=ST.f.rent;f.mon=f.mon===b.dataset.m?'':b.dataset.m;store();ui();draw(shown())});
+const wipe=()=>{const f=ST.f[ST.dep];ST.f[ST.dep]={per:f.per};for(const k in OT)delete OT[k];delete ST.done[ST.dep];store();ui()};$('wipe').onclick=()=>{if(confirm('تمسح معلومات العقار؟'))wipe()};
+document.querySelectorAll('#tone button').forEach(b=>b.onclick=()=>{ST.tone=b.dataset.t;store();ui()});
+document.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{ST.f[ST.dep][i.dataset.f]=i.value;store();draw(v&&v.paused&&i.dataset.f!=='no'?shown():undefined)});
+// وقت الكتابة المعاينة ما تزاحم الكيبورد
+const ty=t=>t&&t.matches&&t.closest('#right')&&t.matches('textarea,input:not([type=file])');document.addEventListener('focusin',e=>document.body.classList.toggle('typing',!!ty(e.target)));document.addEventListener('focusout',e=>{document.body.classList.remove('typing');if(ty(e.target)&&['dist','more','kind'].includes(e.target.dataset.f))setTimeout(ui,150)});
+$('ph').oninput=e=>{ST.ph[ST.dep]=e.target.value;store();draw()};
+const setLogo=()=>{if(!ST.logo){logoI=null;return ui()}const i=new Image();i.onload=()=>{logoI=i;ui()};i.onerror=()=>{ST.logo='';logoI=null;ui()};i.src=ST.logo};
+$('logoF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const iw=i.width||600,ih=i.height||400,k=Math.min(1,840/iw,840/ih),c=document.createElement('canvas');c.width=iw*k;c.height=ih*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ST.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);store();setLogo()};i.onerror=()=>alert('ما قدرت أقرأ صورة الشعار. جرّب PNG.');i.src=u};
+$('logoX').onclick=()=>{ST.logo='';store();setLogo()};
+/* الحفظ الدقيق: يقرأ الفيديو لقطة لقطة، يرسم فوقها، ويكتب ملف MP4. الصوت ينتقل مثل ما هو بدون ضغط ثاني */
+const canExact=()=>!!(window.VideoEncoder&&window.VideoDecoder&&window.VideoFrame&&window.EncodedVideoChunk);
+const fcc=(d,p)=>String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3));
+function kids(d,s,e){const a=[];while(s+8<=e){let n=d.getUint32(s),h=8;const t=fcc(d,s+4);if(n===1){n=d.getUint32(s+8)*4294967296+d.getUint32(s+12);h=16}else if(!n)n=e-s;if(n<h||s+n>e)break;a.push({t,s:s+h,e:s+n});s+=n}return a}
+const kid=(d,b,...p)=>{for(const t of p){b=b&&kids(d,b.s,b.e).find(x=>x.t===t)}return b};
+// يقرأ فهرس الفيديو (moov) بدون ما يحمّل الملف كله
+async function readMovie(file){let p=0,mv=null;while(p+8<=file.size){const h=new DataView(await file.slice(p,p+16).arrayBuffer());let n=h.getUint32(0),k=8;const t=fcc(h,4);if(n===1&&h.byteLength>=16){n=h.getUint32(8)*4294967296+h.getUint32(12);k=16}else if(!n)n=file.size-p;if(n<k)break;if(t==='moov'){mv=[p+k,p+n];break}p+=n}
+ if(!mv)throw new Error('no moov');const d=new DataView(await file.slice(...mv).arrayBuffer()),root={s:0,e:d.byteLength};if(kid(d,root,'mvex'))throw new Error('fragmented');
+ const mh=kid(d,root,'mvhd'),mts=d.getUint32(mh.s+(d.getUint8(mh.s)?20:12)),out=[];
+ for(const tr of kids(d,0,d.byteLength).filter(b=>b.t==='trak')){const md=kid(d,tr,'mdia'),kind=fcc(d,kid(d,md,'hdlr').s+8),st=kid(d,md,'minf','stbl');if(!/vide|soun/.test(kind)||!st)continue;
+  const hd=kid(d,md,'mdhd'),ts=d.getUint32(hd.s+(d.getUint8(hd.s)?20:12)),tk=kid(d,tr,'tkhd'),m=tk.s+(d.getUint8(tk.s)?52:40),mx=[0,4,12,16].map(o=>d.getInt32(m+o)/65536);
+  const sd=kid(d,st,'stsd'),en=kids(d,sd.s+8,sd.e);if(!en.length)continue;
+  const sz=kid(d,st,'stsz'),fx=d.getUint32(sz.s+4),n=d.getUint32(sz.s+8);if(!n)continue;const size=new Uint32Array(n),off=new Float64Array(n),dts=new Float64Array(n),dur=new Uint32Array(n),cts=new Float64Array(n);let key=null;
+  for(let i=0;i<n;i++)size[i]=fx||d.getUint32(sz.s+12+i*4);
+  {const b=kid(d,st,'stts'),c=d.getUint32(b.s+4);let i=0,t=0;for(let j=0;j<c;j++){const k=d.getUint32(b.s+8+j*8),q=d.getUint32(b.s+12+j*8);for(let x=0;x<k&&i<n;x++){dts[i]=t;dur[i++]=q;t+=q}}}
+  {const b=kid(d,st,'ctts');if(b){const c=d.getUint32(b.s+4);let i=0;for(let j=0;j<c;j++){const k=d.getUint32(b.s+8+j*8),q=d.getInt32(b.s+12+j*8);for(let x=0;x<k&&i<n;x++)cts[i++]=q}}}
+  {const b=kid(d,st,'stss');if(b){key=new Uint8Array(n);const c=d.getUint32(b.s+4);for(let j=0;j<c;j++){const k=d.getUint32(b.s+8+j*4)-1;if(k<n)key[k]=1}}}
+  {const b=kid(d,st,'stsc'),c=d.getUint32(b.s+4),o4=kid(d,st,'stco'),co=o4||kid(d,st,'co64'),cn=d.getUint32(co.s+4);let i=0,j=0;for(let k=1;k<=cn&&i<n;k++){while(j+1<c&&d.getUint32(b.s+8+(j+1)*12)<=k)j++;let q=o4?d.getUint32(co.s+4+k*4):d.getUint32(co.s+k*8)*4294967296+d.getUint32(co.s+4+k*8);for(let x=d.getUint32(b.s+12+j*12);x>0&&i<n;x--){off[i]=q;q+=size[i++]}}if(i<n)throw new Error('chunks')}
+  // قص البداية والنهاية المكتوب داخل الملف نفسه
+  let empty=0,med=0,len=1/0;{const b=kid(d,tr,'edts','elst');if(b){const v1=d.getUint8(b.s),c=d.getUint32(b.s+4),z=v1?20:12;let got=0;for(let j=0;j<c;j++){const p=b.s+8+j*z,du=v1?d.getUint32(p)*4294967296+d.getUint32(p+4):d.getUint32(p),mt=v1?d.getInt32(p+8)*4294967296+d.getUint32(p+12):d.getInt32(p+4),rt=d.getInt32(p+z-4);if(mt<0){if(!got)empty+=du/mts;continue}if(got++||rt!==65536)throw new Error('edits');med=mt/ts;if(du)len=du/mts}}}
+  out.push({kind,ts,mx,en,d,n,size,off,dts,dur,cts,key,sh:empty-med,from:empty,to:empty+len,at(i){return(dts[i]+cts[i])/ts+empty-med}})}
+ return out}
+function codecOf(t){const d=t.d,e=t.en[0],k=kids(d,e.s+78,e.e),hx=n=>n.toString(16).padStart(2,'0'),a=k.find(b=>b.t==='avcC'),h=k.find(b=>b.t==='hvcC'),raw=b=>new Uint8Array(d.buffer.slice(b.s,b.e));
+ if(a)return{codec:'avc1.'+[1,2,3].map(i=>hx(d.getUint8(a.s+i))).join(''),description:raw(a)};
+ if(h){const b1=d.getUint8(h.s+1);let c=d.getUint32(h.s+2),r=0;for(let i=0;i<32;i++){r=(r<<1|c&1)>>>0;c>>>=1}let cs=[];for(let i=0;i<6;i++)cs.push(d.getUint8(h.s+6+i));while(cs.length&&!cs[cs.length-1])cs.pop();
+  return{codec:'hvc1.'+['','A','B','C'][b1>>6]+(b1&31)+'.'+r.toString(16)+'.'+(b1&32?'H':'L')+d.getUint8(h.s+12)+cs.map(x=>'.'+x.toString(16)).join(''),description:raw(h)}}
+ throw new Error('codec '+e.t)}
+// وصف الصوت AAC من ملفات آيفون أو أندرويد
+function aacOf(t){const d=t.d,e=t.en[0];if(e.t!=='mp4a')return null;const v=d.getUint16(e.s+8);let ch=d.getUint16(e.s+16),rate=d.getUint32(e.s+24)/65536,p=e.s+28+(v===1?16:v===2?36:0);if(v===2){rate=d.getFloat64(e.s+32);ch=d.getUint32(e.s+40)}
+ let b=kids(d,p,e.e),w=b.find(x=>x.t==='wave');if(w)b=kids(d,w.s,w.e);const s=b.find(x=>x.t==='esds');if(!s)return null;let q=s.s+4;const len=()=>{let n=0,c;do{c=d.getUint8(q++);n=n<<7|c&127}while(c&128);return n};
+ if(d.getUint8(q++)!==3)return null;len();q+=2;const f=d.getUint8(q++);if(f&128)q+=2;if(f&64)q+=1+d.getUint8(q);if(f&32)q+=2;if(d.getUint8(q++)!==4)return null;len();if(d.getUint8(q)!==0x40)return null;q+=13;let asc=null;if(d.getUint8(q++)===5){const n=len();asc=new Uint8Array(d.buffer.slice(q,q+n))}if(!asc)return null;
+ return{ch:Math.min(ch,2)||2,rate,asc,esds:new Uint8Array(d.buffer.slice(s.s,s.e))}}
+/* كتابة MP4 */
+const u16=n=>[n>>8&255,n&255],u32=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255],st4=s=>[...s].map(c=>c.charCodeAt(0)),zz=n=>new Array(n).fill(0);
+const box=(t,...p)=>{let n=8;for(const x of p)n+=x.length;const o=new Uint8Array(n);o.set(u32(n));o.set(st4(t),4);let k=8;for(const x of p){o.set(x,k);k+=x.length}return o};
+const tab=a=>{const o=new Uint8Array(a.length*4),d=new DataView(o.buffer);a.forEach((x,i)=>d.setUint32(i*4,x>>>0));return o};
+const runs=a=>{const r=[];for(const x of a)if(r.length&&r[r.length-1]===x)r[r.length-2]++;else r.push(1,x);return[r.length/2,...r]};
+const MX=[65536,0,0,0,65536,0,0,0,0x40000000];
+// t: id, ts, durs, sizes, keys, cts, chunks[{n,o}], entry, elst[[مدة, بداية]], w, h
+function trakBox(t){const md=t.durs.reduce((a,b)=>a+b,0),mvd=t.elst.reduce((a,b)=>a+b[0],0),vid=!!t.w,sc=[];t.chunks.forEach((c,i)=>{if(!sc.length||sc[sc.length-2]!==c.n)sc.push(i+1,c.n,1)});
+ return box('trak',box('tkhd',u32(3),tab([0,0,t.id,0,mvd,0,0]),u16(0),u16(0),u16(vid?0:256),u16(0),tab(MX),tab([(t.w||0)*65536,(t.h||0)*65536])),
+  box('edts',box('elst',u32(0),tab([t.elst.length,...t.elst.flatMap(e=>[e[0],e[1],65536])]))),
+  box('mdia',box('mdhd',u32(0),tab([0,0,t.ts,md]),u16(0x55C4),u16(0)),box('hdlr',tab([0,0]),st4(vid?'vide':'soun'),zz(12),st4(vid?'Video':'Sound'),[0]),
+   box('minf',vid?box('vmhd',u32(1),zz(8)):box('smhd',zz(8)),box('dinf',box('dref',tab([0,1]),box('url ',u32(1)))),
+    box('stbl',box('stsd',tab([0,1]),t.entry),box('stts',u32(0),tab(runs(t.durs))),...(t.cts&&t.cts.some(Boolean)?[box('ctts',u32(0),tab(runs(t.cts)))]:[]),...(vid?[]:[box('sgpd',u32(0x1000000),st4('roll'),tab([2,1]),u16(65535)),box('sbgp',u32(0),st4('roll'),tab([1,t.sizes.length,1]))]),...(t.keys?[box('stss',u32(0),tab([t.keys.length,...t.keys]))]:[]),
+     box('stsc',u32(0),tab([sc.length/3,...sc])),box('stsz',tab([0,0,t.sizes.length]),tab(t.sizes)),box('stco',tab([0,t.chunks.length]),tab(t.chunks.map(c=>c.o)))))))}
+// ألوان الفيديو العادية. ما نعتمد على وصف المتصفح، لأن سفاري يكتبه غلط وتطلع الصورة باهتة
+const colr=()=>box('colr',st4('nclx'),u16(1),u16(1),u16(1),[0]);
+let FR=null; // اللقطة اللي تنرسم وقت الحفظ بدل المعاينة
+// وصف AAC لصوت رمّزناه من جديد
+const esdsOf=a=>new Uint8Array([0,0,0,0,3,23+a.length,0,0,0,4,15+a.length,0x40,0x15,0,0,0,...u32(192e3),...u32(192e3),5,a.length,...a,6,1,2]);
+/* clips: [{f, a, b}] ملف وبدايته ونهايته بالثواني. تنلصق ورا بعض */
+async function exactSave(clips,onP,stopped){
+ const stopE=()=>new Error('stop'),C=[];let base=0;
+ for(const c of clips){const tr=await readMovie(c.f),vt=tr.find(t=>t.kind==='vide'),auds=tr.filter(t=>t.kind==='soun');if(!vt)throw new Error('no video');
+  let at=null,ac=null;for(const t of auds)if(ac=aacOf(t)){at=t;break}if(auds.length&&!at)throw new Error('audio '+auds[0].en[0].t);
+  const [a,b,d,e]=vt.mx,rot=[[1,0,0,1],[0,1,-1,0],[-1,0,0,-1],[0,-1,1,0]].findIndex(m=>m.every((x,i)=>Math.abs(x-[a,b,d,e][i])<.01));if(rot<0)throw new Error('matrix');
+  const e0=vt.en[0].s;let dc=null;try{dc={...codecOf(vt),codedWidth:vt.d.getUint16(e0+24),codedHeight:vt.d.getUint16(e0+26)};if(!(await VideoDecoder.isConfigSupported(dc)).supported)dc=null}catch(_){dc=null}
+  // اللقطات المطلوبة: من أقرب لقطة كاملة قبل البداية، وتسجيل ٦٠ ينزل ٣٠
+  const from=Math.max(c.a,vt.from),to=Math.min(c.b,vt.to);let i0=0,i1=vt.n,l=-1;const want=[];for(let i=0;i<vt.n;i++){if((!vt.key||vt.key[i])&&vt.at(i)<=from+.002)i0=i;if(vt.dts[i]/vt.ts+vt.sh>to+.3){i1=i;break}}
+  const pt=[];for(let i=i0;i<i1;i++){const t=vt.at(i);if(t>=from-.002&&t<to-.001)pt.push(t)}pt.sort((x,y)=>x-y);for(const t of pt)if(l<0||t-l>=.022){l=t;want.push(t)}
+  if(!want.length)throw new Error('empty clip');C.push({f:c.f,a:c.a,from,to,len:c.b-c.a,base,vt,at,ac,rot,dc,i0,i1,want});base+=c.b-c.a}
+ // أصوات مختلفة ومتصفح ما يقدر يجمعها: نقول له من البداية
+ const z=C.find(c=>c.ac);if(z&&C.some(c=>!c.ac||c.at.ts!==z.at.ts||c.ac.asc.join()!==z.ac.asc.join())&&!(window.AudioDecoder&&window.AudioEncoder))throw new Error('mix audio');
+ let ecfg=null;for(const codec of ['avc1.640028','avc1.4d0028','avc1.420028','avc1.42e01f'])for(const x of [{bitrateMode:'variable',latencyMode:'quality'},{}]){if(ecfg)break;const q={codec,width:W,height:H,bitrate:base>90?8e6:10e6,framerate:30,avc:{format:'avc'},...x};try{const s=await VideoEncoder.isConfigSupported(q);if(s.supported)ecfg=q}catch(_){}}
+ if(!ecfg)throw new Error('encode');
+ ecfg.bitrate=Math.round(ecfg.bitrate*await tuneRate(ecfg));if(stopped())throw stopE();
+ const FT=90000,S={pts:[],sizes:[],keys:[]},groups=[];let cur=null,desc=null,err=null,last=-1,lastKey=-9,used=0,dec=null;
+ const enc=new VideoEncoder({error:x=>{err=err||x},output:(k,m)=>{if(m&&m.decoderConfig){if(m.decoderConfig.description&&!desc){const q=m.decoderConfig.description;desc=ArrayBuffer.isView(q)?new Uint8Array(q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength)):new Uint8Array(q.slice(0))}}
+  const u=new Uint8Array(k.byteLength);k.copyTo(u);const g=Math.floor(k.timestamp/1e6);if(!cur||g>cur.g){if(cur)cur.p=[new Blob(cur.p)];cur={g,p:[],n:0,len:0};groups.push(cur)}cur.p.push(u);cur.n++;cur.len+=u.length;S.sizes.push(u.length);S.pts.push(Math.round(k.timestamp*FT/1e6));if(k.type==='key')S.keys.push(S.sizes.length)}});
+ const nap=()=>new Promise(r=>setTimeout(r,2)),chk=()=>{if(err)throw err;if(stopped())throw stopE()};
+ // يقرأ من الملف قطعة قطعة، فما تمتلي ذاكرة الجوال
+ const reader=f=>{let buf=null,bs=0;return async(o,n)=>{if(!buf||o<bs||o+n>bs+buf.byteLength){bs=o;buf=await f.slice(o,o+Math.max(n,4194304)).arrayBuffer()}return new Uint8Array(buf,o-bs,n)}};
+ try{enc.configure(ecfg);const all=C.reduce((s,c)=>s+c.i1-c.i0,0);let fed=0;
+  // يرسم لقطة ويرسلها للملف
+  const put=(img,c,t,w,h,rot)=>{let g=Math.max(0,c.base+t-c.a);if(!used&&g<.12)g=0;if(used&&g-last<.004)return;last=g;used++;FR={f:img,rot,w:rot%2?h:w,h:rot%2?w:h};try{draw(g);const o=new VideoFrame(cv,{timestamp:Math.round(g*1e6),alpha:'discard'}),kf=g-lastKey>=2;if(kf)lastKey=g;enc.encode(o,{keyFrame:kf});o.close()}finally{FR=null}};
+  for(const c of C){const {vt,rot,want}=c,us=want.map(t=>Math.round(t*1e6)),idx=new Map(us.map((u,i)=>[u,i])),held=new Map();let nx=0,got=0,bad=null;
+   // سفاري يطلّع اللقطات بغير ترتيبها، فنرتبها قبل الرسم
+   const flushH=all=>{while(nx<want.length){const f=held.get(nx);if(f){held.delete(nx);try{put(f,c,want[nx],f.displayWidth,f.displayHeight,rot);got++}finally{f.close()}nx++}else if(held.size>(all?0:10))nx++;else break}};
+   if(c.dc&&!noDec)try{dec=new VideoDecoder({error:x=>{bad=bad||x},output:f=>{const i=idx.get(f.timestamp);if(err||bad||i===undefined||i<nx){f.close();return}held.set(i,f);try{flushH()}catch(x){err=err||x}}});
+    dec.configure({...c.dc,optimizeForLatency:false});const read=reader(c.f);
+    for(let i=c.i0;i<c.i1&&!bad;i++){chk();while(!bad&&(dec.decodeQueueSize>6||enc.encodeQueueSize>4)){await nap();chk()}if(bad)break;
+     dec.decode(new EncodedVideoChunk({type:!vt.key||vt.key[i]?'key':'delta',timestamp:Math.round(vt.at(i)*1e6),data:await read(vt.off[i],vt.size[i])}));if(++fed%8===0)onP(Math.min(.98,fed/all))}
+    if(!bad)await dec.flush();chk();if(!bad)flushH(true)}catch(x){if(stopped()||err)throw err||x;bad=bad||x}
+   finally{for(const f of held.values())f.close();held.clear();if(dec&&dec.state!=='closed')dec.close()}
+   // ما قدر يفكه: يوقف على كل لقطة ناقصة ويرسمها. أبطأ، لكن ما يضيع شي
+   if(nx<want.length)await stepFrames(c,nx,(el,i)=>{put(el,c,want[i],el.videoWidth,el.videoHeight,0);got++;onP(Math.min(.98,(c.base+want[i]-c.a)/base))},async()=>{while(enc.encodeQueueSize>4){await nap();chk()}chk()});
+   if(got<want.length*.97)throw new Error('frames '+got+'/'+want.length)}
+  await enc.flush();chk();if(used<2||S.sizes.length!==used||!desc)throw new Error('frames '+used+'/'+S.sizes.length);
+  if(cur)cur.p=[new Blob(cur.p)];
+  const srt=[...S.pts].sort((x,y)=>x-y),n=srt.length,gap=Math.min(3600,(srt[n-1]-srt[0])/(n-1)),vEnd=(srt[n-1]+gap)/FT;let shift=0;srt.forEach((x,i)=>{shift=Math.max(shift,x-S.pts[i])});
+  const V={id:1,ts:FT,w:W,h:H,sizes:S.sizes,keys:S.keys,chunks:[],durs:srt.map((x,i)=>i<n-1?srt[i+1]-x:Math.round(gap)),cts:S.pts.map((x,i)=>x-srt[i]+shift),elst:[...(srt[0]>90?[[Math.round(srt[0]/90),-1]]:[]),[Math.round((vEnd-srt[0]/FT)*1000),shift]],
+   entry:box('avc1',zz(6),u16(1),zz(16),u16(W),u16(H),tab([0x480000,0x480000,0]),u16(1),zz(32),u16(24),u16(0xFFFF),box('avcC',desc),colr())};
+  const tracks=[V],ag=[];
+  if(C.some(c=>c.at)){let A=await copyAudio(C,vEnd,reader,ag);if(!A){ag.length=0;A=await mixAudio(C,vEnd,reader,ag,chk)}if(A)tracks.push(A)}
+  // الصوت والصورة جنب بعض كل ثانية، والفهرس أول الملف
+  const seq=[...groups.map(g=>({...g,T:V})),...ag.map(g=>({...g,T:tracks[1]}))].sort((x,y)=>x.g-y.g||(x.T===V?-1:1)),lay=o=>{for(const t of tracks)t.chunks=[];for(const g of seq){g.T.chunks.push({n:g.n,o});o+=g.len}return o};
+  const moov=()=>box('moov',box('mvhd',tab([0,0,0,1000,Math.round(vEnd*1000),65536]),u16(256),zz(10),tab(MX),zz(24),u32(3)),...tracks.map(trakBox)),ft=box('ftyp',st4('isom'),u32(512),st4('isomiso2avc1mp41'));
+  lay(0);const at0=ft.length+moov().length+8,tot=lay(at0)-at0;onP(1);
+  return new Blob([ft,moov(),new Uint8Array([...u32(tot+8),...st4('mdat')]),...seq.flatMap(g=>g.p)],{type:'video/mp4'})}
+ finally{FR=null;for(const x of [dec,enc])try{if(x&&x.state!=='closed')x.close()}catch(_){}}}
+// بعض المتصفحات تعطي جودة أقل من المطلوب. نجرب عليها صورة صعبة ثانية وحدة، ونعوّض الفرق
+let rateK=0,rateLog=[];
+async function tuneRate(cfg){if(rateK)return rateK;const k=document.createElement('canvas');k.width=W;k.height=H;const q=k.getContext('2d'),n=document.createElement('canvas');n.width=270;n.height=480;const m=n.getContext('2d'),im=m.createImageData(270,480);let r=7;for(let i=0;i<im.data.length;i+=4){r=(r*1103515245+12345)&0x7fffffff;const v=90+(r>>16)%90;im.data[i]=v;im.data[i+1]=v+8;im.data[i+2]=v-8;im.data[i+3]=255}m.putImageData(im,0,0);
+ const run=async br=>{let b=0,bad=false;const e=new VideoEncoder({output:o=>{b+=o.byteLength},error:()=>{bad=true}});e.configure({...cfg,bitrate:br});for(let i=0;i<30&&!bad;i++){q.drawImage(n,-(i*7%60),-(i*11%60),W+60,H+60);const o=new VideoFrame(k,{timestamp:Math.round(i*1e6/30),alpha:'discard'});e.encode(o,{keyFrame:!i});o.close();while(e.encodeQueueSize>4)await new Promise(r=>setTimeout(r,2))}await e.flush();e.close();return bad?0:b*8};
+ let f=1;try{for(let i=0;i<3;i++){const got=await run(cfg.bitrate*f);rateLog.push([Math.round(cfg.bitrate*f/1e5)/10,Math.round(got/1e5)/10]);if(!got||got>cfg.bitrate*.75||f>=5)break;f=Math.min(5,f*Math.max(1.5,cfg.bitrate/got))}}catch(_){}return rateK=f}
+let noDec=false;
+async function stepFrames(c,from,cb,wait){const n=document.createElement('video'),u=URL.createObjectURL(c.f);n.muted=true;n.playsInline=true;n.preload='auto';n.src=u;
+ try{if(n.readyState<2)await ev(n,'loadeddata',10000);if(n.readyState<2){try{await Promise.race([n.play(),new Promise(r=>setTimeout(r,3000))])}catch(_){}n.pause()}if(!n.videoWidth)throw new Error('open');
+  for(let i=from;i<c.want.length;i++){await wait();const g=(c.want[i+1]||c.want[i]+.033)-c.want[i],t=c.want[i]+Math.min(.008,g/3);if(Math.abs(n.currentTime-t)>.0005||n.readyState<2){const p=new Promise((r,j)=>{const T=setTimeout(()=>j(new Error('seek')),8000);n.onseeked=()=>{clearTimeout(T);r()}});n.currentTime=t;await p}cb(n,i)}}
+ finally{n.removeAttribute('src');n.load();URL.revokeObjectURL(u)}}
+const mp4a=(a,esds)=>box('mp4a',zz(6),u16(1),zz(8),u16(a.ch),u16(16),u32(0),u32(a.rate<65536?a.rate*65536:0),box('esds',esds));
+const putA=(ag,t,u)=>{const k=Math.max(0,Math.floor(t));let g=ag[ag.length-1];if(!g||k>g.g){g={g:k,p:[],n:0,len:0};ag.push(g)}g.p.push(u);g.n++;g.len+=u.length};
+const elstA=(f0,s0,end)=>[...(s0>.001?[[Math.round(s0*1000),-1]]:[]),[Math.round((end-s0)*1000),f0]];
+// ينقل الصوت الأصلي حرفيًا. يرجع null إذا المقاطع أصواتها مختلفة أو فيها فراغ
+async function copyAudio(C,vEnd,reader,ag){const z=C[0].ac,same=C.every(c=>c.ac&&c.at.ts===C[0].at.ts&&c.ac.ch===z.ch&&c.ac.asc.join()===z.asc.join());if(!same)return null;
+ const ts=C[0].at.ts,A={id:2,ts,sizes:[],durs:[],chunks:[],entry:mp4a(z,z.esds)};let pos=null,f0=0;
+ for(let j=0;j<C.length;j++){const c=C[j],t=c.at,read=reader(c.f),end=Math.min(j<C.length-1?c.base+c.len:vEnd,c.base+t.to-c.a);let first=true;
+  for(let i=0;i<t.n;i++){const x=t.at(i),du=t.dur[i]/ts,g=c.base+x-c.a;if(first&&(pos===null?x+du<Math.max(c.a,t.from)-.05:g<pos-du/2-1e-6))continue;if(g>=end-(j<C.length-1?du/2:0))break;
+   if(first){first=false;if(pos===null)pos=f0=g;else if(Math.abs(g-pos)>.03)return null}
+   putA(ag,pos,(await read(t.off[i],t.size[i])).slice());A.sizes.push(t.size[i]);A.durs.push(t.dur[i]);pos+=du}
+  if(pos===null||j<C.length-1&&pos<c.base+c.len-.04)return null}
+ const s0=Math.max(f0,0,C[0].at.from-C[0].a);A.elst=elstA(Math.round((s0-f0)*ts),s0,Math.min(pos,vEnd));return A}
+// كل متصفح يضيف فراغ بسيط أول الصوت. نقيسه بنبضة عشان ما يتأخر الصوت عن الصورة
+async function primeOf(cfg){let asc=null,pk=0,at=0,n=0,er=null;const q=[],bad=e=>{er=e},e=new AudioEncoder({error:bad,output:(k,m)=>{const x=m&&m.decoderConfig&&m.decoderConfig.description;if(x&&!asc)asc=x;const u=new Uint8Array(k.byteLength);k.copyTo(u);q.push(u)}});
+ try{e.configure(cfg);const N=16384,P=8192,u=new Float32Array(N*2);u[P]=u[P+N]=.9;const a=new AudioData({format:'f32-planar',sampleRate:cfg.sampleRate,numberOfFrames:N,numberOfChannels:2,timestamp:0,data:u});e.encode(a);a.close();await e.flush();e.close();
+  const d=new AudioDecoder({error:bad,output:a=>{const f=new Float32Array(a.numberOfFrames);a.copyTo(f,{planeIndex:0,format:'f32-planar'});for(let i=0;i<f.length;i++)if(Math.abs(f[i])>pk){pk=Math.abs(f[i]);at=n+i}n+=f.length;a.close()}});
+  d.configure({codec:cfg.codec,sampleRate:cfg.sampleRate,numberOfChannels:2,...(asc?{description:asc}:{})});q.forEach((u,i)=>d.decode(new EncodedAudioChunk({type:'key',timestamp:Math.round(i*1024/cfg.sampleRate*1e6),data:u})));await d.flush();d.close();const r=at-P;return !er&&pk>.05&&r>=0&&r<5000?r:0}catch(_){return 0}}
+// أصوات مختلفة، أو مقطع بدون صوت: تنجمع بجودة عالية
+async function mixAudio(C,vEnd,reader,ag,chk){if(!window.AudioDecoder||!window.AudioEncoder||!window.OfflineAudioContext)throw new Error('mix audio');
+ const R=48000,ox=new OfflineAudioContext(2,Math.ceil(vEnd*R),R);
+ for(const c of C){if(!c.at)continue;const t=c.at,read=reader(c.f),lo=Math.max(c.a,t.from),hi=Math.min(c.b||1/0,t.to,c.a+c.len);let buf=null,er=null,rate=0,x0=null,ps=[];
+  const d=new AudioDecoder({error:e=>{er=er||e},output:a=>{const ch=[];for(let k=0;k<Math.min(2,a.numberOfChannels);k++){const u=new Float32Array(a.numberOfFrames);a.copyTo(u,{planeIndex:k,format:'f32-planar'});ch.push(u)}rate=a.sampleRate;if(x0===null)x0=a.timestamp/1e6;ps.push(ch);a.close()}});
+  d.configure({codec:'mp4a.40.'+((c.ac.asc[0]>>3)||2),sampleRate:c.ac.rate,numberOfChannels:c.ac.ch,description:c.ac.asc});
+  for(let i=0;i<t.n;i++){const x=t.at(i);if(x<lo-.1)continue;if(x>=hi)break;while(d.decodeQueueSize>40){await new Promise(r=>setTimeout(r,2));chk()}d.decode(new EncodedAudioChunk({type:'key',timestamp:Math.round((x+10)*1e6),duration:Math.round(t.dur[i]/t.ts*1e6),data:await read(t.off[i],t.size[i])}))}
+  await d.flush();d.close();if(er)throw er;chk();if(!ps.length)continue;x0-=10;const len=ps.reduce((s,p)=>s+p[0].length,0),ab=ox.createBuffer(ps[0].length,len,rate);ps[0].forEach((_,k)=>{let o=0;for(const p of ps){ab.copyToChannel(p[k]||p[0],k,o);o+=p[0].length}});
+  const sr=ox.createBufferSource();sr.buffer=ab;sr.connect(ox.destination);const skip=Math.max(0,lo-x0);sr.start(c.base+Math.max(lo,x0)-c.a,skip,hi-Math.max(lo,x0))}
+ const out=await ox.startRendering();chk();const cfg={codec:'mp4a.40.2',sampleRate:R,numberOfChannels:2,bitrate:192e3},ok=await AudioEncoder.isConfigSupported(cfg).catch(()=>null);if(!ok||!ok.supported)throw new Error('mix audio');
+ const pr=await primeOf(cfg);let asc=null,er=null,n=0;const A={id:2,ts:R,sizes:[],durs:[],chunks:[]},e=new AudioEncoder({error:x=>{er=er||x},output:(k,m)=>{const q=m&&m.decoderConfig&&m.decoderConfig.description;if(q&&!asc)asc=ArrayBuffer.isView(q)?new Uint8Array(q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength)):new Uint8Array(q.slice(0));const u=new Uint8Array(k.byteLength);k.copyTo(u);putA(ag,(n*1024-pr)/R,u);A.sizes.push(u.length);A.durs.push(1024);n++}});
+ e.configure(cfg);const pad=x=>{const y=new Float32Array(x.length+pr+1024);y.set(x);return y},l=pad(out.getChannelData(0)),r=pad(out.getChannelData(1));for(let o=0;o<l.length;o+=4096){const k=Math.min(4096,l.length-o),u=new Float32Array(k*2);u.set(l.subarray(o,o+k));u.set(r.subarray(o,o+k),k);const a=new AudioData({format:'f32-planar',sampleRate:R,numberOfFrames:k,numberOfChannels:2,timestamp:Math.round(o/R*1e6),data:u});e.encode(a);a.close();while(e.encodeQueueSize>30){await new Promise(r=>setTimeout(r,2));chk()}}
+ await e.flush();e.close();if(er)throw er;if(!asc)asc=new Uint8Array([0x11,0x90]);A.entry=mp4a({ch:2,rate:R},esdsOf(asc));A.elst=elstA(pr,0,Math.min((n*1024-pr)/R,vEnd));return A}
+const el=(t,p,x)=>{const n=document.createElement(t);Object.assign(n,p);if(x)n.append(...x);return n};
+const pop=(...k)=>{$('pop').replaceChildren(...k);$('pop').hidden=!k.length};
+const canLive=()=>!!(window.MediaRecorder&&cv.captureStream);
+const oops=(h,t,x)=>pop(el('h2',{textContent:h}),el('p',{textContent:t}),...(x||[]),el('button',{className:x?'':'go',textContent:x?'رجوع':'حسنًا',onclick:()=>pop()}));
+$('save').onclick=async()=>{if(!v||busy)return;const f=ST.f[ST.dep],sale=ST.dep==='sale';
+ if(sale&&!en(f.lic)&&!confirm('ترخيص الإعلان فاضي، وإعلان البيع لازم يكون عليه الترخيص. تكمل الحفظ بدونه؟')){$('f_lic').focus();return}
+ if(!canExact()){if(canLive())return liveSave();alert('هذا المتصفح ما يدعم حفظ الفيديو. افتح الموقع من سفاري أو كروم بآخر تحديث.');return}
+ if(going)await going;halt();busy=true;let stop=false,hid=document.hidden,lock=null,out=null;const pct=el('div',{id:'pct',textContent:'0%'}),pr=el('progress',{max:100,value:0}),onH=()=>{if(document.hidden)hid=true};
+ pop(el('h2',{textContent:'جاري الحفظ'}),pct,pr,el('p',{textContent:'خلّ الصفحة مفتوحة لين يخلص.'}),el('button',{textContent:'إلغاء',onclick:()=>{stop=true}}));
+ document.addEventListener('visibilitychange',onH);try{lock=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(_){}
+ try{out=await exactSave(CL,p=>{const n=Math.floor(p*100);if(pr.value!==n){pr.value=n;pct.textContent=n+'%'}},()=>stop)}
+ catch(e){if(stop)pop();else{console.warn('exactSave',e&&e.message||e);window.lastErr=String(e&&e.message||e);
+  if(hid)oops('توقف الحفظ','طلعت من الصفحة قبل ما يكمل. اضغط «حفظ الفيديو» مرة ثانية وخلّها مفتوحة.');
+  else if(canLive()&&CL.length===1&&CL[0].a<.01&&CL[0].b>CL[0].d-.01)oops('متصفحك ما قدر على الحفظ الدقيق','تقدر تحفظه بالطريقة الاحتياطية، لكن ممكن يقطع. جرّب أول تحدّث المتصفح.',[el('button',{className:'go',textContent:'احفظ بالطريقة الاحتياطية',onclick:()=>liveSave()})]);
+  else oops('ما كمل الحفظ',/mix audio/.test(window.lastErr)?'المقاطع أصواتها مختلفة، ومتصفحك ما يقدر يجمعها. استخدم مقاطع من نفس الجوال، أو حدّث المتصفح.':'حدّث المتصفح وجرّب مرة ثانية، أو جرّب مقطع ثاني.')}}
+ finally{busy=false;document.removeEventListener('visibilitychange',onH);try{lock&&lock.release()}catch(_){}if(v)seekTo(0).then(tick)}
+ if(out)result(out)};
+// الطريقة الاحتياطية: الفيديو يشتغل مرة كاملة وينسجل مع اللي فوقه
+async function liveSave(){if(!v||busy)return;
+ const mime=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ busy=true;let stop='',lock=null;const chunks=[],pct=el('div',{id:'pct',textContent:'0%'}),pr=el('progress',{max:100,value:0});
+ pop(el('h2',{textContent:'جاري الحفظ'}),pct,pr,el('p',{textContent:'يأخذ نفس مدة الفيديو ('+mm(D)+'). خلّ الصفحة مفتوحة والشاشة شغالة.'}),el('button',{textContent:'إلغاء',onclick:()=>{stop='x';v.pause();fin()}}));
+ let rec,fin;const hid=()=>{if(document.hidden&&busy){stop='h';fin()}};
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const res=AC.resume();
+  if(!v._s){v._s=AC.createMediaElementSource(v);v._g=AC.createGain();v._s.connect(v._g);v._g.connect(AC.destination)}
+  const dst=AC.createMediaStreamDestination();v._s.connect(dst);v._g.gain.value=0;v.muted=false;v.pause();await res;await seekTo(0);draw();
+  try{lock=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(_){}
+  const st=cv.captureStream(30);for(const t of dst.stream.getAudioTracks())st.addTrack(t);
+  rec=new MediaRecorder(st,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:8e6,audioBitsPerSecond:128e3});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const done=new Promise((r,j)=>{rec.onstop=r;rec.onerror=e=>j(e.error||e)});fin=()=>{if(rec.state!=='inactive')rec.stop()};
+  document.addEventListener('visibilitychange',hid);v.addEventListener('ended',fin,{once:true});rec.start(1000);await v.play();
+  const step=()=>{if(!busy||rec.state==='inactive')return;draw();const p=Math.min(99,Math.floor(v.currentTime/D*100));if(pr.value!==p){pr.value=p;pct.textContent=p+'%'}requestAnimationFrame(step)};step();
+  await done;v.removeEventListener('ended',fin);v.pause();v._s.disconnect(dst);st.getTracks().forEach(t=>t.stop());
+  if(stop==='x'){pop()}
+  else if(stop==='h'){pop(el('h2',{textContent:'توقف الحفظ'}),el('p',{textContent:'طلعت من الصفحة قبل ما يكمل. اضغط «حفظ الفيديو» مرة ثانية وخلّها مفتوحة.'}),el('button',{className:'go',textContent:'حسنًا',onclick:()=>pop()}))}
+  else result(new Blob(chunks,{type:(rec.mimeType||mime||'video/mp4').split(';')[0]}))}
+ catch(e){console.error(e);pop(el('h2',{textContent:'ما كمل الحفظ'}),el('p',{textContent:'صار خطأ من المتصفح. حدّث الصفحة وجرّب مرة ثانية، وإذا تكرر جرّب فيديو أقصر.'}),el('button',{className:'go',textContent:'حسنًا',onclick:()=>pop()}))}
+ finally{busy=false;document.removeEventListener('visibilitychange',hid);if(v&&v._g)v._g.gain.value=1;try{lock&&lock.release()}catch(_){}if(v)seekTo(0).then(tick)}}
+function result(b){const dd=ST.f[ST.dep].dist;ST.done[ST.dep]=1;if(dd)ST.rec[ST.dep]=[dd,...ST.rec[ST.dep].filter(x=>x!==dd)].slice(0,5);store();const u=URL.createObjectURL(b),ext=/webm/.test(b.type)?'webm':'mp4',no=en(ST.f[ST.dep].no).replace(/\D/g,''),name=`ufuq-${no||Date.now().toString(36)}.${ext}`,file=new File([b],name,{type:b.type}),vv=el('video',{src:u,controls:true,playsInline:true});window.lastOut=b;
+ const go=el('button',{className:'go',textContent:'حفظ في الجوال أو الجهاز',onclick:async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}const a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove()}});
+ pop(el('h2',{textContent:'الفيديو جاهز'}),el('p',{textContent:(b.size/1048576).toFixed(1)+' ميجا. شفه كامل قبل ما تنشره.'+(ext==='webm'?' ملاحظة: متصفحك حفظه بصيغة WebM، وبعض التطبيقات ما تقبلها.':'')}),vv,go,el('button',{textContent:'رجوع',onclick:()=>{pop();URL.revokeObjectURL(u)}}))}
+setLogo();resize(0);ui();
+if(document.fonts)Promise.all(['500 40px Alexandria','600 40px Alexandria','700 40px Alexandria','400 40px '+IBM,'500 40px '+IBM].map(f=>document.fonts.load(f,'اA1'))).then(()=>draw()).catch(()=>{});
+</script>
+</body>
+</html>
