@@ -40,7 +40,7 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;background:var(--
 .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.hd h2{margin:0}#wipe{border:0;background:none;color:var(--muted);font-weight:500;padding:9px 0}
 .strip{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.strip::-webkit-scrollbar{display:none}.strip button{flex:none}
 #xtra{margin-top:16px}.gap{margin:14px 0 0}.jump{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jump button{padding:9px 4px}.mv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mv button{padding:0;font-size:14px}#tune,#cut{display:grid;gap:8px;min-width:0}#cut .strip{margin:0;padding:2px 0}#cut .hint{margin:0}#cutM{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#cutM button{padding:9px 2px}[hidden]{display:none!important}#cutB[aria-expanded=true],#tuneB[aria-expanded=true]{background:var(--navy);color:#fff}.sec{display:flex;align-items:center;gap:8px;margin:0}.sec input{width:54px;min-height:40px;padding:4px;text-align:center;font-weight:600}#time{align-self:center}
-#upB{margin-top:12px}body:not(.nov) #upB{min-height:46px;border-width:1px;font-size:15px}
+#ups{display:grid;gap:8px;margin-top:12px}body:not(.nov) #ups{grid-auto-flow:column;grid-auto-columns:1fr}body:not(.nov) #ups .up{min-height:48px;border-width:1px;font-size:15px}.up[hidden]{display:none}
 .nov #info,.nov #more,.nov #bar{display:none}#cv{touch-action:none;cursor:ns-resize}
 @media(max-width:799px){.nov #left{display:none}body:not(.nov) #left{position:sticky;top:0;z-index:10;background:var(--bg);margin:-12px -12px 0;padding:10px 12px}body.typing #left{position:static!important}}
 #bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
@@ -62,13 +62,12 @@ progress{width:min(300px,78vw);height:10px;accent-color:var(--sand)}
   <div class="jump"><button id="play">تشغيل</button><div id="time"></div></div>
   <input type="range" id="seek" min="0" max="1000" value="0" aria-label="مكان الفيديو">
   <div class="jump"><button id="toCard">المعلومات</button><button id="toPh">الأرقام</button></div>
-  <button id="cutB" aria-expanded="false" aria-controls="cut">القص والمقاطع</button>
+  <button id="cutB" aria-expanded="false" aria-controls="cut">قص الفيديو</button>
   <div id="cut" hidden>
    <div class="strip" id="clips"></div>
    <p class="hint" id="cutH"></p>
    <div class="jump"><button id="cutA">ابدأ من هنا</button><button id="cutZ">وقّف هنا</button></div>
    <div class="row" id="cutM"><button id="cutR">رجّعه كامل</button><button id="cutU">قدّمه</button><button id="cutX">شيله</button></div>
-   <label class="up" style="margin-top:0"><span>أضف مقطع ثاني</span><input type="file" id="addF" accept="video/*" multiple aria-label="أضف مقطع ثاني"></label>
   </div>
   <button id="tuneB" aria-expanded="false" aria-controls="tune">ضبط البطاقة</button>
   <div id="tune" hidden>
@@ -80,7 +79,8 @@ progress{width:min(300px,78vw);height:10px;accent-color:var(--sand)}
 <div id="right">
  <section>
   <div class="two" id="dep"><button data-d="rent">إيجار</button><button data-d="sale">مبيعات</button></div>
-  <label class="up" id="upB"><span id="upT">اختر الفيديو</span><input type="file" id="file" accept="video/*" multiple aria-label="اختر الفيديو"></label>
+  <div id="ups"><label class="up" id="addB" hidden><span>أضف مقطع</span><input type="file" id="addF" accept="video/*" multiple aria-label="أضف مقطع ثاني"></label><label class="up" id="upB"><span id="upT">اختر الفيديو</span><input type="file" id="file" accept="video/*" multiple aria-label="اختر الفيديو"></label></div>
+  <p class="hint" id="oldB" hidden>القص وإضافة المقاطع ما يشتغلون في هذا المتصفح. افتح الصفحة من سفاري أو كروم، وإذا ما ضبط حدّث الجوال.</p>
   <p class="hint" id="msg" role="status">صفحة تجربة. يطلع عليه الشعار والمعلومات والأرقام لحالها.</p>
  </section>
  <section id="info">
@@ -206,14 +206,14 @@ async function openFiles(fs,add){if(busy||!fs.length)return;const m=$('msg');hal
  if(!v){v=document.createElement('video');v.playsInline=true;v.preload='auto';v.onpause=v.onseeked=()=>{if(!busy&&!swp)tick()};v.onended=()=>{if(busy||!PL)return;if(CI<CL.length-1)nextClip();else{PL=false;tick()}}}
  if(!add){if(ST.done[ST.dep])wipe();D=off(CL.length);v.muted=true;await load(0);try{await Promise.race([v.play(),new Promise(r=>setTimeout(r,2500))])}catch(_){}v.pause();v.muted=false;swp=false}
  document.body.classList.remove('nov');$('ctl').hidden=false;$('upT').textContent='غيّر الفيديو';setD();if(ok.length<fs.length)$('msg').textContent='انفتح '+ok.length+' من '+fs.length+'. '+$('msg').textContent;
- if(add)await seekTo(at+.01);else await scan();uiCut();tick();$('save').disabled=false}
+ if(add){if($('cut').hidden)$('cutB').click();await seekTo(at+.01)}else await scan();uiCut();tick();$('save').disabled=false}
 $('file').onchange=e=>{const f=[...e.target.files];e.target.value='';openFiles(f)};
 $('addF').onchange=e=>{const f=[...e.target.files];e.target.value='';openFiles(f,true)};
 $('play').onclick=async()=>{if(!v||swp)return;if(PL){halt();tick();return}PL=true;const id=++job;if(now()>=D-.1)await seekTo(0);if(id!==job)return;try{await v.play();tick()}catch(_){PL=false;tick()}};
 $('seek').oninput=e=>{if(v){halt();seekTo(e.target.value/1000*D).then(()=>{uiCut();tick()})}};
 /* القص والمقاطع */
 $('cutB').onclick=()=>{const o=$('cut').hidden;$('cut').hidden=!o;$('cutB').setAttribute('aria-expanded',o);uiCut()};
-function uiCut(){const can=canExact();$('cutB').hidden=!can;if(!can)$('cut').hidden=true;if(!CL.length)return;const c=CL[CI];
+function uiCut(){const can=canExact();$('cutB').hidden=!can;$('addB').hidden=!can||!CL.length;if(!can)$('cut').hidden=true;if(!CL.length)return;const c=CL[CI];
  $('clips').replaceChildren(...CL.map((c,i)=>{const b=document.createElement('button');b.textContent=(CL.length>1?'مقطع '+(i+1)+' · ':'المدة ')+mm(c.b-c.a);b.setAttribute('aria-pressed',i===CI);b.onclick=()=>{halt();seekTo(off(i)).then(()=>{uiCut();tick()})};return b}));
  $('cutH').textContent=(CL.length>1?'مقطع '+(CI+1)+': ':'')+'حرّك الشريط للمكان اللي تبيه، ثم اضغط:';$('cutR').hidden=c.a<.01&&c.b>c.d-.01;$('cutU').hidden=!CI;$('cutX').hidden=CL.length<2}
 const cutDone=async t=>{setD();await seekTo(t);uiCut();tick()};
@@ -264,6 +264,7 @@ $('logoF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return
 $('logoX').onclick=()=>{ST.logo='';store();setLogo()};
 /* الحفظ الدقيق: يقرأ الفيديو لقطة لقطة، يرسم فوقها، ويكتب ملف MP4. الصوت ينتقل مثل ما هو بدون ضغط ثاني */
 const canExact=()=>!!(window.VideoEncoder&&window.VideoDecoder&&window.VideoFrame&&window.EncodedVideoChunk);
+$('oldB').hidden=canExact();
 const fcc=(d,p)=>String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3));
 function kids(d,s,e){const a=[];while(s+8<=e){let n=d.getUint32(s),h=8;const t=fcc(d,s+4);if(n===1){n=d.getUint32(s+8)*4294967296+d.getUint32(s+12);h=16}else if(!n)n=e-s;if(n<h||s+n>e)break;a.push({t,s:s+h,e:s+n});s+=n}return a}
 const kid=(d,b,...p)=>{for(const t of p){b=b&&kids(d,b.s,b.e).find(x=>x.t===t)}return b};
@@ -319,17 +320,22 @@ async function exactSave(clips,onP,stopped){
  for(const c of clips){const tr=await readMovie(c.f),vt=tr.find(t=>t.kind==='vide'),auds=tr.filter(t=>t.kind==='soun');if(!vt)throw new Error('no video');
   let at=null,ac=null;for(const t of auds)if(ac=aacOf(t)){at=t;break}if(auds.length&&!at)throw new Error('audio '+auds[0].en[0].t);
   const [a,b,d,e]=vt.mx,rot=[[1,0,0,1],[0,1,-1,0],[-1,0,0,-1],[0,-1,1,0]].findIndex(m=>m.every((x,i)=>Math.abs(x-[a,b,d,e][i])<.01));if(rot<0)throw new Error('matrix');
-  const e0=vt.en[0].s;let dc=null;try{dc={...codecOf(vt),codedWidth:vt.d.getUint16(e0+24),codedHeight:vt.d.getUint16(e0+26)};if(!(await VideoDecoder.isConfigSupported(dc)).supported)dc=null}catch(_){dc=null}
-  // اللقطات المطلوبة: من أقرب لقطة كاملة قبل البداية، وتسجيل ٦٠ ينزل ٣٠
+  const e0=vt.en[0].s;let dc=null;try{const o={...codecOf(vt),codedWidth:vt.d.getUint16(e0+24),codedHeight:vt.d.getUint16(e0+26)};for(const x of [o.codec,o.codec.replace(/\.b0$/,'.B0'),o.codec.replace(/^hvc1/,'hev1').replace(/\.b0$/,'.B0')])if((await VideoDecoder.isConfigSupported({...o,codec:x})).supported){dc={...o,codec:x};break}}catch(_){dc=null}
+  // اللقطات المطلوبة: من أقرب لقطة كاملة قبل البداية، وبنفس فريمات التصوير لين ٦٠
   const from=Math.max(c.a,vt.from),to=Math.min(c.b,vt.to);let i0=0,i1=vt.n,l=-1;const want=[];for(let i=0;i<vt.n;i++){if((!vt.key||vt.key[i])&&vt.at(i)<=from+.002)i0=i;if(vt.dts[i]/vt.ts+vt.sh>to+.3){i1=i;break}}
-  const pt=[];for(let i=i0;i<i1;i++){const t=vt.at(i);if(t>=from-.002&&t<to-.001)pt.push(t)}pt.sort((x,y)=>x-y);for(const t of pt)if(l<0||t-l>=.022){l=t;want.push(t)}
+  const pt=[];for(let i=i0;i<i1;i++){const t=vt.at(i);if(t>=from-.002&&t<to-.001)pt.push(t)}pt.sort((x,y)=>x-y);for(const t of pt)if(l<0||t-l>=.0145){l=t;want.push(t)}
   if(!want.length)throw new Error('empty clip');C.push({f:c.f,a:c.a,from,to,len:c.b-c.a,base,vt,at,ac,rot,dc,i0,i1,want});base+=c.b-c.a}
  // أصوات مختلفة ومتصفح ما يقدر يجمعها: نقول له من البداية
  const z=C.find(c=>c.ac);if(z&&C.some(c=>!c.ac||c.at.ts!==z.at.ts||c.ac.asc.join()!==z.ac.asc.join())&&!(window.AudioDecoder&&window.AudioEncoder))throw new Error('mix audio');
- let ecfg=null;for(const codec of ['avc1.640028','avc1.4d0028','avc1.420028','avc1.42e01f'])for(const x of [{bitrateMode:'variable',latencyMode:'quality'},{}]){if(ecfg)break;const q={codec,width:W,height:H,bitrate:base>90?8e6:10e6,framerate:30,avc:{format:'avc'},...x};try{const s=await VideoEncoder.isConfigSupported(q);if(s.supported)ecfg=q}catch(_){}}
+ let hi=C.some(c=>c.want.length>8&&(c.want[c.want.length-1]-c.want[0])/(c.want.length-1)<.022),ecfg=null;
+ const pick=async(L,fps,br)=>{for(const codec of L)for(const x of [{bitrateMode:'variable',latencyMode:'quality'},{}]){if(ecfg)return;const q={codec,width:W,height:H,bitrate:br,framerate:fps,avc:{format:'avc'},...x};try{const s=await VideoEncoder.isConfigSupported(q);if(s.supported)ecfg=q}catch(_){}}};
+ if(hi)await pick(['avc1.64002a','avc1.4d002a','avc1.42e02a'],60,base>90?12e6:16e6);
+ // متصفح ما يقدر على ٦٠: ننزلها ٣٠ بدل ما يوقف
+ if(!ecfg){if(hi){hi=false;for(const c of C){let l=-1;c.want=c.want.filter(t=>l<0||t-l>=.022?(l=t,true):false)}}await pick(['avc1.640028','avc1.4d0028','avc1.420028','avc1.42e01f'],30,base>90?8e6:10e6)}
+ window.lastFps=hi?60:30;
  if(!ecfg)throw new Error('encode');
  ecfg.bitrate=Math.round(ecfg.bitrate*await tuneRate(ecfg));if(stopped())throw stopE();
- const FT=90000,S={pts:[],sizes:[],keys:[]},groups=[];let cur=null,desc=null,err=null,last=-1,lastKey=-9,used=0,dec=null;
+ const T0=performance.now();let pic=fastPic();const FT=90000,S={pts:[],sizes:[],keys:[]},groups=[];let cur=null,desc=null,err=null,last=-1,lastKey=-9,used=0,dec=null;
  const enc=new VideoEncoder({error:x=>{err=err||x},output:(k,m)=>{if(m&&m.decoderConfig){if(m.decoderConfig.description&&!desc){const q=m.decoderConfig.description;desc=ArrayBuffer.isView(q)?new Uint8Array(q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength)):new Uint8Array(q.slice(0))}}
   const u=new Uint8Array(k.byteLength);k.copyTo(u);const g=Math.floor(k.timestamp/1e6);if(!cur||g>cur.g){if(cur)cur.p=[new Blob(cur.p)];cur={g,p:[],n:0,len:0};groups.push(cur)}cur.p.push(u);cur.n++;cur.len+=u.length;S.sizes.push(u.length);S.pts.push(Math.round(k.timestamp*FT/1e6));if(k.type==='key')S.keys.push(S.sizes.length)}});
  const nap=()=>new Promise(r=>setTimeout(r,2)),chk=()=>{if(err)throw err;if(stopped())throw stopE()};
@@ -337,8 +343,8 @@ async function exactSave(clips,onP,stopped){
  const reader=f=>{let buf=null,bs=0;return async(o,n)=>{if(!buf||o<bs||o+n>bs+buf.byteLength){bs=o;buf=await f.slice(o,o+Math.max(n,4194304)).arrayBuffer()}return new Uint8Array(buf,o-bs,n)}};
  try{enc.configure(ecfg);const all=C.reduce((s,c)=>s+c.i1-c.i0,0);let fed=0;
   // يرسم لقطة ويرسلها للملف
-  const put=(img,c,t,w,h,rot)=>{let g=Math.max(0,c.base+t-c.a);if(!used&&g<.12)g=0;if(used&&g-last<.004)return;last=g;used++;FR={f:img,rot,w:rot%2?h:w,h:rot%2?w:h};try{draw(g);const o=new VideoFrame(cv,{timestamp:Math.round(g*1e6),alpha:'discard'}),kf=g-lastKey>=2;if(kf)lastKey=g;enc.encode(o,{keyFrame:kf});o.close()}finally{FR=null}};
-  for(const c of C){const {vt,rot,want}=c,us=want.map(t=>Math.round(t*1e6)),idx=new Map(us.map((u,i)=>[u,i])),held=new Map();let nx=0,got=0,bad=null;
+  const put=(img,c,t,w,h,rot)=>{let g=Math.max(0,c.base+t-c.a);if(!used&&g<.12)g=0;if(used&&g-last<.004)return;last=g;used++;try{FR={f:pic.get(img,w,h),rot,w:rot%2?h:w,h:rot%2?w:h};draw(g);const o=new VideoFrame(cv,{timestamp:Math.round(g*1e6),alpha:'discard'}),kf=g-lastKey>=2;if(kf)lastKey=g;enc.encode(o,{keyFrame:kf});o.close()}finally{FR=null}};
+  window.lastWay='مباشر';for(const c of C){pic.end();pic=fastPic();const {vt,rot,want}=c,us=want.map(t=>Math.round(t*1e6)),idx=new Map(us.map((u,i)=>[u,i])),held=new Map();let nx=0,got=0,bad=null;
    // سفاري يطلّع اللقطات بغير ترتيبها، فنرتبها قبل الرسم
    const flushH=all=>{while(nx<want.length){const f=held.get(nx);if(f){held.delete(nx);try{put(f,c,want[nx],f.displayWidth,f.displayHeight,rot);got++}finally{f.close()}nx++}else if(held.size>(all?0:10))nx++;else break}};
    if(c.dc&&!noDec)try{dec=new VideoDecoder({error:x=>{bad=bad||x},output:f=>{const i=idx.get(f.timestamp);if(err||bad||i===undefined||i<nx){f.close();return}held.set(i,f);try{flushH()}catch(x){err=err||x}}});
@@ -348,7 +354,7 @@ async function exactSave(clips,onP,stopped){
     if(!bad)await dec.flush();chk();if(!bad)flushH(true)}catch(x){if(stopped()||err)throw err||x;bad=bad||x}
    finally{for(const f of held.values())f.close();held.clear();if(dec&&dec.state!=='closed')dec.close()}
    // ما قدر يفكه: يوقف على كل لقطة ناقصة ويرسمها. أبطأ، لكن ما يضيع شي
-   if(nx<want.length)await stepFrames(c,nx,(el,i)=>{put(el,c,want[i],el.videoWidth,el.videoHeight,0);got++;onP(Math.min(.98,(c.base+want[i]-c.a)/base))},async()=>{while(enc.encodeQueueSize>4){await nap();chk()}chk()});
+   if(nx<want.length)window.lastWay='لقطة لقطة',await stepFrames(c,nx,(el,i)=>{put(el,c,want[i],el.videoWidth,el.videoHeight,0);got++;onP(Math.min(.98,(c.base+want[i]-c.a)/base))},async()=>{while(enc.encodeQueueSize>4){await nap();chk()}chk()});
    if(got<want.length*.97)throw new Error('frames '+got+'/'+want.length)}
   await enc.flush();chk();if(used<2||S.sizes.length!==used||!desc)throw new Error('frames '+used+'/'+S.sizes.length);
   if(cur)cur.p=[new Blob(cur.p)];
@@ -360,14 +366,29 @@ async function exactSave(clips,onP,stopped){
   // الصوت والصورة جنب بعض كل ثانية، والفهرس أول الملف
   const seq=[...groups.map(g=>({...g,T:V})),...ag.map(g=>({...g,T:tracks[1]}))].sort((x,y)=>x.g-y.g||(x.T===V?-1:1)),lay=o=>{for(const t of tracks)t.chunks=[];for(const g of seq){g.T.chunks.push({n:g.n,o});o+=g.len}return o};
   const moov=()=>box('moov',box('mvhd',tab([0,0,0,1000,Math.round(vEnd*1000),65536]),u16(256),zz(10),tab(MX),zz(24),u32(3)),...tracks.map(trakBox)),ft=box('ftyp',st4('isom'),u32(512),st4('isomiso2avc1mp41'));
-  lay(0);const at0=ft.length+moov().length+8,tot=lay(at0)-at0;onP(1);
+  window.lastMs=performance.now()-T0;lay(0);const at0=ft.length+moov().length+8,tot=lay(at0)-at0;onP(1);
   return new Blob([ft,moov(),new Uint8Array([...u32(tot+8),...st4('mdat')]),...seq.flatMap(g=>g.p)],{type:'video/mp4'})}
- finally{FR=null;for(const x of [dec,enc])try{if(x&&x.state!=='closed')x.close()}catch(_){}}}
+ finally{FR=null;pic.end();for(const x of [dec,enc])try{if(x&&x.state!=='closed')x.close()}catch(_){}}}
+// رسم لقطة الفيديو مباشرة بطيء جدًا في بعض المتصفحات، مثل سفاري. نمررها على كرت الشاشة أول،
+// ونقيس الطريقتين على أول اللقطات وناخذ الأسرع
+function fastPic(){let g=null,c=null,q=null,n=0,A=0,B=0,use=null;
+ const make=()=>{c=document.createElement('canvas');g=c.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!g)throw 0;const sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o},p=g.createProgram(),V='#version 300 es\n';
+  g.attachShader(p,sh(g.VERTEX_SHADER,V+'out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);u=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,V+'precision highp float;in vec2 u;out vec4 o;uniform sampler2D a;void main(){o=vec4(texture(a,u).rgb,1);}'));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw 0;g.useProgram(p);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v)};
+ const pass=(f,w,h)=>{if(!g)make();const k=Math.min(1,1920/Math.max(w,h)),W2=Math.round(w*k),H2=Math.round(h*k);if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2}g.viewport(0,0,W2,H2);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,f);g.drawArrays(g.TRIANGLE_STRIP,0,4);if(g.getError()||g.isContextLost())throw 0;return c};
+ const clock=(x,w,h)=>{const t=performance.now();q.drawImage(x(),0,0,w,h);const d=q.getImageData(0,0,w,h).data;return [performance.now()-t,d]};
+ return {get:(f,w,h)=>{if(use===false)return f;try{if(use)return pass(f,w,h);
+   // قياس، ومقارنة ألوان: لو اختلفت الصورة نرجع للطريقة العادية
+   if(!q){const k=document.createElement('canvas');k.width=w;k.height=h;q=k.getContext('2d')}const [a,x]=clock(()=>f,w,h),[b,y]=clock(()=>pass(f,w,h),w,h);let e=0,m=0;for(let i=0;i<x.length;i+=4*997){e+=Math.abs(x[i]-y[i])+Math.abs(x[i+1]-y[i+1])+Math.abs(x[i+2]-y[i+2]);m+=3}if(e/m>3&&w<=1920&&h<=1920){use=false;window.picLog=['لون',e/m];return f}
+   if(n++){A+=a;B+=b}if(n>3){use=B<A*.8;window.picLog=[use,Math.round(A/3),Math.round(B/3),+(e/m).toFixed(2)];q=null}return f}catch(_){use=false;window.picLog=['خطأ'];return f}},
+  end:()=>{if(g){const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}g=c=q=null}}}
 // بعض المتصفحات تعطي جودة أقل من المطلوب. نجرب عليها صورة صعبة ثانية وحدة، ونعوّض الفرق
-let rateK=0,rateLog=[];
-async function tuneRate(cfg){if(rateK)return rateK;const k=document.createElement('canvas');k.width=W;k.height=H;const q=k.getContext('2d'),n=document.createElement('canvas');n.width=270;n.height=480;const m=n.getContext('2d'),im=m.createImageData(270,480);let r=7;for(let i=0;i<im.data.length;i+=4){r=(r*1103515245+12345)&0x7fffffff;const v=90+(r>>16)%90;im.data[i]=v;im.data[i+1]=v+8;im.data[i+2]=v-8;im.data[i+3]=255}m.putImageData(im,0,0);
- const run=async br=>{let b=0,bad=false;const e=new VideoEncoder({output:o=>{b+=o.byteLength},error:()=>{bad=true}});e.configure({...cfg,bitrate:br});for(let i=0;i<30&&!bad;i++){q.drawImage(n,-(i*7%60),-(i*11%60),W+60,H+60);const o=new VideoFrame(k,{timestamp:Math.round(i*1e6/30),alpha:'discard'});e.encode(o,{keyFrame:!i});o.close();while(e.encodeQueueSize>4)await new Promise(r=>setTimeout(r,2))}await e.flush();e.close();return bad?0:b*8};
- let f=1;try{for(let i=0;i<3;i++){const got=await run(cfg.bitrate*f);rateLog.push([Math.round(cfg.bitrate*f/1e5)/10,Math.round(got/1e5)/10]);if(!got||got>cfg.bitrate*.75||f>=5)break;f=Math.min(5,f*Math.max(1.5,cfg.bitrate/got))}}catch(_){}return rateK=f}
+let rateK={},rateLog=[];
+async function tuneRate(cfg){const K=cfg.framerate;if(rateK[K])return rateK[K];
+ // نتيجة الفحص تنحفظ في الجوال، وما تنعاد إلا إذا تحدّث المتصفح أو مر شهر
+ const ck=navigator.userAgent+'|'+cfg.codec+'|'+cfg.bitrate;try{const o=JSON.parse(localStorage.getItem('ufuq-rate')||'{}')[ck];if(o&&o.f>=1&&o.f<=5&&Date.now()-o.t<2592e6)return rateK[K]=o.f}catch(_){}
+ const k=document.createElement('canvas');k.width=W;k.height=H;const q=k.getContext('2d'),n=document.createElement('canvas');n.width=270;n.height=480;const m=n.getContext('2d'),im=m.createImageData(270,480);let r=7;for(let i=0;i<im.data.length;i+=4){r=(r*1103515245+12345)&0x7fffffff;const v=90+(r>>16)%90;im.data[i]=v;im.data[i+1]=v+8;im.data[i+2]=v-8;im.data[i+3]=255}m.putImageData(im,0,0);
+ const run=async br=>{let b=0,bad=false;const e=new VideoEncoder({output:o=>{b+=o.byteLength},error:()=>{bad=true}});e.configure({...cfg,bitrate:br});const F=cfg.framerate;for(let i=0;i<F&&!bad;i++){q.drawImage(n,-(i*7%60),-(i*11%60),W+60,H+60);const o=new VideoFrame(k,{timestamp:Math.round(i*1e6/F),alpha:'discard'});e.encode(o,{keyFrame:!i});o.close();while(e.encodeQueueSize>4)await new Promise(r=>setTimeout(r,2))}await e.flush();e.close();return bad?0:b*8};
+ let f=1;try{for(let i=0;i<3;i++){const got=await run(cfg.bitrate*f);rateLog.push([Math.round(cfg.bitrate*f/1e5)/10,Math.round(got/1e5)/10]);if(!got||got>cfg.bitrate*.75||f>=5)break;f=Math.min(5,f*Math.max(1.5,cfg.bitrate/got))}try{const o=JSON.parse(localStorage.getItem('ufuq-rate')||'{}'),m={};for(const k in o)if(k.startsWith(navigator.userAgent+'|'))m[k]=o[k];m[ck]={f,t:Date.now()};localStorage.setItem('ufuq-rate',JSON.stringify(m))}catch(_){}}catch(_){}return rateK[K]=f}
 let noDec=false;
 async function stepFrames(c,from,cb,wait){const n=document.createElement('video'),u=URL.createObjectURL(c.f);n.muted=true;n.playsInline=true;n.preload='auto';n.src=u;
  try{if(n.readyState<2)await ev(n,'loadeddata',10000);if(n.readyState<2){try{await Promise.race([n.play(),new Promise(r=>setTimeout(r,3000))])}catch(_){}n.pause()}if(!n.videoWidth)throw new Error('open');
@@ -443,7 +464,7 @@ async function liveSave(){if(!v||busy)return;
  finally{busy=false;document.removeEventListener('visibilitychange',hid);if(v&&v._g)v._g.gain.value=1;try{lock&&lock.release()}catch(_){}if(v)seekTo(0).then(tick)}}
 function result(b){const dd=ST.f[ST.dep].dist;ST.done[ST.dep]=1;if(dd)ST.rec[ST.dep]=[dd,...ST.rec[ST.dep].filter(x=>x!==dd)].slice(0,5);store();const u=URL.createObjectURL(b),ext=/webm/.test(b.type)?'webm':'mp4',no=en(ST.f[ST.dep].no).replace(/\D/g,''),name=`ufuq-${no||Date.now().toString(36)}.${ext}`,file=new File([b],name,{type:b.type}),vv=el('video',{src:u,controls:true,playsInline:true});window.lastOut=b;
  const go=el('button',{className:'go',textContent:'حفظ في الجوال أو الجهاز',onclick:async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}const a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove()}});
- pop(el('h2',{textContent:'الفيديو جاهز'}),el('p',{textContent:(b.size/1048576).toFixed(1)+' ميجا. شفه كامل قبل ما تنشره.'+(ext==='webm'?' ملاحظة: متصفحك حفظه بصيغة WebM، وبعض التطبيقات ما تقبلها.':'')}),vv,go,el('button',{textContent:'رجوع',onclick:()=>{pop();URL.revokeObjectURL(u)}}))}
+ pop(el('h2',{textContent:'الفيديو جاهز'}),el('p',{textContent:(b.size/1048576).toFixed(1)+' ميجا'+(ext==='mp4'&&window.lastFps?'، '+lastFps+' فريم':'')+(ext==='mp4'&&window.lastMs?'، خذ '+Math.round(lastMs/1000)+' ثانية ('+lastWay+(window.picLog&&picLog[0]===true?'، سريع':'')+')':'')+'. شفه كامل قبل ما تنشره.'+(ext==='webm'?' ملاحظة: متصفحك حفظه بصيغة WebM، وبعض التطبيقات ما تقبلها.':'')}),vv,go,el('button',{textContent:'رجوع',onclick:()=>{pop();URL.revokeObjectURL(u)}}))}
 setLogo();resize(0);ui();
 if(document.fonts)Promise.all(['500 40px Alexandria','600 40px Alexandria','700 40px Alexandria','400 40px '+IBM,'500 40px '+IBM].map(f=>document.fonts.load(f,'اA1'))).then(()=>draw()).catch(()=>{});
 </script>
